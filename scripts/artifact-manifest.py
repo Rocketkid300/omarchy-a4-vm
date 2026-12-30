@@ -52,6 +52,9 @@ def scan(rel_dir):
         p = os.path.join(base, name)
         if not os.path.isfile(p):
             continue
+        # Skip transient build/CI logs written by long-running local builds.
+        if name.endswith("-build.log") or name.endswith(".tmp"):
+            continue
         rel = os.path.join(rel_dir, name).replace("\\", "/")
         with open(p, "rb") as f:
             data = f.read()

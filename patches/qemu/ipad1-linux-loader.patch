@@ -1,5 +1,5 @@
 diff --git a/hw/arm/ipad1.c b/hw/arm/ipad1.c
-index 1a0bf2d..e250927 100644
+index 1a0bf2d..7fd62a8 100644
 --- a/hw/arm/ipad1.c
 +++ b/hw/arm/ipad1.c
 @@ -52,6 +52,8 @@
@@ -192,7 +192,7 @@ index 1a0bf2d..e250927 100644
          exit(1);
      }
  
-@@ -1956,6 +2100,35 @@ static void ipad1_init(MachineState *machine)
+@@ -1956,6 +2100,42 @@ static void ipad1_init(MachineState *machine)
  
      s->pwroff_timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, ipad1_pwroff_tick, s);
      s->ap_off_timer = timer_new_ms(QEMU_CLOCK_VIRTUAL, ipad1_ap_cut, s);
@@ -222,6 +222,13 @@ index 1a0bf2d..e250927 100644
 +    {
 +        hwaddr vbase = 0x90001000ULL;
 +        int virq = 0x7e; /* VIC3 line 30, unused */
++        sysbus_create_simple("virtio-mmio", vbase, ipad1_irq(s, virq));
++    }
++    /* Third transitional virtio-mmio transport for pointer (virtio-mouse).
++     * 0x90002000 / IRQ 0x7d (VIC3 line 29), unused. */
++    {
++        hwaddr vbase = 0x90002000ULL;
++        int virq = 0x7d; /* VIC3 line 29, unused */
 +        sysbus_create_simple("virtio-mmio", vbase, ipad1_irq(s, virq));
 +    }
 +

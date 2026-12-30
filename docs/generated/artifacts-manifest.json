@@ -483,12 +483,12 @@
   ],
   "patches": [
     {
-      "bytes": 10041,
+      "bytes": 10812,
       "first_boot_ts_s": null,
       "last_boot_ts_s": null,
-      "lines": 236,
+      "lines": 254,
       "path": "patches/qemu/ipad1-linux-loader.patch",
-      "sha256": "db5585ae5487d84d058c5269f608249ad4b4cf2617cc53fddd1ed5d601ee3c26"
+      "sha256": "b22efbcec113df553be278e5bfe2260347353251cb86e9b38dba39bba6aeb3d2"
     }
   ],
   "schema": 1
