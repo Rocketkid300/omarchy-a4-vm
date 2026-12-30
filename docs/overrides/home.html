@@ -3,46 +3,74 @@
 {% block tabs %}{% endblock %}
 
 {% block container %}
-<main class="a4-home">
-  <!-- EDITORIAL HERO -->
-  <section class="a4-hero a4-hero--ed" id="top">
-    <div class="a4-hero-ed__grid">
-      <p class="a4-hero-ed__eyebrow">APPLE A4 · S5L8930 · LINUX 6.17-RC1+ · QEMU 11.0.5</p>
-      <div class="a4-hero-ed__lockup">
-        <img class="a4-hero-ed__mark a4-monogram" src="assets/brand/a4-monogram-light.svg" alt="A4 LAB" width="84" height="62" />
-        <h1 class="a4-hero-ed__title">A4 LAB</h1>
+<main class="lp-home">
+  <!-- HERO -->
+  <section class="lp-hero">
+    <div class="lp-container lp-hero__inner">
+      <p class="lp-eyebrow"><span class="lp-eyebrow__rule" aria-hidden="true"></span>APPLE S5L8930 · N90AP · QEMU</p>
+      <h1 class="lp-title">Mainline Linux on Apple A4</h1>
+      <p class="lp-desc">A reproducible QEMU (<code>-M iPhone-4</code>) research lab bringing Linux 6.17 and the Omarchy ARMv7 userspace to the Apple A4 / S5L8930 — with every boot log, register map and patch kept as evidence.</p>
+      <div class="lp-cta">
+        <a class="lp-btn lp-btn--primary" href="tutorials/01-project-and-goal/">Read the Bring-Up Guide →</a>
+        <a class="lp-btn lp-btn--ghost" href="https://github.com/Rocketkid300/omarchy-a4-vm">View on GitHub ↗</a>
       </div>
-      <p class="a4-hero-ed__sub">Reproducible bare-metal emulation and mainline Linux 6.17 bring-up for Apple S5L8930 (N90AP) under qemu-ios.</p>
-      <div class="a4-actions a4-actions--ed">
-        <a class="a4-btn a4-btn--primary" href="tutorials/01-project-and-goal/">Read Bring-Up Guide →</a>
-        <a class="a4-btn" href="https://github.com/Rocketkid300/omarchy-a4-vm">View Repository</a>
+      <div class="lp-facts" role="list" aria-label="Project facts">
+        <div class="lp-fact" role="listitem"><span class="lp-fact__k">TARGET</span><span class="lp-fact__v">Apple S5L8930 / N90AP</span></div>
+        <div class="lp-fact" role="listitem"><span class="lp-fact__k">EMULATOR</span><span class="lp-fact__v">QEMU 11.0.5 · qemu-ios</span></div>
+        <div class="lp-fact" role="listitem"><span class="lp-fact__k">KERNEL</span><span class="lp-fact__v">Linux 6.17.0-rc1+</span></div>
       </div>
-      <a class="a4-scroll-cue" href="#status">01 / Milestones &amp; Errata ↓</a>
     </div>
   </section>
 
-  <!-- 01 BRING-UP STATUS -->
-  <section class="a4-ledger" id="status" aria-label="Bring-up status">
-    <div class="a4-wrap">
-      <div class="a4-sec-head"><span class="a4-sec-num">01</span><h2>Bring-Up Status</h2></div>
-      <div class="a4-ledger__grid">
-        <a class="a4-ledger__cell" href="qemu/IPHONE4_MACHINE/">
-          <span class="a4-ledger__key"><span class="a4-dot a4-dot--warn"></span>M6 · A4 QEMU</span>
-          <span class="a4-ledger__val">Partial</span>
-        </a>
-        <a class="a4-ledger__cell" href="tutorials/03-boot-a4-linux-shell/">
-          <span class="a4-ledger__key"><span class="a4-dot a4-dot--ok"></span>M7 · Linux on A4</span>
-          <span class="a4-ledger__val">Verified</span>
-        </a>
-        <a class="a4-ledger__cell" href="omarchy/OMARCHY_A4_PORT/">
-          <span class="a4-ledger__key"><span class="a4-dot a4-dot--warn"></span>M8 · Omarchy A4</span>
-          <span class="a4-ledger__val">Login Reached</span>
-        </a>
-        <a class="a4-ledger__cell" href="tutorials/05-graphical-bringup/">
-          <span class="a4-ledger__key"><span class="a4-dot a4-dot--gap"></span>M9 · 640×960 UI</span>
-          <span class="a4-ledger__val">Open</span>
-        </a>
-      </div>
+  <!-- MILESTONES TIMELINE -->
+  <section class="lp-ms" id="milestones">
+    <div class="lp-container">
+      <h2 class="lp-h2">Bring-up milestones</h2>
+      <ol class="lp-timeline">
+        <li class="lp-tl-row">
+          <div class="lp-tl-when"><span class="lp-tl-id">M6</span><span class="lp-tl-state lp-tl-state--partial">Partial</span></div>
+          <div class="lp-tl-body">
+            <h3><a href="qemu/IPHONE4_MACHINE/">Genuine A4 QEMU machine + Linux loader</a></h3>
+            <p>qemu-ios <code>-M iPhone-4</code> loads zImage/DTB/initrd; transitional virtio-mmio + simplefb. MMIO/IRQ collisions documented and the virtio transport relocated to <code>0x90000000</code> / IRQ <code>0x7f</code>.</p>
+          </div>
+        </li>
+        <li class="lp-tl-row">
+          <div class="lp-tl-when"><span class="lp-tl-id">M7</span><span class="lp-tl-state lp-tl-state--ok">Verified</span></div>
+          <div class="lp-tl-body">
+            <h3><a href="tutorials/03-boot-a4-linux-shell/">Linux 6.17 boots to a BusyBox shell</a></h3>
+            <p>Verified over <code>ttySAC0</code> in 5.42 s: <code>Linux 6.17.0-rc1+ armv7l</code>, <code>Machine model: Apple iPhone 4 (qemu-ios minimal)</code>, <code>~ #</code>. Evidence: <code>logs/a4-serial-1.log</code>.</p>
+          </div>
+        </li>
+        <li class="lp-tl-row">
+          <div class="lp-tl-when"><span class="lp-tl-id">M8</span><span class="lp-tl-state lp-tl-state--partial">Login reached</span></div>
+          <div class="lp-tl-body">
+            <h3><a href="omarchy/OMARCHY_A4_PORT/">Omarchy A userspace on A4</a></h3>
+            <p>Official ARMv7 rootfs reaches <code>multi-user.target</code>, <code>graphical.target</code> and <code>omarchy-a login:</code> on <code>-M iPhone-4</code>; no interactive desktop proven yet.</p>
+          </div>
+        </li>
+        <li class="lp-tl-row">
+          <div class="lp-tl-when"><span class="lp-tl-id">M9</span><span class="lp-tl-state lp-tl-state--open">Open</span></div>
+          <div class="lp-tl-body">
+            <h3><a href="tutorials/05-graphical-bringup/">Interactive 640×960 desktop &amp; input</a></h3>
+            <p>simplefb/DRM present and virtio-input transports added (keyboard <code>0x90001000</code>, mouse <code>0x90002000</code>); guest <code>/dev/input</code> and a visible Wayland session remain unverified.</p>
+          </div>
+        </li>
+        <li class="lp-tl-row">
+          <div class="lp-tl-when"><span class="lp-tl-id">M10</span><span class="lp-tl-state lp-tl-state--open">Planned</span></div>
+          <div class="lp-tl-body">
+            <h3>Measured performance</h3>
+            <p>TCG boot/CPU/RAM/graphics benchmarks — none recorded yet; no numbers are invented.</p>
+          </div>
+        </li>
+        <li class="lp-tl-row">
+          <div class="lp-tl-when"><span class="lp-tl-id">M11</span><span class="lp-tl-state lp-tl-state--partial">Partial</span></div>
+          <div class="lp-tl-body">
+            <h3><a href="development/PATCH_MANAGEMENT/">Reproducible delivery</a></h3>
+            <p>Pinned <code>dependencies.lock</code>, safe <code>bootstrap.sh</code>, deterministic artifact manifest + tests, strict MkDocs build and CI; full fresh-clone boot not yet automated.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="lp-tl-more"><a href="milestones/MILESTONE_HISTORY/">Read all milestones and errata →</a> &nbsp;·&nbsp; <a href="errata/">MMIO / IRQ errata →</a></p>
     </div>
   </section>
 
@@ -57,7 +85,15 @@
         </div>
         <div class="a4-dual__panel" data-panel="a4" role="tabpanel">
           <div class="a4-plate__top"><span>ttySAC0 · a4-serial-1.log</span><span>captured</span></div>
-          <pre class="a4-dual__serial" id="dual-a4-serial"></pre>
+          <pre class="a4-dual__serial" id="dual-a4-serial">[    0.000000] Linux version 6.17.0-rc1+ (archlinux@archlinux) (clang version 23.1.4, LLD 23.1.7) #1 SMP PREEMPT Wed Dec 30 14:44:39 IST 2026
+[    0.000000] OF: fdt: Machine model: Apple iPhone 4 (qemu-ios minimal)
+[    0.000000] earlycon: s5l0 at MMIO32 0x82500000 (options &#x27;&#x27;)
+[    0.000000] Kernel command line: earlycon=s5l,0x82500000 console=ttySAC0,115200 rdinit=/init panic=-1 loglevel=8 keep_bootcon
+[    2.910000] 82500000.serial: ttySAC0 at MMIO 0x82500000 (irq = 38, base_baud = 0) is a APPLE S5L
+[    2.920000] printk: legacy console [ttySAC0] enabled
+[    5.420000] Run /init as init process
+[a4-initramfs] Linux 6.17.0-rc1+ armv7l on Apple iPhone 4 (qemu-ios minimal)
+[a4-initramfs] cmdline: earlycon=s5l,0x82500000 console=ttySAC0,115200 rdinit=/init panic=-1 loglevel=8 keep_bootcon</pre>
         </div>
         <div class="a4-dual__panel" data-panel="virt" role="tabpanel" hidden>
           <div class="a4-plate__top"><span>-M virt reference</span><span>640×960 · not A4</span></div>

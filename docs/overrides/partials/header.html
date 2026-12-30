@@ -1,26 +1,15 @@
-{#- A4 LAB editorial header — 56px, centered native search, theme toggle, GitHub -#}
-<header class="md-header a4-ed-header" data-md-component="header">
-  <nav class="md-header__inner md-grid a4-ed-nav" aria-label="{{ lang.t('header') }}">
-    <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="a4-ed-nav__brand md-header__button md-logo" aria-label="{{ config.site_name }}" data-md-component="logo">
+{#- A4 LAB — compact 64px editorial header: brand + dot left; search/guide/GitHub right -#}
+<header class="md-header lp-header" data-md-component="header">
+  <nav class="lp-header__inner" aria-label="Header">
+    <a class="lp-brand" href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" aria-label="A4 LAB home">
       {% include "partials/logo.html" %}
-      <span class="a4-ed-nav__word">A4 LAB</span>
+      <span class="lp-brand__word">A4 LAB</span>
+      <span class="lp-brand__dot" aria-hidden="true"></span>
     </a>
-    <label class="a4-ed-nav__menu md-header__button md-icon" for="__drawer">
-      {% set icon = config.theme.icon.menu or "material/menu" %}
-      {% include ".icons/" ~ icon ~ ".svg" %}
-    </label>
-
-    <div class="a4-ed-nav__search-slot">
-      {% include "partials/search.html" %}
-    </div>
-
-    <div class="a4-ed-nav__right">
-      {% include "partials/palette.html" %}
-      {% include "partials/javascripts/palette.html" %}
-      <a class="a4-ed-nav__gh" href="{{ config.repo_url }}" aria-label="GitHub repository" rel="noopener">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.7-1.5 8-5.8 8-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
-        <span class="a4-ed-nav__gh-txt">GitHub ↗</span>
-      </a>
+    <div class="lp-header__right">
+      <a class="lp-navlink lp-navlink--guide" href="{{ 'tutorials/01-project-and-goal/' | url }}">Bring-up Guide</a>
+      <a class="lp-navlink lp-navlink--gh" href="{{ config.repo_url }}" rel="noopener">GitHub ↗</a>
+      <span class="lp-search">{% include "partials/search.html" %}</span>
     </div>
   </nav>
 </header>
