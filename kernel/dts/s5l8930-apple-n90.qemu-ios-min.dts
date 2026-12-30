@@ -1,0 +1,142 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Minimal DTS for qemu-ios -M iPhone-4 (S5L8930 / apple,n90).
+ * Adjusted for qemu-ios physical memory map:
+ *   DRAM base  = 0x40000000 (S5L8930_DRAM_BASE)
+ *   DRAM size  = 0x20000000 (512 MiB)
+ * Framebuffer is the A4 display buffer used by qemu-ios (fb-base 0x4f700000).
+ */
+/dts-v1/;
+
+/ {
+	#address-cells = <1>;
+	#size-cells = <1>;
+
+	model = "Apple iPhone 4 (qemu-ios minimal)";
+	compatible = "apple,n90", "samsung,s5l8930";
+	chassis-type = "handset";
+
+	chosen {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges;
+		bootargs = "earlycon=s5l,0x82500000 console=ttySAC0,115200 rdinit=/init panic=-1 loglevel=7";
+		stdout-path = "serial0:115200n8";
+
+		framebuffer@4f700000 {
+			compatible = "simple-framebuffer";
+			reg = <0x4f700000 0x258000>;
+			width = <640>;
+			height = <960>;
+			stride = <2560>;
+			format = "a8r8g8b8";
+			status = "okay";
+		};
+	};
+
+	aliases {
+		serial0 = &uart0;
+	};
+
+	memory@40000000 {
+		device_type = "memory";
+		reg = <0x40000000 0x20000000>;
+	};
+
+	reserved-memory {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges;
+
+		fbmem: framebuffer@4f700000 {
+			reg = <0x4f700000 0x258000>;
+			no-map;
+		};
+	};
+
+	cpus {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		cpu@0 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a8";
+			reg = <0>;
+		};
+	};
+
+	soc {
+		compatible = "simple-bus";
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges;
+
+		vic0: interrupt-controller@bf200000 {
+			compatible = "arm,pl192-vic";
+			interrupt-controller;
+			#interrupt-cells = <1>;
+			reg = <0xbf200000 0x1000>;
+		};
+
+		vic1: interrupt-controller@bf210000 {
+			compatible = "arm,pl192-vic";
+			interrupt-controller;
+			#interrupt-cells = <1>;
+			reg = <0xbf210000 0x1000>;
+		};
+
+		vic2: interrupt-controller@bf220000 {
+			compatible = "arm,pl192-vic";
+			interrupt-controller;
+			#interrupt-cells = <1>;
+			reg = <0xbf220000 0x1000>;
+		};
+
+		vic3: interrupt-controller@bf230000 {
+			compatible = "arm,pl192-vic";
+			interrupt-controller;
+			#interrupt-cells = <1>;
+			reg = <0xbf230000 0x1000>;
+		};
+
+		timer0: timer@bf102000 {
+			compatible = "apple,s5l8930-timer";
+			reg = <0xbf102000 0x4000>;
+			clocks = <&osc24M>;
+			interrupt-parent = <&vic0>;
+			interrupts = <0x6>;
+		};
+
+		uart0: serial@82500000 {
+			compatible = "apple,s5l-uart";
+			reg = <0x82500000 0x1000>;
+			reg-io-width = <4>;
+			id = <0>;
+			interrupt-parent = <&vic0>;
+			interrupts = <0x16>;
+			clocks = <&osc24M>;
+			clock-names = "uart";
+			status = "okay";
+		};
+
+		/* Transitional bring-up block device (not Apple A4 hardware). */
+		virtio_blk_mmio@bf500000 {
+			compatible = "virtio,mmio";
+			reg = <0xbf500000 0x200>;
+			interrupt-parent = <&vic1>;
+			interrupts = <0x10>;
+		};
+	};
+
+	clocks {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges;
+
+		osc24M: osc24M {
+			#clock-cells = <0>;
+			compatible = "fixed-clock";
+			clock-frequency = <24000000>;
+		};
+	};
+};

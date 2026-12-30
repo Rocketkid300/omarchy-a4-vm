@@ -1,0 +1,81 @@
+# --- Large disk images / VM state (NEVER commit) ---
+disks/
+*.raw
+*.img
+*.qcow2
+*.qcow
+*.vmdk
+*.vdi
+
+# --- Build trees / upstream source checkouts (huge; keep patches/configs instead) ---
+build-qemu-ios/
+qemu-ios/
+kernel/linux-apple-n90/
+kernel/build-linux-a4/
+kernel/alpine/
+kernel/initramfs-root/
+kernel/initramfs-a4-root/
+kernel/initramfs-a4-rootfs-root/
+kernel/stage-modules/
+kernel/stage-modules-root/
+kernel/initramfs-tools/
+kernel/*.cpio
+kernel/*.cpio.gz
+rootfs/
+downloads/
+vm/
+build/
+build-logs/
+
+# --- Runtime / local secrets ---
+run/
+ssh/id_ed25519
+ssh/id_*
+*.pem
+*.key
+.env
+.env.*
+
+# --- Caches / temp / objects ---
+__pycache__/
+*.pyc
+*.o
+*.a
+*.so
+*.d
+*.tmp
+*.swp
+.DS_Store
+
+# --- Keep these (explicit) ---
+!patches/**
+!kernel/dts/**
+!kernel/config/**
+!kernel/initramfs-init
+!docs/**
+!logs/*.log
+!logs/*.txt
+!logs/*.md
+!PROGRESS.md
+!TODO.md
+!DECISIONS.md
+!README.md
+
+# --- local debug/backups (large or non-essential) ---
+debug/
+backups/
+# (real disk backup is under disks/ which is already ignored)
+
+# --- nested git repos (keep patches instead) ---
+qemu-ios/.git
+kernel/linux-apple-n90/.git
+
+# ssh local
+ssh/
+
+# binary/large screenshot dumps
+*.ppm
+
+# cache
+**/__pycache__/
+*.pyc

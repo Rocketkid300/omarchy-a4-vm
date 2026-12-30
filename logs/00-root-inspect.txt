@@ -1,0 +1,77 @@
+=== / ===
+. .. lost+found bin boot dev etc home lib mnt opt proc root run sbin srv sys tmp usr var  
+=== /etc/fstab ===
+# Static information about the filesystems.
+# See fstab(5) for details.
+
+# <file system> <dir> <type> <options> <dump> <pass>
+=== /etc/hostname ===
+omarchy-a
+=== /etc/passwd (tail) ===
+avahi:x:967:967:Avahi mDNS/DNS-SD daemon:/:/usr/bin/nologin
+git:x:966:966:git daemon user:/:/usr/bin/git-shell
+greeter:x:965:965:greetd greeter user:/:/bin/bash
+pcscd:x:964:964:PC/SC Smart Card Daemon:/:/usr/bin/nologin
+polkitd:x:102:102:User for polkitd:/:/usr/bin/nologin
+tablet:x:1000:1000::/home/tablet:/bin/bash
+=== /etc/shadow (masked) ===
+root:*...:14871:::::
+bin:!*...:20816:::::1
+daemon:!*...:20816:::::1
+mail:!*...:20816:::::1
+ftp:!*...:20816:::::1
+http:!*...:20816:::::1
+nobody:!*...:20816:::::1
+dbus:!*...:20816:::::1
+systemd-coredump:!*...:20816:::::1
+systemd-imds:!*...:20816:::::1
+systemd-network:!*...:20816:::::1
+systemd-oom:!*...:20816:::::1
+systemd-journal-remote:!*...:20816:::::1
+systemd-resolve:!*...:20816:::::1
+systemd-timesync:!*...:20816:::::1
+tss:!*...:20816:::::
+uuidd:!*...:20816:::::1
+alpm:!*...:20816:::::1
+avahi:!*...:20816:::::1
+git:!*...:20816:::::
+greeter:!*...:20816:::::
+pcscd:!*...:20816:::::1
+polkitd:!*...:20816:::::1
+tablet:!...:20816:::::
+=== /etc/orchard ===
+. .. release.json udhcpd.conf  
+=== /usr/lib/modules ===
+
+=== /etc/greetd ===
+. .. config.toml  
+=== /etc/greetd/config.toml ===
+# No login screen: at boot greetd starts the tablet's session without a prompt,
+# and the session starts locked. The PIN is the lock's (/etc/pam.d/
+# omarchy-lock-password, written by the installer); a logout starts the desktop
+# again behind the lock, inside this same session (arch-ipad-login-session).
+[terminal]
+vt = 1
+
+# The sessions' PAM service: no password step, the tablet user only, the usual
+# account and session rules. greetd 0.10 takes the initial session's service
+# from here, not from that section.
+[general]
+service = "greetd-autologin"
+
+[initial_session]
+command = "/usr/libexec/arch-ipad-login-session"
+user = "tablet"
+
+# greetd runs this only when no session runs: the tablet's never came up or
+# gave up. It says so in the journal; serial and SSH are there as always.
+[default_session]
+command = "/usr/libexec/omarchy-session-failed"
+user = "greeter"
+=== multi-user.target.wants ===
+. .. NetworkManager.service omarchy-big-cores.service omarchy-pacman-init.service omarchy-powerd.service omarchy-powerprofilesd.service omarchy-wifi-country.service orchard-ssh.service orchard-usb-network.service remote-fs.target seatd.service systemd-oomd.service  
+=== size of session script ===
+Inode: 37112   Type: regular    Mode:  0755   Flags: 0x80000
+User:     0   Group:     0   Project:     0   Size: 19823
+Fragment:  Address: 0    Number: 0    Size: 0
+Size of extra inode fields: 32

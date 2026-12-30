@@ -1,0 +1,64 @@
+[    0.000000] Booting Linux on physical CPU 0x0
+[    0.000000] Linux version 6.17.0-rc1+ (archlinux@archlinux) (clang version 23.1.4, LLD 23.1.7) #2 SMP PREEMPT Wed Dec 30 15:07:59 IST 2026
+[    0.000000] CPU: ARMv7 Processor [410fc080] revision 0 (ARMv7), cr=10c5387d
+[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, VIPT nonaliasing instruction cache
+[    0.000000] OF: fdt: Machine model: Apple iPhone 4 (qemu-ios minimal)
+[    0.000000] earlycon: s5l0 at MMIO32 0x82500000 (options '')
+[    0.000000] printk: legacy bootconsole [s5l0] enabled
+[    0.040000] CPU0: Spectre v2: firmware did not set auxiliary control register IBE bit, system vulnerable
+[    0.090000] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    2.060000] uart: failed to enable baudclk
+===A4PROBE===
+model=Apple iPhone 4 (qemu-ios minimal)
+cmdline=earlycon=s5l,0x82500000 console=ttySAC0,115200 rdinit=/init panic=-1 loglevel=5
+---cpuinfo---
+model name	: ARMv7 Processor rev 0 (v7l)
+Features	: half thumb fastmult vfp edsp neon vfpv3 tls vfpd32 
+Hardware	: Samsung S5L8930
+---meminfo---
+MemTotal:         488292 kB
+MemFree:          471752 kB
+MemAvailable:     467988 kB
+---block---
+[1;36mloop0[m  [1;36mloop3[m  [1;36mloop6[m  [1;36mram1[m   [1;36mram12[m  [1;36mram15[m  [1;36mram4[m   [1;36mram7[m   [1;36mvda[m
+[1;36mloop1[m  [1;36mloop4[m  [1;36mloop7[m  [1;36mram10[m  [1;36mram13[m  [1;36mram2[m   [1;36mram5[m   [1;36mram8[m
+[1;36mloop2[m  [1;36mloop5[m  [1;36mram0[m   [1;36mram11[m  [1;36mram14[m  [1;36mram3[m   [1;36mram6[m   [1;36mram9[m
+major minor  #blocks  name
+
+   1        0      65536 ram0
+   1        1      65536 ram1
+   1        2      65536 ram2
+   1        3      65536 ram3
+   1        4      65536 ram4
+   1        5      65536 ram5
+   1        6      65536 ram6
+   1        7      65536 ram7
+   1        8      65536 ram8
+   1        9      65536 ram9
+   1       10      65536 ram10
+   1       11      65536 ram11
+   1       12      65536 ram12
+   1       13      65536 ram13
+   1       14      65536 ram14
+   1       15      65536 ram15
+ 254        0       8192 vda
+---mmc---
+---mtd---
+---net---
+[1;36mlo[m    [1;36msit0[m
+---tty---
+/dev/tty
+/dev/tty0
+/dev/tty1
+/dev/tty10
+/dev/tty11
+/dev/tty12
+/dev/tty13
+/dev/tty14
+/dev/tty15
+/dev/tty16
+---fb---
+[1;36mfb0[m    [1;36mfbcon[m
+---input---
+===ENDPROBE===
+[   10.050000] reboot: Power off not available: System halted instead

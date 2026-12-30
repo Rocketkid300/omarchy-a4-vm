@@ -1,0 +1,29 @@
+=== reconstruct-root start 2026-12-30T07:39:17+05:30 ===
+--- verifying sha256 of blocks artifact
+/home/archlinux/Projects/omarchy-a4-vm/downloads/root-armv7.blocks.zst: OK
+--- decompressing and scattering blocks into sparse image
+wrote 3550609408 bytes into sparse image of 4779282432 bytes (/home/archlinux/Projects/omarchy-a4-vm/disks/omarchy-a4-root.raw)
+--- extending to 12G, fsck, resize
+e2fsck 1.47.4 (6-Mar-2025)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 3A: Optimizing directories
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+
+root: ***** FILE SYSTEM WAS MODIFIED *****
+root: 137474/292032 files (0.1% non-contiguous), 867062/1166817 blocks
+resize2fs 1.47.4 (6-Mar-2025)
+Resizing the filesystem on /home/archlinux/Projects/omarchy-a4-vm/disks/omarchy-a4-root.raw to 3145728 (4k) blocks.
+The filesystem on /home/archlinux/Projects/omarchy-a4-vm/disks/omarchy-a4-root.raw is now 3145728 (4k) blocks long.
+
+--- summary
+Filesystem volume name:   omarchy-vm
+Filesystem UUID:          34e9ddbd-b886-48ac-ae7f-eba653f4a0e8
+Filesystem features:      has_journal ext_attr resize_inode dir_index orphan_file filetype extent 64bit flex_bg metadata_csum_seed sparse_super large_file huge_file dir_nlink extra_isize metadata_csum
+Inode count:              778752
+Block count:              3145728
+Free blocks:              2246984
+3.4G -rw-r--r-- 1 archlinux archlinux 12G Dec 30 07:50 /home/archlinux/Projects/omarchy-a4-vm/disks/omarchy-a4-root.raw
+=== reconstruct-root done 2026-12-30T07:51:00+05:30 ===

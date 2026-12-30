@@ -1,0 +1,40 @@
+From: omarchy-a4-vm experiment <local@local>
+Subject: [PATCH] hw/arm/virt: allow cortex-a8 (A4-class) for TCG + SMC PSCI
+
+Experimental/accuracy-oriented: expose cortex-a8 (ARMv7-A, VFPv3/NEON, EL3,
+NO EL2, NO ARM Generic Timer) on the virt machine under TCG so an Apple-A4-
+class CPU model can be exercised with virt's GICv2/PCI/virtio/MMIO.
+
+Notes / caveats:
+- cortex-a8 lacks ARM_FEATURE_GENERIC_TIMER; virt always DT-advertises
+  arm,armv7-timer => Linux will not get timer IRQs (boot hang likely). Real
+  A4 also has no arch timer; a proper A4 SoC model needs an A4 timer.
+- cortex-a8 lacks EL2/Virtualization; virt defaults to HVC PSCI conduit which
+  is only sensible with EL2. For secure=on,virt=off (EL3 monitor, no EL2) use
+  SMC conduit so PSCI traps to EL3 (matches cortex-a8's security extensions).
+- GICv2 is fine (external). No highmem/PA>32-bit for 32-bit A8.
+- Not a fidelity claim: only enables boot attempts; A4 != generic A8.
+
+Intended test invocation:
+  qemu-system-arm -M virt,secure=on,virtualization=off,highmem=off \
+    -cpu cortex-a8 -smp 1 -m 512M -nographic \
+    -kernel zImage -initrd initramfs -append "console=ttyAMA0 earlycon"
+
+---
+ hw/arm/virt.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+--- a/hw/arm/virt.c	2026-12-30 07:47:29.138909872 +0530
++++ b/hw/arm/virt.c	2026-12-30 07:47:29.176835503 +0530
+@@ -2968,6 +2968,11 @@
+         vms->psci_conduit = QEMU_PSCI_CONDUIT_DISABLED;
+     } else if (vms->virt) {
+         vms->psci_conduit = QEMU_PSCI_CONDUIT_SMC;
++    } else if (vms->secure) {
++        /* 32-bit secure guest with no EL2 (e.g. cortex-a8): route PSCI via SMC
++         * to EL3. HVC would require EL2, which this CPU class may not provide.
++         */
++        vms->psci_conduit = QEMU_PSCI_CONDUIT_SMC;
+     } else {
+         vms->psci_conduit = QEMU_PSCI_CONDUIT_HVC;
+     }

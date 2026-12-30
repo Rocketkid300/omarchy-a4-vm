@@ -1,0 +1,22 @@
+A4 M7 first Linux shell proof (2026-12-30)
+QEMU: build-qemu-ios/qemu-system-arm (QEMU 11.0.5, qemu-ios caccc2bd + ipad1 Linux loader patch)
+Machine: -M iPhone-4 (S5L8930 / n90ap)
+Kernel: kernel/linux-apple-n90 apple-n90 8e79d535 (clang 23.1.4/LLD) => kernel/build-linux-a4/arch/arm/boot/zImage (9552328 B), Image (24760760 B)
+DTB: kernel/dts/s5l8930-apple-n90.qemu-ios-min.dtb (1886 B), RAM 0x40000000/0x20000000, UART0 0x82500000 irq 0x16, timer 0xbf102000 irq 6, VIC PL192 x4
+Initramfs: kernel/initramfs-a4.cpio.gz (634497 B), static busybox + /init
+Loader layout: zImage@0x42000000 DTB@0x48000000 initrd@top-of-RAM r0=0 r1=~0 r2=dtb PC=0x42000000
+
+Serial evidence (logs/a4-serial-1.log):
+- Linux version 6.17.0-rc1+ ... #1 SMP PREEMPT Wed Dec 30 14:44:39 IST 2026 armv7l
+- OF: fdt: Machine model: Apple iPhone 4 (qemu-ios minimal)
+- earlycon: s5l0 at MMIO32 0x82500000
+- printk: legacy console [ttySAC0] enabled
+- Run /init as init process
+- [a4-initramfs] Linux 6.17.0-rc1+ armv7l on Apple iPhone 4 (qemu-ios minimal)
+- [a4-initramfs] cmdline: earlycon=s5l,0x82500000 console=ttySAC0,115200 rdinit=/init panic=-1 loglevel=8 keep_bootcon
+- ~ #  (BusyBox shell prompt)
+
+Notes:
+- keep_bootcon caused duplicated serial lines; remove for clean logs.
+- QEMU warnings: Wi-Fi has no user-net backend compiled in; pulseaudio warnings.
+- No storage/display/input/network beyond UART proven yet.

@@ -1,0 +1,27 @@
+== 2026-12-30T07:32:22+05:30 ==
+QEMU emulator version 11.2.0
+Copyright (c) 2003-2026 Fabrice Bellard and the QEMU Project developers
+--- -M help (arm) ---
+none                 empty machine
+realview-eb          ARM RealView Emulation Baseboard (ARM926EJ-S)
+realview-pb-a8       ARM RealView Platform Baseboard for Cortex-A8
+versatilepb          ARM Versatile/PB (ARM926EJ-S)
+vexpress-a9          ARM Versatile Express for Cortex-A9
+virt                 QEMU 11.2 ARM Virtual Machine (alias of virt-11.2)
+--- cortex-a8 on virt (probe) ---
+qemu-system-arm: Invalid CPU model: cortex-a8
+The valid models are: cortex-a7, cortex-a15, max-v8, max
+--- devices probe ---
+name "virtio-blk-pci", bus PCI, alias "virtio-blk", secure
+name "virtio-blk-pci-non-transitional", bus PCI, secure
+name "virtio-blk-pci-transitional", bus PCI, secure
+name "virtio-net-pci", bus PCI, alias "virtio-net", secure
+name "virtio-net-pci-non-transitional", bus PCI, secure
+name "virtio-net-pci-transitional", bus PCI, secure
+name "virtio-keyboard-pci", bus PCI, alias "virtio-keyboard", secure
+name "virtio-tablet-pci", bus PCI, alias "virtio-tablet", secure
+name "virtio-rng-pci", bus PCI, alias "virtio-rng", secure
+name "virtio-rng-pci-non-transitional", bus PCI, secure
+name "virtio-rng-pci-transitional", bus PCI, secure
+--- qemu-img ---
+qemu-img version 11.2.0

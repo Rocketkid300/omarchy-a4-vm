@@ -1,0 +1,7 @@
+[    0.093786] /cpus/cpu@0 missing clock-frequency property
+[initramfs] loading virtio_blk + ext4
+[initramfs] mounting /dev/vda (ext4, rw) and switching to /sbin/init
+P+q6E616D65\[c[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J]3008;start=90c8e8babbe7424fba1f5400f8d1fb1b;user=root;hostname=omarchy-a;machineid=77f7e97c10634522bd018bc08fe085b3;bootid=c0539e92a16048c595cd8bf19b86c807;pid=1;pidfdid=1;comm=systemd;type=boot\[!p]104\[0m[?7h[1G[0J[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J[18t7[32766;32766H[6n8]3008;start=43bb92da72fb4a3988329bdb8b454967;user=root;hostname=omarchy-a;machineid=77f7e97c10634522bd018bc08fe085b3;bootid=c0539e92a16048c595cd8bf19b86c807;pid=1034;pidfdid=1034;comm=(agetty);servicename=serial-getty@ttyAMA0.service;invocationid=63c04b43a60a460a8b4bb2a510e43672;type=service\P+q6E616D65\[c
+Omarchy 7.3.11-0-virt (ttyAMA0)
+
+omarchy-a login: 

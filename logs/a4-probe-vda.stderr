@@ -1,0 +1,4 @@
+qemu-system-arm: warning: Wi-Fi has no network: network backend 'user' is not compiled into this binary
+pulseaudio: set_sink_input_volume() failed Reason: Invalid argument
+pulseaudio: set_sink_input_mute() failed Reason: Invalid argument
+qemu-system-arm: terminating on signal 15 from pid 173343 (timeout)
