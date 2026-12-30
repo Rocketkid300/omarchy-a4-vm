@@ -1,0 +1,26 @@
+name: Boot regression
+description: Kernel/QEMU boot failure or milestone regression
+labels: ["bug", "kernel"]
+body:
+  - type: dropdown
+    id: target
+    attributes:
+      label: Machine target
+      options:
+        - "-M iPhone-4 (Apple A4 / S5L8930)"
+        - "-M virt (control VM)"
+    validations:
+      required: true
+  - type: input
+    id: revisions
+    attributes:
+      label: Revisions
+      description: QEMU commit, kernel commit, patch state
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Serial log tail (ttySAC0)
+    validations:
+      required: true

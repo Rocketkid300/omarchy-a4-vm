@@ -1,7 +1,7 @@
 site_name: A4 LAB
 site_description: Hardware Research · Linux Porting · QEMU Emulation — Bringing Linux 6.17 and Omarchy ARMv7 to the Apple A4 (S5L8930 / iPhone 4).
 site_url: https://rocketkid300.github.io/omarchy-a4-vm/
-repo_name: Rocketkid300/omarchy-a4-vm
+repo_name: omarchy-a4-vm
 repo_url: https://github.com/Rocketkid300/omarchy-a4-vm
 edit_uri: ""
 
@@ -22,10 +22,20 @@ theme:
   font: false
   icon:
     repo: fontawesome/brands/github
+  logo: assets/brand/a4-monogram-light.svg
   palette:
-    scheme: slate
-    primary: custom
-    accent: custom
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
   features:
     - navigation.instant
     - navigation.tracking
@@ -43,6 +53,7 @@ extra_css:
   - stylesheets/a4lab.css
 
 extra_javascript:
+  - javascripts/lab-data.js
   - javascripts/a4lab.js
 
 extra:
@@ -82,6 +93,9 @@ markdown_extensions:
 
 nav:
   - Overview: index.md
+  - Errata & Timeline:
+      - MMIO / IRQ Errata: errata/index.md
+      - Boot Timeline: architecture/BOOT_TIMELINE.md
   - Lab Notes:
       - Current State: CURRENT_STATE.md
       - Evidence Gallery: gallery.md
@@ -113,6 +127,7 @@ nav:
       - How-To Recipes: how-to/README.md
   - Decisions & Reference:
       - Architecture Decisions: decisions/DECISION_INDEX.md
+      - Spec Reconciliation: CONFLICT_RESOLUTION.md
       - Explanations: explanations/README.md
       - Reference Index: reference/README.md
       - Research Archive:

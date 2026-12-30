@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/assets/brand/a4-monogram.svg" alt="A4 LAB" width="120" /></p>
+
 # A4 LAB (`omarchy-a4-vm`)
 
 **Hardware Research · Linux Porting · QEMU Emulation**
@@ -41,11 +43,20 @@ Private engineering workspace for booting mainline-derived **Linux 6.17 (`apple-
 ## Build the A4 LAB documentation locally
 
 ```bash
-uv venv .venv
-uv pip install --python .venv/bin/python "mkdocs-material>=9.6,<10"
-.venv/bin/mkdocs serve           # live preview at http://127.0.0.1:8000
-.venv/bin/mkdocs build --strict  # static build into site/ (gitignored)
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt   # pinned: mkdocs 1.6.1, material 9.8.3, pymdown-extensions 14.1
+python3 scripts/artifact-manifest.py        # regenerate docs/generated/artifacts-manifest.json
+python3 tests/test_artifact_manifest.py     # manifest tests (hashes, determinism, missing evidence)
+.venv/bin/mkdocs serve                      # live preview at http://127.0.0.1:8000
+.venv/bin/mkdocs build --strict             # static build into site/ (gitignored)
 ```
+
+## Engineering evidence & errata
+
+- **Artifact manifest:** `docs/generated/artifacts-manifest.json` (SHA-256, byte/line counts, timestamps for `logs/` and `patches/qemu/`).
+- **MMIO / IRQ errata:** `docs/errata/index.md` — verified `0xBF500000` chipid/virtio-mmio overlap and IRQ `0x30` sharing with `s5l8920.vxd`.
+- **Boot timeline:** `docs/architecture/BOOT_TIMELINE.md` — timestamps taken only from `logs/a4-serial-1.log`.
+- **Spec reconciliation:** `docs/CONFLICT_RESOLUTION.md` (paper-first binder theme supersedes earlier green/orange directions; `0x8bf506000` transcription note).
 
 ## Safety rules
 

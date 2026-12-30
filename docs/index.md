@@ -6,6 +6,8 @@ hide:
   - toc
 ---
 
+<p align="center"><img src="assets/brand/a4-monogram.svg" alt="A4 LAB monogram" width="110" /></p>
+
 # A4 LAB
 
 Hardware Research · Linux Porting · QEMU Emulation.

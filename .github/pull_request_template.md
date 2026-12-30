@@ -1,14 +1,25 @@
 ## Summary
 
+## Target & milestone
+- **Machine:** `-M iPhone-4` (A4/S5L8930) / `-M virt` (control VM) / docs / build
+- **Milestone:** M6 / M7 / M8 / M9 / M10 / M11 / docs / CI
+- **Revisions:** QEMU commit, kernel commit, patch state
+
+## Reproduction
+- Commands run:
+- Serial log / evidence path:
+- Source references (file:line):
+
 ## Evidence / testing
-- [ ] Not tested (explain why)
-- Commands/logs:
+- [ ] `mkdocs build --strict` passes
+- [ ] `python3 scripts/artifact-manifest.py` + tests pass
+- [ ] No disk images / `.venv/` / `site/` / local build trees added
+- [ ] No secrets / keys / credentials / private paths added
 
 ## Safety
-- [ ] No disk images/backups added
-- [ ] No secrets/keys/credentials added
+- [ ] No disk images/backups modified or committed
 - [ ] No force-push/history rewrite
-- [ ] Existing working source checkouts preserved
+- [ ] `-M virt` results labelled separately from `-M iPhone-4`
 
 ## Docs
-- [ ] Updated docs/PROGRESS/TODO/DECISIONS as needed
+- [ ] README / PROGRESS / docs updated if claims changed

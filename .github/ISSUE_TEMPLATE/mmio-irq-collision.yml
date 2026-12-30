@@ -1,0 +1,24 @@
+name: MMIO / IRQ collision
+description: Report an address or interrupt collision in the QEMU A4 model
+labels: ["hardware", "qemu"]
+body:
+  - type: input
+    id: address
+    attributes:
+      label: Address / IRQ
+      description: Exact address or IRQ line (e.g. 0xBF500000, IRQ 0x30)
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source reference
+      description: file:line (e.g. hw/arm/ipad1.c:2110)
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact & reproduction
+    validations:
+      required: true

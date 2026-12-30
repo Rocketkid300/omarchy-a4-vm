@@ -1,0 +1,247 @@
+diff --git a/hw/arm/ipad1.c b/hw/arm/ipad1.c
+index 1a0bf2d..e250927 100644
+--- a/hw/arm/ipad1.c
++++ b/hw/arm/ipad1.c
+@@ -52,6 +52,8 @@
+ #include "chardev/char.h"
+ #include "hw/i2c/i2c.h"
+ #include "hw/arm/s5l8930.h"
++#include "system/device_tree.h"
++#include <libfdt.h>
+ #include "hw/intc/pl192.h"
+ #include "hw/core/qdev-properties.h"
+ #include "system/reset.h"
+@@ -361,6 +363,7 @@ struct IPad1MachineState {
+     uint32_t panel_w, panel_h;           /* "panel=WxH" (as the pipe scans), issue #21; 0 = the board's */
+     char *iboot_path;
+     char *bootrom_path;
++    bool linux_boot;                     /* -kernel/-dtb/-initrd/-append Linux direct boot */
+     bool development_fuses;
+     char *gid_blobs_path;
+     char *nand_path;
+@@ -421,6 +424,18 @@ static uint32_t s5l8930_usb_hwcfg[] = { 0, 0x7a8f60d0, 0x082000e8, 0x01f08024 };
+ #define IPAD1_IBOOT_BASE 0x5ff00000     /* iBoot-817.29 link address */
+ #define KBOOT_SEGMENT_LEN 20
+ 
++/*
++ * Linux direct boot (-kernel/-dtb/-initrd/-append) layout in DRAM.
++ * zImage is placed at DRAM+32 MiB (recommended by booting.rst: within first
++ * 128 MiB, above 32 MiB to avoid relocation). AUTO_ZRELADDR decompresses the
++ * Image at DRAM+TEXT_OFFSET (0x40008000), so source and destination do not
++ * overlap. The DTB sits at DRAM+128 MiB (the booting.rst "safe location"),
++ * and the initramfs is packed at the top of RAM below the DTB reserve.
++ */
++#define A4_LINUX_KERNEL_LOAD (S5L8930_DRAM_BASE + 0x02000000)
++#define A4_LINUX_DTB_LOAD    (S5L8930_DRAM_BASE + 0x08000000)
++#define A4_LINUX_DTB_RESERVE 0x00200000  /* keep initrd clear of the DTB */
++
+ static void ipad1_amc_port_kick(void *cdma)
+ {
+     s5l8930_cdma_kick(cdma);
+@@ -703,6 +718,126 @@ static void ipad1_machine_reset(MachineState *machine, ResetType type)
+     }
+ }
+ 
++/*
++ * Linux direct boot: stage zImage, optional initramfs and the DTB into DRAM,
++ * inject the command line and initrd bounds into /chosen, and enter the
++ * kernel with the 32-bit ARM DT boot contract (r0=0, r1=0, r2=DTB, MMU off).
++ * Files are reloaded on every reset, like the kboot/iboot paths.
++ */
++static void ipad1_linux_reset(IPad1MachineState *s, CPUState *cs)
++{
++    MachineState *machine = MACHINE(s);
++    hwaddr ram_base = S5L8930_DRAM_BASE;
++    hwaddr ram_end = ram_base + s->board->dram_size;
++    hwaddr kernel_load = A4_LINUX_KERNEL_LOAD;
++    hwaddr dtb_load = A4_LINUX_DTB_LOAD;
++    hwaddr initrd_start = 0;
++    g_autofree char *kernel = NULL;
++    g_autofree char *initrd = NULL;
++    g_autofree void *fdt = NULL;
++    gsize kernel_size = 0, initrd_size = 0;
++    int fdt_size = 0;
++    g_autoptr(GError) gerr = NULL;
++
++    if (!g_file_get_contents(machine->kernel_filename, &kernel, &kernel_size,
++                             &gerr)) {
++        error_report("ipad1: cannot read Linux kernel '%s': %s",
++                     machine->kernel_filename, gerr->message);
++        exit(1);
++    }
++    if (kernel_size == 0 || kernel_size > ram_end - kernel_load ||
++        kernel_load + kernel_size > dtb_load) {
++        error_report("ipad1: Linux kernel '%s' (0x%zx bytes) does not fit "
++                     "between 0x%" HWADDR_PRIx " and the DTB at 0x%" HWADDR_PRIx,
++                     machine->kernel_filename, kernel_size, kernel_load, dtb_load);
++        exit(1);
++    }
++    if (address_space_write(&address_space_memory, kernel_load,
++                            MEMTXATTRS_UNSPECIFIED, kernel, kernel_size) != MEMTX_OK) {
++        error_report("ipad1: cannot stage Linux kernel at 0x%" HWADDR_PRIx,
++                     kernel_load);
++        exit(1);
++    }
++
++    fdt = load_device_tree(machine->dtb, &fdt_size);
++    if (!fdt) {
++        error_report("ipad1: cannot load DTB '%s'", machine->dtb);
++        exit(1);
++    }
++
++    if (machine->initrd_filename && machine->initrd_filename[0]) {
++        if (!g_file_get_contents(machine->initrd_filename, &initrd, &initrd_size,
++                                 &gerr)) {
++            error_report("ipad1: cannot read initrd '%s': %s",
++                         machine->initrd_filename, gerr->message);
++            exit(1);
++        }
++        if (initrd_size == 0 || initrd_size > ram_end - ram_base) {
++            error_report("ipad1: initrd '%s' (0x%zx bytes) does not fit in DRAM",
++                         machine->initrd_filename, initrd_size);
++            exit(1);
++        }
++        initrd_start = QEMU_ALIGN_DOWN(ram_end - initrd_size, 4096);
++        if (initrd_start < dtb_load + A4_LINUX_DTB_RESERVE) {
++            error_report("ipad1: initrd '%s' (0x%zx bytes) leaves no room for "
++                         "the DTB and kernel", machine->initrd_filename, initrd_size);
++            exit(1);
++        }
++        if (address_space_write(&address_space_memory, initrd_start,
++                                MEMTXATTRS_UNSPECIFIED, initrd, initrd_size) != MEMTX_OK) {
++            error_report("ipad1: cannot stage initrd at 0x%" HWADDR_PRIx,
++                         initrd_start);
++            exit(1);
++        }
++    }
++
++    if (fdt_check_header(fdt) != 0) {
++        error_report("ipad1: DTB '%s' is not a valid flattened device tree",
++                     machine->dtb);
++        exit(1);
++    }
++    if (fdt_path_offset(fdt, "/chosen") < 0) {
++        if (fdt_add_subnode(fdt, 0, "chosen") < 0) {
++            error_report("ipad1: DTB '%s' has no usable /chosen node", machine->dtb);
++            exit(1);
++        }
++    }
++    if (machine->kernel_cmdline && machine->kernel_cmdline[0]) {
++        qemu_fdt_setprop_string(fdt, "/chosen", "bootargs",
++                                machine->kernel_cmdline);
++    }
++    if (initrd_start) {
++        qemu_fdt_setprop_cell(fdt, "/chosen", "linux,initrd-start",
++                              (uint32_t)initrd_start);
++        qemu_fdt_setprop_cell(fdt, "/chosen", "linux,initrd-end",
++                              (uint32_t)(initrd_start + initrd_size));
++    }
++    fdt_pack(fdt);
++    fdt_size = fdt_totalsize(fdt);
++    if (dtb_load + fdt_size > ram_end ||
++        (initrd_start && dtb_load + fdt_size > initrd_start)) {
++        error_report("ipad1: DTB '%s' (0x%x bytes) does not fit at 0x%"
++                     HWADDR_PRIx, machine->dtb, fdt_size, dtb_load);
++        exit(1);
++    }
++    if (address_space_write(&address_space_memory, dtb_load,
++                            MEMTXATTRS_UNSPECIFIED, fdt, fdt_size) != MEMTX_OK) {
++        error_report("ipad1: cannot stage DTB at 0x%" HWADDR_PRIx, dtb_load);
++        exit(1);
++    }
++
++    /*
++     * cpu_reset leaves us in SVC mode with IRQs/FIQs masked, ARM state, MMU
++     * and D-cache off (caches are invalidated by the reset). The ARM DT boot
++     * protocol wants r0 = 0, r1 = ~0 ("no machine id", machine comes from the
++     * DT compatible string) and r2 = DTB physical address, PC = image entry.
++     */
++    s->cpu->env.regs[0] = 0;
++    s->cpu->env.regs[1] = 0xffffffff;
++    s->cpu->env.regs[2] = dtb_load;
++    cpu_set_pc(cs, kernel_load);
++}
++
+ static void ipad1_cpu_reset(void *opaque)
+ {
+     IPad1MachineState *s = IPAD1_MACHINE(opaque);
+@@ -716,6 +851,10 @@ static void ipad1_cpu_reset(void *opaque)
+ 
+     s->resume_boot = false;
+     cpu_reset(cs);
++    if (s->linux_boot) {
++        ipad1_linux_reset(s, cs);
++        return;
++    }
+     /* Across a hibernate DRAM is kept, and with it the guest's side of these. */
+     if (resume && s->pmu && ipad1_resume(s)) {
+         return;
+@@ -1334,8 +1473,13 @@ static void ipad1_init(MachineState *machine)
+     if (g_strcmp0(getenv("IT_CAMERA"), "1") == 0) {   /* camera=on for a session the app starts (no camera= yet) */
+         s->camera = true;
+     }
+-    if (!!s->kboot_path + !!s->iboot_path + !!s->bootrom_path != 1) {
+-        error_report("ipad1: specify exactly one of iboot=, bootrom=, or kboot=");
++    s->linux_boot = machine->kernel_filename != NULL;
++    if (!!s->kboot_path + !!s->iboot_path + !!s->bootrom_path + s->linux_boot != 1) {
++        error_report("ipad1: specify exactly one of -kernel, iboot=, bootrom=, or kboot=");
++        exit(1);
++    }
++    if (s->linux_boot && !machine->dtb) {
++        error_report("ipad1: -kernel Linux boot requires -dtb");
+         exit(1);
+     }
+ 
+@@ -1956,6 +2100,35 @@ static void ipad1_init(MachineState *machine)
+ 
+     s->pwroff_timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, ipad1_pwroff_tick, s);
+     s->ap_off_timer = timer_new_ms(QEMU_CLOCK_VIRTUAL, ipad1_ap_cut, s);
++    /*
++     * Transitional virtio-mmio block transport for bring-up (NOT Apple A4
++     * hardware). Gives Linux a persistent rootfs disk on this A4 machine while
++     * NAND/FMSS/USB storage paths are not wired to the kernel.
++     *
++     * Chosen to avoid the documented S5L8930 conflicts:
++     *  - 0x90000000 is above the highest modeled peripheral (DART2 window
++     *    ends ~0x89d02000) and unused in s5l8930.h / ipad1.c.
++     *  - IRQ 0x7f (VIC3 line 31) is not assigned by any S5L8930 model or
++     *    board code (previously virtio shared 0x30 with s5l8920.vxd and
++     *    its MMIO overlapped s->chipid at 0xBF500000).
++     */
++    {
++        hwaddr vbase = 0x90000000ULL;
++        int virq = 0x7f; /* VIC3 line 31, unused by S5L8930 model */
++        sysbus_create_simple("virtio-mmio", vbase, ipad1_irq(s, virq));
++    }
++    /*
++     * Second transitional virtio-mmio transport for input (virtio-keyboard /
++     * virtio-mouse). 0x90001000 sits in the same free 0x90000000 hole
++     * (first transport uses 0x90000000+0x200); IRQ 0x7e = VIC3 line 30,
++     * unused by the S5L8930 model.
++     */
++    {
++        hwaddr vbase = 0x90001000ULL;
++        int virq = 0x7e; /* VIC3 line 30, unused */
++        sysbus_create_simple("virtio-mmio", vbase, ipad1_irq(s, virq));
++    }
++
+     qemu_register_powerdown_notifier(&ipad1_powerdown_notifier);
+     qemu_register_reset(ipad1_cpu_reset, s);
+ }
+diff --git a/hw/arm/meson.build b/hw/arm/meson.build
+index d01b246..c4bfb70 100644
+--- a/hw/arm/meson.build
++++ b/hw/arm/meson.build
+@@ -180,9 +180,9 @@ endif
+ 
+ 
+ # The iOS AES/PKE models call OpenSSL directly, independent of QEMU's cipher backend.
+-if host_os == 'windows'
+-  arm_ss.add(when: 'CONFIG_IPOD_TOUCH_2G', if_true: dependency('libcrypto'))
+-endif
++# Link libcrypto on every host: on Linux the symbol otherwise only resolves if
++# another optional dependency happens to pull -lcrypto in.
++arm_ss.add(when: 'CONFIG_IPOD_TOUCH_2G', if_true: dependency('libcrypto'))
+ 
+ hw_arch += {'arm': arm_ss}
+ hw_common_arch += {'arm': arm_common_ss}

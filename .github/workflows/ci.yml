@@ -34,9 +34,30 @@ jobs:
             exit 1
           fi
 
+      - name: ShellCheck (strict on key non-legacy scripts)
+        run: |
+          shellcheck -x scripts/bootstrap.sh scripts/build-qemu-a4.sh scripts/build-kernel-a4.sh scripts/run-a4.sh scripts/run-a4-rootfs.sh scripts/install-git-hooks.sh scripts/hooks/pre-push
+
       - name: Python syntax
         run: |
-          python3 -m py_compile scripts/vmctl.py scripts/blocks-to-raw.py
+          python3 -m py_compile scripts/vmctl.py scripts/blocks-to-raw.py scripts/artifact-manifest.py tests/test_artifact_manifest.py
+
+      - name: Artifact manifest determinism + tests
+        run: |
+          python3 scripts/artifact-manifest.py
+          cp docs/generated/artifacts-manifest.json /tmp/manifest-1.json
+          python3 scripts/artifact-manifest.py
+          cmp /tmp/manifest-1.json docs/generated/artifacts-manifest.json
+          python3 tests/test_artifact_manifest.py
+
+      - name: No raw disks / build trees / secrets tracked
+        run: |
+          if git ls-files | grep -E '(\.raw$|\.qcow2$|\.venv/|^site/|^\.env)'; then
+            echo "ERROR: tracked disk/build/secret file" >&2; exit 1
+          fi
+          if git grep -nE '(ghp_|github_pat_|AKIA|BEGIN (RSA|OPENSSH) PRIVATE KEY|xox[baprs]-)' -- ':!logs/*' ':!docs/research/*' ':!qemu-ios/*' ':!kernel/*' 2>/dev/null; then
+            echo "ERROR: possible secret pattern in tracked files" >&2; exit 1
+          fi
 
       - name: Compile DTS
         run: |

@@ -1,0 +1,297 @@
+[    0.000000] Booting Linux on physical CPU 0x0
+[    0.000000] Linux version 6.17.0-rc1+ (archlinux@archlinux) (clang version 23.1.4, LLD 23.1.7) #2 SMP PREEMPT Wed Dec 30 15:07:59 IST 2026
+[    0.000000] CPU: ARMv7 Processor [410fc080] revision 0 (ARMv7), cr=10c5387d
+[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, VIPT nonaliasing instruction cache
+[    0.000000] OF: fdt: Machine model: Apple iPhone 4 (qemu-ios minimal)
+[    0.000000] earlycon: s5l0 at MMIO32 0x82500000 (options '')
+[    0.000000] printk: legacy bootconsole [s5l0] enabled
+[    0.000000] Kernel command line: earlycon=s5l,0x82500000 console=ttySAC0,115200 rdinit=/init root=/dev/vda rw rootwait panic=-1 loglevel=6 systemd.mask=omarchy-powerd.service systemd.mask=serial-getty@ttyGS0.service systemd.mask=serial-getty@ttyAMA0.service systemd.mask=dev-zram0.swap systemd.mask=systemd-zram-setup@zram0.service systemd.mask=orchard-usb-network.service systemd.mask=dev-ttyAMA0.device systemd.mask=sys-subsystem-net-devices-usb0.device systemd.mask=NetworkManager.service systemd.mask=NetworkManager-wait-online.service systemd.mask=ModemManager.service systemd.mask=bluetooth.service systemd.mask=iwd.service systemd.mask=wpa_supplicant.service systemd.mask=avahi-daemon.service systemd.mask=systemd-hostnamed.service systemd.mask=systemd-udev-settle.service
+[    0.090000] CPU0: Spectre v2: firmware did not set auxiliary control register IBE bit, system vulnerable
+[    0.140000] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.600000] SCSI subsystem initialized
+[    0.990000] Initialise system trusted keyrings
+[    1.020000] NFS: Registering the id_resolver key type
+[    1.050000] Key type id_resolver registered
+[    1.050000] Key type id_legacy registered
+[    1.060000] Key type asymmetric registered
+[    1.060000] Asymmetric key parser 'x509' registered
+[    2.390000] uart: failed to enable baudclk
+[    3.420000] virtio_blk virtio0: [vda] 25165824 512-byte logical blocks (12.9 GB/12.0 GiB)
+[    3.810000] Key type dns_resolver registered
+[    3.810000] Registering SWP/SWPB emulation handler
+[    4.050000] Loading compiled-in X.509 certificates
+[a4-initramfs] looking for root block device...
+[a4-initramfs] mounting /dev/vda -> /newroot
+P+q6E616D65\[c[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J
+[0;1;39mWelcome to [0m[38;2;23;147;209mOmarchy[0m[0;1;39m![0m
+
+]3008;start=ed868acc26434550b7141ef82fca5418;user=root;hostname=omarchy-a;machineid=77f7e97c10634522bd018bc08fe085b3;bootid=2192515c00c1467482db2efee79816b6;pid=1;pidfdid=2;comm=systemd;type=boot\[   13.950000] zram_generator::generator[80]: modprobe "zram" failed, ignoring: code exit status: 1
+[   14.860000] (generato[58]: '/usr/lib/systemd/system-generators/zram-generator' failed with exit status 1.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/dirmngr[0m.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/getty[0m.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/gpg-agent[0m.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/gpg-agent-browser[0m.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/gpg-agent-extra[0m.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/gpg-agent-ssh[0m.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/keyboxd[0m.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/modprobe[0m.
+[[0;32m  OK  [0m] Created slice [0;1;39mSlice /system/serial-getty[0m.
+[[0;32m  OK  [0m] Created slice [0;1;39mUser and Session Slice[0m.
+[[0;32m  OK  [0m] Started [0;1;39mDispatch Password Requests to Console Directory Watch[0m.
+[[0;32m  OK  [0m] Started [0;1;39mForward Password Requests to Wall Directory Watch[0m.
+[[0;32m  OK  [0m] Set up automount [0;1;39mArbitrary Executa…ormats File System Automount Point[0m.
+         Expecting device [0;1;39m/dev/ttySAC0[0m...
+[[0;32m  OK  [0m] Reached target [0;1;39mLocal dm-clone Devices[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mImage Downloads[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mLocal Integrity Protected Volumes[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mPath Units[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mRemote File Systems[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mSlice Units[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mSwaps[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mLocal Verity Protected Volumes[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mDevice-mapper event daemon FIFOs[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mQuery the User Interactively for a Password[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mProcess Core Dump Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mCredential Encryption/Decryption[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mDisk Encryption Enrollment Service Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mFactory Reset Management[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mFirst Boot Settings Service Socket[0m.
+[   21.100000] systemd[1]: systemd-hostnamed.socket: Socket service systemd-hostnamed.service not loaded, refusing.
+[   21.110000] systemd[1]: Failed to listen on Hostname Service Socket.
+[[0;1;31mFAILED[0m] Failed to listen on [0;1;39mHostname Service Socket[0m.
+See 'systemctl status systemd-hostnamed.socket' for details.
+[   21.120000] systemd[1]: Dependency failed for Apply Machine Tags Configuration.
+[[0;1;38:5:185mDEPEND[0m] Dependency failed for [0;1;39mApply Machine Tags Configuration[0m.
+[   21.120000] systemd[1]: systemd-machine-tags.service: Job systemd-machine-tags.service/start failed with result 'dependency'.
+[[0;32m  OK  [0m] Listening on [0;1;39mJournal Socket (/dev/log)[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mJournal Sockets[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mConsole Output Muting Service Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mDisk Repartitioning Service Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mSimple Block Device Backed Storage Provider[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mSimple File System Backed Storage Provider[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mSystem Install Tool[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mSystem Updates[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mTime & Date Service Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mudev Kernel Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mudev Varlink Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mUser Database Manager Socket[0m.
+         Mounting [0;1;39mPOSIX Message Queue File System[0m...
+         Mounting [0;1;39mKernel Debug File System[0m...
+         Mounting [0;1;39mKernel Trace File System[0m...
+         Mounting [0;1;39mTemporary Directory /tmp[0m...
+         Mounting [0;1;39mKernel Configuration File System[0m...
+         Starting [0;1;39mLoad Kernel Module fuse[0m...
+         Starting [0;1;39mJournal Service[0m...
+         Starting [0;1;39mLoad Kernel Modules[0m...
+         Starting [0;1;39mRemount Root and Kernel File Systems[0m...
+         Starting [0;1;39mCreate Static Device Nodes in /dev gracefully[0m...
+[[0;32m  OK  [0m] Reached target [0;1;39mLocal Encrypted Volumes[0m.
+         Starting [0;1;39mLoad udev Rules from Credentials[0m...
+         Starting [0;1;39mColdplug All udev Devices[0m...
+[[0;32m  OK  [0m] Mounted [0;1;39mPOSIX Message Queue File System[0m.
+[[0;32m  OK  [0m] Mounted [0;1;39mKernel Debug File System[0m.
+[[0;32m  OK  [0m] Mounted [0;1;39mKernel Trace File System[0m.
+[[0;32m  OK  [0m] Mounted [0;1;39mTemporary Directory /tmp[0m.
+[[0;32m  OK  [0m] Mounted [0;1;39mKernel Configuration File System[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mLoad Kernel Module fuse[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mLoad Kernel Modules[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mLoad udev Rules from Credentials[0m.
+         Starting [0;1;39mApply Kernel Variables[0m...
+         Starting [0;1;39mUser Database Manager[0m...
+[[0;32m  OK  [0m] Started [0;1;39mJournal Service[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mApply Kernel Variables[0m.
+[[0;32m  OK  [0m] Started [0;1;39mUser Database Manager[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mRemount Root and Kernel File Systems[0m.
+         Starting [0;1;39mFlush Journal to Persistent Storage[0m...
+         Starting [0;1;39mLoad/Save OS Random Seed[0m...
+[[0m[0;31m*     [0m] (1 of 5) A start job is running for…e OS Random Seed (17s / 10min 15s)
+[   38.390000] systemd-journald[99]: File /var/log/journal/77f7e97c10634522bd018bc08fe085b3/system.journal corrupted or uncleanly shut down, renaming and replacing: Device or resource busy
+M[K[[0;1;31m*[0m[0;31m*    [0m] (1 of 5) A start job is running for…e OS Random Seed (18s / 10min 15s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (1 of 5) A start job is running for…e OS Random Seed (18s / 10min 15s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (2 of 5) A start job is running for… All udev Devices (19s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (2 of 5) A start job is running for… All udev Devices (19s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (2 of 5) A start job is running for… All udev Devices (19s / no limit)
+M[K[[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev gracefully[0m.
+[K         Starting [0;1;39mJournal Log Access Socket[0m...
+         Starting [0;1;39mNetwork Time Synchronization[0m...
+         Starting [0;1;39mCreate Static Device Nodes in /dev[0m...
+[[0;32m  OK  [0m] Listening on [0;1;39mJournal Log Access Socket[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mFlush Journal to Persistent Storage[0m.
+[    [0;31m*[0;1;31m*[0m] (3 of 5) A start job is running for…ice Nodes in /dev (24s / no limit)
+M[K[     [0;31m*[0m] (3 of 5) A start job is running for…ice Nodes in /dev (25s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] (3 of 5) A start job is running for…ice Nodes in /dev (25s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (4 of 5) A start job is running for…e Synchronization (25s / 1min 50s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (4 of 5) A start job is running for…e Synchronization (26s / 1min 50s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (4 of 5) A start job is running for…e Synchronization (26s / 1min 50s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (5 of 5) A start job is running for /dev/ttySAC0 (26s / 3min)
+M[K[[0;1;31m*[0m[0;31m*    [0m] (5 of 5) A start job is running for /dev/ttySAC0 (27s / 3min)
+[   47.520000] random: crng init done
+M[K[[0m[0;31m*     [0m] (5 of 5) A start job is running for /dev/ttySAC0 (27s / 3min)
+M[K[[0;32m  OK  [0m] Finished [0;1;39mLoad/Save OS Random Seed[0m.
+[K[[0;32m  OK  [0m] Finished [0;1;39mCreate Static Device Nodes in /dev[0m.
+[[0;32m  OK  [0m] Started [0;1;39mNetwork Time Synchronization[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mPreparation for Local File Systems[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mSystem Time Set[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mLocal File Systems[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mBoot Loader Control Service Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mDisk Image Download Service Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mSystem Extension Image Management[0m.
+         Starting [0;1;39mCreate System Files and Directories[0m...
+         Starting [0;1;39mRule-based Manager for Device Events and Files[0m...
+         Starting [0;1;39mLoad JSON user/group Records from Credentials[0m...
+[[0;1;31m*[0m[0;31m*    [0m] (1 of 5) A start job is running for… from Credentials (23s / no limit)
+M[K[[0;32m  OK  [0m] Finished [0;1;39mLoad JSON user/group Records from Credentials[0m.
+[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (2 of 4) A start job is running for… All udev Devices (34s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (2 of 4) A start job is running for… All udev Devices (35s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (3 of 4) A start job is running for… Events and Files (35s / 1min 59s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (3 of 4) A start job is running for… Events and Files (36s / 1min 59s)
+M[K[    [0;31m*[0;1;31m*[0m] (3 of 4) A start job is running for… Events and Files (36s / 1min 59s)
+M[K[     [0;31m*[0m] (4 of 4) A start job is running for /dev/ttySAC0 (36s / 3min)
+M[K[    [0;31m*[0;1;31m*[0m] (4 of 4) A start job is running for /dev/ttySAC0 (37s / 3min)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (4 of 4) A start job is running for /dev/ttySAC0 (37s / 3min)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (1 of 4) A start job is running for…s and Directories (37s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (1 of 4) A start job is running for…s and Directories (38s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (1 of 4) A start job is running for…s and Directories (38s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] (2 of 4) A start job is running for… All udev Devices (38s / no limit)
+M[K[[0m[0;31m*     [0m] (2 of 4) A start job is running for… All udev Devices (39s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] (2 of 4) A start job is running for… All udev Devices (39s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (3 of 4) A start job is running for… Events and Files (39s / 1min 59s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (3 of 4) A start job is running for… Events and Files (40s / 1min 59s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (3 of 4) A start job is running for… Events and Files (40s / 1min 59s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (4 of 4) A start job is running for /dev/ttySAC0 (40s / 3min)
+M[K[    [0;31m*[0;1;31m*[0m] (4 of 4) A start job is running for /dev/ttySAC0 (41s / 3min)
+M[K[     [0;31m*[0m] (4 of 4) A start job is running for /dev/ttySAC0 (41s / 3min)
+M[K[    [0;31m*[0;1;31m*[0m] (1 of 4) A start job is running for…s and Directories (42s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (1 of 4) A start job is running for…s and Directories (42s / no limit)
+M[K[[0;32m  OK  [0m] Started [0;1;39mRule-based Manager for Device Events and Files[0m.
+[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (1 of 3) A start job is running for…s and Directories (44s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (2 of 3) A start job is running for… All udev Devices (45s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (2 of 3) A start job is running for… All udev Devices (45s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] (2 of 3) A start job is running for… All udev Devices (46s / no limit)
+M[K[[0m[0;31m*     [0m] (3 of 3) A start job is running for /dev/ttySAC0 (46s / 3min)
+M[K[[0;1;31m*[0m[0;31m*    [0m] (3 of 3) A start job is running for /dev/ttySAC0 (47s / 3min)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (3 of 3) A start job is running for /dev/ttySAC0 (47s / 3min)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (1 of 3) A start job is running for…s and Directories (47s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (1 of 3) A start job is running for…s and Directories (48s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (1 of 3) A start job is running for…s and Directories (48s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] (2 of 3) A start job is running for… All udev Devices (49s / no limit)
+M[K[[0;32m  OK  [0m] Finished [0;1;39mCreate System Files and Directories[0m.
+[K         Starting [0;1;39mRecord System Boot/Shutdown in UTMP[0m...
+[[0;32m  OK  [0m] Finished [0;1;39mRecord System Boot/Shutdown in UTMP[0m.
+[     [0;31m*[0m] (1 of 2) A start job is running for… All udev Devices (52s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] (1 of 2) A start job is running for… All udev Devices (53s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (2 of 2) A start job is running for /dev/ttySAC0 (53s / 3min)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (2 of 2) A start job is running for /dev/ttySAC0 (54s / 3min)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (2 of 2) A start job is running for /dev/ttySAC0 (54s / 3min)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (1 of 2) A start job is running for… All udev Devices (55s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] (1 of 2) A start job is running for… All udev Devices (55s / no limit)
+M[K[[0m[0;31m*     [0m] (1 of 2) A start job is running for… All udev Devices (56s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] (2 of 2) A start job is running for /dev/ttySAC0 (56s / 3min)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (2 of 2) A start job is running for /dev/ttySAC0 (57s / 3min)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (2 of 2) A start job is running for /dev/ttySAC0 (57s / 3min)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (1 of 2) A start job is running for… All udev Devices (58s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (1 of 2) A start job is running for… All udev Devices (58s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] (1 of 2) A start job is running for… All udev Devices (59s / no limit)
+M[K[     [0;31m*[0m] (2 of 2) A start job is running for /dev/ttySAC0 (59s / 3min)
+M[K[    [0;31m*[0;1;31m*[0m] (2 of 2) A start job is running for /dev/ttySAC0 (1min / 3min)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (2 of 2) A start job is running for /dev/ttySAC0 (1min / 3min)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (1 of 2) A start job is running for… udev Devices (1min 1s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (1 of 2) A start job is running for… udev Devices (1min 1s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (1 of 2) A start job is running for… udev Devices (1min 2s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] (2 of 2) A start job is running for /dev/ttySAC0 (1min 2s / 3min)
+M[K[[0m[0;31m*     [0m] (2 of 2) A start job is running for /dev/ttySAC0 (1min 3s / 3min)
+M[K[[0;1;31m*[0m[0;31m*    [0m] (2 of 2) A start job is running for /dev/ttySAC0 (1min 3s / 3min)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (1 of 2) A start job is running for… udev Devices (1min 4s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (1 of 2) A start job is running for… udev Devices (1min 4s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (1 of 2) A start job is running for… udev Devices (1min 5s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (2 of 2) A start job is running for /dev/ttySAC0 (1min 5s / 3min)
+M[K[    [0;31m*[0;1;31m*[0m] (2 of 2) A start job is running for /dev/ttySAC0 (1min 6s / 3min)
+M[K[     [0;31m*[0m] (2 of 2) A start job is running for /dev/ttySAC0 (1min 6s / 3min)
+M[K[    [0;31m*[0;1;31m*[0m] (1 of 2) A start job is running for… udev Devices (1min 7s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (1 of 2) A start job is running for… udev Devices (1min 8s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (1 of 2) A start job is running for… udev Devices (1min 8s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (2 of 2) A start job is running for /dev/ttySAC0 (1min 9s / 3min)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (2 of 2) A start job is running for /dev/ttySAC0 (1min 10s / 3min)
+M[K[[0;1;31m*[0m[0;31m*    [0m] (2 of 2) A start job is running for /dev/ttySAC0 (1min 10s / 3min)
+M[K[[0m[0;31m*     [0m] (1 of 2) A start job is running for…udev Devices (1min 11s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] (1 of 2) A start job is running for…udev Devices (1min 11s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (1 of 2) A start job is running for…udev Devices (1min 12s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (2 of 2) A start job is running for /dev/ttySAC0 (1min 12s / 3min)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (2 of 2) A start job is running for /dev/ttySAC0 (1min 13s / 3min)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (2 of 2) A start job is running for /dev/ttySAC0 (1min 13s / 3min)
+M[K[    [0;31m*[0;1;31m*[0m] (1 of 2) A start job is running for…udev Devices (1min 14s / no limit)
+M[K[     [0;31m*[0m] (1 of 2) A start job is running for…udev Devices (1min 14s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] (1 of 2) A start job is running for…udev Devices (1min 15s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] (2 of 2) A start job is running for /dev/ttySAC0 (1min 15s / 3min)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] (2 of 2) A start job is running for /dev/ttySAC0 (1min 15s / 3min)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] (2 of 2) A start job is running for /dev/ttySAC0 (1min 16s / 3min)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] (1 of 2) A start job is running for…udev Devices (1min 16s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] (1 of 2) A start job is running for…udev Devices (1min 17s / no limit)
+M[K[[0m[0;31m*     [0m] (1 of 2) A start job is running for…udev Devices (1min 17s / no limit)
+M[K[[0;32m  OK  [0m] Found device [0;1;39m/dev/ttySAC0[0m.
+[K[[0;1;31m*[0m[0;31m*    [0m] A start job is running for Coldplug…udev Devices (1min 20s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] A start job is running for Coldplug…udev Devices (1min 20s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] A start job is running for Coldplug…udev Devices (1min 21s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] A start job is running for Coldplug…udev Devices (1min 21s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] A start job is running for Coldplug…udev Devices (1min 22s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] A start job is running for Coldplug…udev Devices (1min 22s / no limit)
+M[K[     [0;31m*[0m] A start job is running for Coldplug…udev Devices (1min 23s / no limit)
+M[K[    [0;31m*[0;1;31m*[0m] A start job is running for Coldplug…udev Devices (1min 23s / no limit)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] A start job is running for Coldplug…udev Devices (1min 24s / no limit)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] A start job is running for Coldplug…udev Devices (1min 24s / no limit)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] A start job is running for Coldplug…udev Devices (1min 25s / no limit)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] A start job is running for Coldplug…udev Devices (1min 25s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] A start job is running for Coldplug…udev Devices (1min 26s / no limit)
+M[K[[0m[0;31m*     [0m] A start job is running for Coldplug…udev Devices (1min 26s / no limit)
+M[K[[0;1;31m*[0m[0;31m*    [0m] A start job is running for Coldplug…udev Devices (1min 27s / no limit)
+M[K[[0;32m  OK  [0m] Finished [0;1;39mColdplug All udev Devices[0m.
+[K[[0;32m  OK  [0m] Reached target [0;1;39mSystem Initialization[0m.
+[[0;32m  OK  [0m] Started [0;1;39mDiscard unused filesystem blocks once a week[0m.
+[[0;32m  OK  [0m] Started [0;1;39mDaily verification of password and group files[0m.
+[[0;32m  OK  [0m] Started [0;1;39mDaily Cleanup of Temporary Directories[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mTimer Units[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mD-Bus System Message Bus Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mGnuPG network certifi…ent daemon for /etc/pacman.d/gnupg[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mGnuPG cryptographic a… browsers) for /etc/pacman.d/gnupg[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mGnuPG cryptographic a…estricted) for /etc/pacman.d/gnupg[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mGnuPG cryptographic a…emulation) for /etc/pacman.d/gnupg[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mGnuPG cryptographic a…rase cache for /etc/pacman.d/gnupg[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mGnuPG public key mana…nt service for /etc/pacman.d/gnupg[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mAuthorization Manager Agent Helper[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mUser Login Management Varlink Socket[0m.
+[[0;32m  OK  [0m] Listening on [0;1;39mVirtual Machine and C…tainer Registration Service Socket[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mSocket Units[0m.
+         Starting [0;1;39mD-Bus System Message Bus[0m...
+[[0;31m*[0;1;31m*[0m[0;31m*   [0m] A start job is running for D-Bus Sy… Message Bus (1min 30s / 2min 57s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] A start job is running for D-Bus Sy… Message Bus (1min 30s / 2min 57s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] A start job is running for D-Bus Sy… Message Bus (1min 31s / 2min 57s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] A start job is running for D-Bus Sy… Message Bus (1min 31s / 2min 57s)
+M[K[    [0;31m*[0;1;31m*[0m] A start job is running for D-Bus Sy… Message Bus (1min 32s / 2min 57s)
+M[K[     [0;31m*[0m] A start job is running for D-Bus Sy… Message Bus (1min 32s / 2min 57s)
+M[K[    [0;31m*[0;1;31m*[0m] A start job is running for D-Bus Sy… Message Bus (1min 33s / 2min 57s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] A start job is running for D-Bus Sy… Message Bus (1min 33s / 2min 57s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] A start job is running for D-Bus Sy… Message Bus (1min 34s / 2min 57s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] A start job is running for D-Bus Sy… Message Bus (1min 34s / 2min 57s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] A start job is running for D-Bus Sy… Message Bus (1min 35s / 2min 57s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] A start job is running for D-Bus Sy… Message Bus (1min 35s / 2min 57s)
+M[K[[0;32m  OK  [0m] Started [0;1;39mD-Bus System Message Bus[0m.
+[K[[0;32m  OK  [0m] Reached target [0;1;39mBasic System[0m.
+         Starting [0;1;39mRun the kernel's unbound … copy among it, on the big cores[0m...
+         Starting [0;1;39mOmarchy A power profiles daemon[0m...
+         Starting [0;1;39mSSH on every interface; k…nstaller imports the computer's)[0m...
+[[0;32m  OK  [0m] Started [0;1;39mSeat management daemon[0m.
+         Starting [0;1;39mUser Login Management[0m...
+         Starting [0;1;39mPermit User Sessions[0m...
+[[0;32m  OK  [0m] Started [0;1;39mSSH on every interface; ke… installer imports the computer's)[0m.
+[[0m[0;31m*     [0m] (3 of 4) A start job is running for…ofiles daemon (1min 43s / 3min 6s)
+M[K[[0;32m  OK  [0m] Started [0;1;39mOmarchy A power profiles daemon[0m.
+[K[[0;32m  OK  [0m] Finished [0;1;39mRun the kernel's unbound …me copy among it, on the big cores[0m.
+[[0;32m  OK  [0m] Finished [0;1;39mPermit User Sessions[0m.
+[[0;32m  OK  [0m] Started [0;1;39mGreeter daemon[0m.
+[[0;32m  OK  [0m] Started [0;1;39mSerial Getty on ttySAC0[0m.
+[[0;32m  OK  [0m] Reached target [0;1;39mLogin Prompts[0m.
+[[0;32m  OK  [0m] Started [0;1;39mUser Login Management[0m.
+[!p]104\[0m[?7h[1G[0J[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J[18t7[32766;32766H[6n8]3008;start=a91ac7eeb6f545a69d206490cc225f17;user=root;hostname=omarchy-a;machineid=77f7e97c10634522bd018bc08fe085b3;bootid=2192515c00c1467482db2efee79816b6;pid=194;pidfdid=195;comm=(agetty);servicename=serial-getty@ttySAC0.service;invocationid=aa53d9cf76f0400c9d2930bccbe940bd;type=service\P+q6E616D65\[c
+Omarchy 6.17.0-rc1+ (ttySAC0)
+
+omarchy-a login: [  169.990000] systemd-journald[99]: File /var/log/journal/77f7e97c10634522bd018bc08fe085b3/user-1000.journal corrupted or uncleanly shut down, renaming and replacing: Device or resource busy

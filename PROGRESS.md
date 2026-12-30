@@ -106,3 +106,41 @@ Completed reports copied to `docs/research/`:
 - alarm-kernel (ALARM linux-armv7 config lacks ARCH_VIRT)
 Running: remnants2, omarchy-root2, a4-hw2, virt-a8.
 Cancelled by harness earlier (replaced by fresh sessions): kernel-a4, omarchy-root, remnants, a4-hardware, qemu-install (qemu installed directly instead).
+
+---
+
+## 2026-12-30 (evening) — M6 hardening + M9 input transport + site editorial
+
+### M6 hardening — MMIO/IRQ collision resolved (verified)
+- Moved transitional `virtio-mmio` block transport off the CHIPID overlap:
+  - MMIO `0xBF500000` → `0x90000000` (free hole above DART2 window).
+  - IRQ `0x30` (shared with `s5l8920.vxd`) → `0x7f` (VIC3 line 31, unused).
+- DTS node `virtio_blk_mmio@90000000` updated (`interrupts = <0x1f>` on `vic3`).
+- QEMU rebuilt; A4 initramfs shell still boots; rootfs boot still enumerates
+  `virtio_blk virtio0: [vda] 25165824 512-byte logical blocks (12.0 GiB)`.
+- Patch regenerated (`patches/qemu/ipad1-linux-loader.patch`, 247 lines) and
+  `git apply --check` passes on pinned `caccc2bd`.
+- Errata + memory-map docs updated; `0x8bf506000` confirmed a transcription
+  error (real value `0xBF500000`, 32-bit).
+
+### M9 input — virtio-input transport (implemented; kernel rebuild pending)
+- Added 2nd virtio-mmio transport `0x90001000` IRQ `0x7e` (VIC3:30) for
+  `virtio-keyboard-device` on `virtio-mmio-bus.1`.
+- Added 3rd transport `0x90002000` IRQ `0x7d` (VIC3:29) for
+  `virtio-mouse-device` on `virtio-mmio-bus.2`.
+- DTS nodes `virtio_input_mmio@90001000`, `virtio_pointer_mmio@90002000`.
+- Enabled `CONFIG_VIRTIO_INPUT=y` + `CONFIG_INPUT_EVDEV=y`; kernel zImage
+  rebuild in `logs/kernel-input-build.log`.
+- QEMU `info qtree` confirms two/three virtio-mmio buses and keyboard attach.
+- NOT yet verified: `/dev/input/event*` and key/pointer events in guest.
+
+### Website
+- Editorial logo-first hero (eyebrow, 84px mark, clamp(4–8.5rem) title,
+  one-line sub, primary CTA + View Repository, scroll cue).
+- 56px header with single centered native Material search (⌘K), theme toggle,
+  GitHub link; duplicate custom trigger removed.
+- Below fold: M6–M9 linked strip, dual `-M iPhone-4`/`-M virt` output tabs,
+  architecture/errata audit grid.
+- Paper `#F4F1EA`/olive `#3F6212` light; obsidian `#0E100F`/lime `#A3E635` dark.
+- `mkdocs build --strict` clean; internal-link checker 0 broken refs;
+  manifest generator + tests pass.

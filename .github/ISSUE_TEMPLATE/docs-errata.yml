@@ -1,0 +1,16 @@
+name: Documentation errata
+description: Report a stale claim, broken reference, or wrong address/value
+labels: ["documentation"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page / section
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: Claim and source evidence to cite
+    validations:
+      required: true

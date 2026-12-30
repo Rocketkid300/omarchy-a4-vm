@@ -4,271 +4,94 @@
 
 {% block container %}
 <main class="a4-home">
-  <!-- HERO -->
-  <section class="a4-hero">
-    <div class="a4-wrap">
-      <div class="a4-hero__grid">
-        <div>
-          <p class="a4-kicker">S5L8930 · ARMv7-A · N90AP · QEMU 11.0.5 · Linux 6.17-rc1+</p>
-          <h1 class="a4-hero__title">A4 LAB</h1>
-          <p class="a4-hero__subtitle">Hardware Research · Linux Porting · QEMU Emulation</p>
-          <p class="a4-hero__lead">
-            Field notes and reproducible source for booting <strong>mainline-derived Linux 6.17</strong> and
-            the <strong>Omarchy A (ARMv7)</strong> userspace directly on
-            <code>qemu-ios -M iPhone-4</code>. No mock interface, no hiding transitional scaffolding:
-            every register address, overlap, failed boot, and serial log is recorded as observed.
-          </p>
-          <div class="a4-actions">
-            <a class="a4-btn a4-btn--primary" href="tutorials/01-project-and-goal/">Start the bring-up guide →</a>
-            <a class="a4-btn" href="CURRENT_STATE/">Live engineering state</a>
-            <a class="a4-btn" href="development/PATCH_MANAGEMENT/">Build from source</a>
-          </div>
-          <div class="a4-hero__links">
-            <a href="https://github.com/Rocketkid300/omarchy-a4-vm">GitHub repository</a>
-            <a href="qemu/IPHONE4_MACHINE/">ipad1-linux-loader.patch</a>
-            <a href="hardware/MEMORY_MAP/">Memory map</a>
-            <a href="gallery/">Evidence gallery</a>
-            <a href="research/iceman-s5l8930-hardware-map/">Research archive</a>
-          </div>
-        </div>
-
-        <figure class="a4-plate">
-          <div class="a4-plate__top">
-            <span>FIG. 01 · 640×960</span>
-            <span>TARGET UI</span>
-          </div>
-          <img src="screenshots/perf1-desktop.png" alt="Omarchy A lockscreen running at 640x960 inside the generic ARM virt control VM" />
-          <figcaption class="a4-plate__cap">
-            <strong>Control VM (-M virt)</strong> — Omarchy A lockscreen at 640×960 (pixman software render).
-            On <code>-M iPhone-4</code>, boot currently reaches <code>ttySAC0</code> login and
-            <code>graphical.target</code>; desktop output capture is next.
-          </figcaption>
-        </figure>
+  <!-- EDITORIAL HERO -->
+  <section class="a4-hero a4-hero--ed" id="top">
+    <div class="a4-hero-ed__grid">
+      <p class="a4-hero-ed__eyebrow">APPLE A4 · S5L8930 · LINUX 6.17-RC1+ · QEMU 11.0.5</p>
+      <div class="a4-hero-ed__lockup">
+        <img class="a4-hero-ed__mark a4-monogram" src="assets/brand/a4-monogram-light.svg" alt="A4 LAB" width="84" height="62" />
+        <h1 class="a4-hero-ed__title">A4 LAB</h1>
       </div>
+      <p class="a4-hero-ed__sub">Reproducible bare-metal emulation and mainline Linux 6.17 bring-up for Apple S5L8930 (N90AP) under qemu-ios.</p>
+      <div class="a4-actions a4-actions--ed">
+        <a class="a4-btn a4-btn--primary" href="tutorials/01-project-and-goal/">Read Bring-Up Guide →</a>
+        <a class="a4-btn" href="https://github.com/Rocketkid300/omarchy-a4-vm">View Repository</a>
+      </div>
+      <a class="a4-scroll-cue" href="#status">01 / Milestones &amp; Errata ↓</a>
     </div>
   </section>
 
-  <!-- STATUS LEDGER -->
-  <section class="a4-ledger" aria-label="Engineering status ledger">
+  <!-- 01 BRING-UP STATUS -->
+  <section class="a4-ledger" id="status" aria-label="Bring-up status">
     <div class="a4-wrap">
+      <div class="a4-sec-head"><span class="a4-sec-num">01</span><h2>Bring-Up Status</h2></div>
       <div class="a4-ledger__grid">
         <a class="a4-ledger__cell" href="qemu/IPHONE4_MACHINE/">
-          <div class="a4-ledger__key"><span class="a4-dot a4-dot--warn"></span>M6 · A4 QEMU</div>
-          <div class="a4-ledger__val">Partial</div>
-          <div class="a4-ledger__note">-M iPhone-4 Linux loader patched</div>
+          <span class="a4-ledger__key"><span class="a4-dot a4-dot--warn"></span>M6 · A4 QEMU</span>
+          <span class="a4-ledger__val">Partial</span>
         </a>
         <a class="a4-ledger__cell" href="tutorials/03-boot-a4-linux-shell/">
-          <div class="a4-ledger__key"><span class="a4-dot a4-dot--ok"></span>M7 · Linux on A4</div>
-          <div class="a4-ledger__val">Verified</div>
-          <div class="a4-ledger__note">6.17-rc1+ → BusyBox ~ # (ttySAC0)</div>
+          <span class="a4-ledger__key"><span class="a4-dot a4-dot--ok"></span>M7 · Linux on A4</span>
+          <span class="a4-ledger__val">Verified</span>
         </a>
         <a class="a4-ledger__cell" href="omarchy/OMARCHY_A4_PORT/">
-          <div class="a4-ledger__key"><span class="a4-dot a4-dot--warn"></span>M8 · Omarchy A4</div>
-          <div class="a4-ledger__val">Login Reached</div>
-          <div class="a4-ledger__note">multi-user + graphical.target log</div>
+          <span class="a4-ledger__key"><span class="a4-dot a4-dot--warn"></span>M8 · Omarchy A4</span>
+          <span class="a4-ledger__val">Login Reached</span>
         </a>
         <a class="a4-ledger__cell" href="tutorials/05-graphical-bringup/">
-          <div class="a4-ledger__key"><span class="a4-dot a4-dot--gap"></span>M9 · 640×960 UI</div>
-          <div class="a4-ledger__val">Open</div>
-          <div class="a4-ledger__note">No input device or UI capture yet</div>
+          <span class="a4-ledger__key"><span class="a4-dot a4-dot--gap"></span>M9 · 640×960 UI</span>
+          <span class="a4-ledger__val">Open</span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- ARCHITECTURE PLATE -->
-  <section class="a4-band a4-band--deep">
+  <!-- 02 OBSERVED HARDWARE OUTPUT -->
+  <section class="a4-band" id="output">
     <div class="a4-wrap">
-      <div class="a4-band__head">
-        <div>
-          <p class="a4-kicker" style="margin:0;">Architecture</p>
-          <h2 class="a4-band__title">Native S5L8930 models vs transitional scaffolding</h2>
+      <div class="a4-sec-head"><span class="a4-sec-num">02</span><h2>Observed Hardware Output</h2></div>
+      <div class="a4-dual" id="dual-target" data-component="dual-target">
+        <div class="a4-dual__tabs" role="tablist" aria-label="Evidence target">
+          <button class="a4-dual__tab a4-dual__tab--active" role="tab" aria-selected="true" data-target="a4">-M iPhone-4</button>
+          <button class="a4-dual__tab" role="tab" aria-selected="false" data-target="virt">-M virt</button>
         </div>
-        <a class="a4-band__more" href="architecture/OVERVIEW/">Inspect memory map, IRQ routing &amp; boot handoff →</a>
-      </div>
-      <div class="a4-diagram-plate">
-        <img src="assets/diagrams/system-architecture.svg" alt="System architecture comparing -M iPhone-4 native S5L8930 models and transitional virtio-mmio/simplefb aids against the -M virt control VM" />
-      </div>
-    </div>
-  </section>
-
-  <!-- BRING-UP GUIDE (TUTORIALS) -->
-  <section class="a4-band">
-    <div class="a4-wrap">
-      <div class="a4-band__head">
-        <div>
-          <p class="a4-kicker" style="margin:0;">Bring-Up Guide</p>
-          <h2 class="a4-band__title">From empty checkout to A4 Linux shell</h2>
+        <div class="a4-dual__panel" data-panel="a4" role="tabpanel">
+          <div class="a4-plate__top"><span>ttySAC0 · a4-serial-1.log</span><span>captured</span></div>
+          <pre class="a4-dual__serial" id="dual-a4-serial"></pre>
         </div>
-        <a class="a4-band__more" href="tutorials/">All tutorials →</a>
-      </div>
-      <div class="a4-toc">
-        <a class="a4-toc__row" href="tutorials/01-project-and-goal/">
-          <span class="a4-toc__num">01</span>
-          <span class="a4-toc__name">What we are actually building</span>
-          <span class="a4-toc__desc">Why Apple A4 is hard, how generic ARM virt differs from -M iPhone-4, and what is proven vs transitional.</span>
-          <span class="a4-st a4-st--ok">Read</span>
-        </a>
-        <a class="a4-toc__row" href="tutorials/02-build-qemu-and-kernel/">
-          <span class="a4-toc__num">02</span>
-          <span class="a4-toc__name">Bootstrap &amp; build qemu-ios + kernel</span>
-          <span class="a4-toc__desc">Pin commits from dependencies.lock, apply ipad1-linux-loader.patch, compile with Clang/LLD and DTB.</span>
-          <span class="a4-st a4-st--ok">Reproducible</span>
-        </a>
-        <a class="a4-toc__row" href="tutorials/03-boot-a4-linux-shell/">
-          <span class="a4-toc__num">03</span>
-          <span class="a4-toc__name">First A4 Linux boot &amp; BusyBox shell</span>
-          <span class="a4-toc__desc">Boot zImage + minimal DTB + 634 KiB initramfs on -M iPhone-4 and verify earlycon s5l + ttySAC0.</span>
-          <span class="a4-st a4-st--ok">Verified</span>
-        </a>
-        <a class="a4-toc__row" href="tutorials/04-boot-omarchy-rootfs/">
-          <span class="a4-toc__num">04</span>
-          <span class="a4-toc__name">Booting the Omarchy ARMv7 rootfs</span>
-          <span class="a4-toc__desc">Mount omarchy-a4-root-a4.raw over transitional virtio-mmio, switch_root to systemd, reach login.</span>
-          <span class="a4-st a4-st--warn">Partial</span>
-        </a>
-        <a class="a4-toc__row" href="tutorials/05-graphical-bringup/">
-          <span class="a4-toc__num">05</span>
-          <span class="a4-toc__name">Towards an interactive 640×960 desktop</span>
-          <span class="a4-toc__desc">Diagnosing greetd/labwc/quickshell on simpledrm, missing display backend flags, and empty input devices.</span>
-          <span class="a4-st a4-st--gap">Experimental</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- FIELD LOG + COMPACT ROADMAP -->
-  <section class="a4-band a4-band--deep">
-    <div class="a4-wrap">
-      <div class="a4-split">
-        <div>
-          <p class="a4-kicker" style="margin:0;">Lab Log</p>
-          <h2 class="a4-band__title" style="margin-bottom:1.1rem;">Recent milestones &amp; raw output</h2>
-          <ul class="a4-log-list">
-            <li>
-              <span class="a4-log-tag">AUDIT · 12-30</span>
-              <span><strong>Two real collisions found in ipad1.c:</strong> transitional <code>virtio-mmio</code> overlaps <code>s-&gt;chipid</code> at <code>0xBF500000</code> and shares IRQ <code>0x30</code> with <code>s5l8920.vxd</code>. Also noted <code>build-qemu-a4.sh</code> compiles without SDL/GTK/VNC.</span>
-            </li>
-            <li>
-              <span class="a4-log-tag">M8 · EXP 3</span>
-              <span><strong>Graphical target reached on A4:</strong> <code>logs/a4-omarchy-graphical-3.log</code> reaches <code>Started Greeter daemon</code> and <code>Reached target Graphical Interface</code> after masking 17 blocking units; ends at <code>omarchy-a login:</code>.</span>
-            </li>
-            <li>
-              <span class="a4-log-tag">M8 · LOGIN</span>
-              <span><strong>Multi-user Omarchy boot verified:</strong> <code>logs/a4-omarchy-3.log</code> probes <code>simpledrmdrmfb</code> at <code>0x4F700000</code>, attaches <code>/dev/vda</code> (12.0 GiB), boots systemd to login prompt.</span>
-            </li>
-            <li>
-              <span class="a4-log-tag">M7 · SHELL</span>
-              <span><strong>First A4 Linux shell:</strong> <code>logs/a4-serial-1.log</code> boots <code>Linux 6.17.0-rc1+</code> to <code>~ #</code> in 5.42 s over <code>ttySAC0</code> (irq 38).</span>
-            </li>
-          </ul>
-
-          <div class="a4-tty">
-            <div class="a4-tty__bar">
-              <span>-M iPhone-4 · serial capture</span>
-              <span class="a4-tty__src">logs/a4-serial-1.log</span>
-            </div>
-<pre><span class="t-dim">[    0.000000]</span> Linux version 6.17.0-rc1+ (clang 23.1.4, LLD 23.1.7)
-<span class="t-dim">[    0.000000]</span> OF: fdt: Machine model: <span class="t-hi">Apple iPhone 4 (qemu-ios minimal)</span>
-<span class="t-dim">[    0.000000]</span> earlycon: s5l0 at MMIO32 0x82500000 (options '')
-<span class="t-dim">[    2.910000]</span> 82500000.serial: ttySAC0 at MMIO 0x82500000 (irq = 38) is a APPLE S5L
-<span class="t-dim">[    2.920000]</span> printk: legacy console <span class="t-ok">[ttySAC0] enabled</span>
-<span class="t-dim">[    5.420000]</span> Run /init as init process
-<span class="t-ok">[a4-initramfs]</span> cmdline: earlycon=s5l,0x82500000 console=ttySAC0,115200 rdinit=/init
-<span class="t-hi">~ #</span></pre>
-          </div>
-        </div>
-
-        <div>
-          <p class="a4-kicker" style="margin:0;">Roadmap</p>
-          <h2 class="a4-band__title" style="margin-bottom:1.1rem;">M5 – M11 status</h2>
-          <table class="a4-road">
-            <tbody>
-              <tr>
-                <td>M5</td>
-                <td>Generic ARM <code>virt</code> control VM (revalidate fallback)</td>
-                <td><span class="a4-st a4-st--warn">Legacy</span></td>
-              </tr>
-              <tr>
-                <td>M6</td>
-                <td>Genuine A4 QEMU machine + Linux loader</td>
-                <td><span class="a4-st a4-st--warn">Partial</span></td>
-              </tr>
-              <tr>
-                <td>M7</td>
-                <td>Linux 6.17-rc1+ on A4 → BusyBox shell</td>
-                <td><span class="a4-st a4-st--ok">Verified</span></td>
-              </tr>
-              <tr>
-                <td>M8</td>
-                <td>Omarchy userspace → login / graphical target</td>
-                <td><span class="a4-st a4-st--warn">Partial</span></td>
-              </tr>
-              <tr>
-                <td>M9</td>
-                <td>Input devices, display backend, 640×960 desktop</td>
-                <td><span class="a4-st a4-st--gap">Open</span></td>
-              </tr>
-              <tr>
-                <td>M10</td>
-                <td>TCG boot / CPU / RAM / rendering benchmarks</td>
-                <td><span class="a4-st">Planned</span></td>
-              </tr>
-              <tr>
-                <td>M11</td>
-                <td>Fresh-clone end-to-end build &amp; boot delivery</td>
-                <td><span class="a4-st a4-st--warn">Partial</span></td>
-              </tr>
-            </tbody>
-          </table>
-
-          <div class="a4-refs">
-            <a href="hardware/MEMORY_MAP/">→ Physical memory map</a>
-            <a href="hardware/INTERRUPTS_AND_UART/">→ PL192 VIC &amp; UART0</a>
-            <a href="architecture/BOOT_FLOW/">→ CPU reset handoff</a>
-            <a href="kernel/DEVICE_TREE/">→ Minimal DTS nodes</a>
-            <a href="development/GIT_WORKFLOW/">→ Git &amp; branch guard</a>
-            <a href="decisions/DECISION_INDEX/">→ Design decisions</a>
-            <a href="https://github.com/Rocketkid300/omarchy-a4-vm/issues">→ Open issues (#1–#6)</a>
-            <a href="https://github.com/Rocketkid300/omarchy-a4-vm/releases">→ Milestone tags</a>
-          </div>
+        <div class="a4-dual__panel" data-panel="virt" role="tabpanel" hidden>
+          <div class="a4-plate__top"><span>-M virt reference</span><span>640×960 · not A4</span></div>
+          <img src="screenshots/perf1-desktop.png" alt="Omarchy A lockscreen at 640x960 on generic ARM virt control VM (reference, not A4)" />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- EVIDENCE STRIP -->
-  <section class="a4-band">
+  <!-- 03 ARCHITECTURE & SOURCE AUDIT -->
+  <section class="a4-band a4-band--deep" id="audit">
     <div class="a4-wrap">
-      <div class="a4-band__head">
-        <div>
-          <p class="a4-kicker" style="margin:0;">Visual Evidence</p>
-          <h2 class="a4-band__title">Actual captures (labeled honestly by machine)</h2>
+      <div class="a4-sec-head"><span class="a4-sec-num">03</span><h2>Architecture &amp; Source Audit</h2></div>
+      <div class="a4-audit">
+        <div class="a4-audit__item">
+          <h3>S5L8930 MMIO mapping</h3>
+          <p>Reported <code>0x8bf506000</code> overlap requires source revalidation — the verified address is <code>0xBF500000</code> (CHIPID vs transitional virtio-mmio), resolved in M6 hardening by moving virtio-mmio to <code>0x90000000</code>.</p>
+          <a href="errata/">Errata &amp; memory map →</a>
         </div>
-        <a class="a4-band__more" href="gallery/">Open full gallery &amp; serial proofs →</a>
-      </div>
-      <div class="a4-strip">
-        <figure>
-          <img src="screenshots/task1-lock-cleanboot.png" alt="Clean boot lock screen at 640x960 in generic virt VM" />
-          <figcaption>
-            <strong>CONTROL VM (-M virt) · 640×960</strong>
-            Clean-boot PIN screen rendered via pixman before wallpaper decode.
-          </figcaption>
-        </figure>
-        <figure>
-          <img src="screenshots/task1-pin-after-123456.png" alt="PIN entry on Omarchy A lockscreen at 640x960 in generic virt VM" />
-          <figcaption>
-            <strong>CONTROL VM (-M virt) · INPUT</strong>
-            All 6 PIN digits accepted after releasing <code>omarchy-powerd</code> EVIOCGRAB.
-          </figcaption>
-        </figure>
-        <figure>
-          <img src="screenshots/perf1-unlocked.png" alt="Unlocked Omarchy A desktop at 640x960 in generic virt VM" />
-          <figcaption>
-            <strong>CONTROL VM (-M virt) · DESKTOP</strong>
-            Target UI geometry: 640×960 portrait Omarchy A session (Quickshell + Labwc).
-          </figcaption>
-        </figure>
+        <div class="a4-audit__item">
+          <h3>VIC1 IRQ sharing</h3>
+          <p>Reported <code>VIC1:0x30</code> sharing between <code>virtio-mmio</code> and <code>s5l8920.vxd</code> requires source revalidation. Transitional virtio now uses <code>0x7f</code> (VIC3 line 31); VXD keeps <code>0x30</code>.</p>
+          <a href="hardware/INTERRUPTS_AND_UART/">Interrupts &amp; UART →</a>
+        </div>
+        <div class="a4-audit__item">
+          <h3>Quick-start build &amp; run</h3>
+          <p><code>scripts/bootstrap.sh</code> → <code>scripts/build-qemu-a4.sh</code> → <code>scripts/build-kernel-a4.sh</code> → <code>scripts/run-a4.sh</code> (or <code>run-a4-rootfs.sh</code>).</p>
+          <a href="development/PATCH_MANAGEMENT/">Build &amp; patches →</a>
+        </div>
+        <div class="a4-audit__item">
+          <h3>Patches, kernel &amp; boot logs</h3>
+          <p><code>patches/qemu/ipad1-linux-loader.patch</code>, <code>kernel/config/s5l8930-a4-build.config</code>, <code>logs/a4-serial-1.log</code>.</p>
+          <a href="architecture/BOOT_TIMELINE/">Boot timeline →</a>
+        </div>
       </div>
     </div>
   </section>

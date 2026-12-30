@@ -1,0 +1,358 @@
+{
+ "source": "logs/a4-serial-1.log",
+ "target": "-M iPhone-4 (Apple A4 / S5L8930, qemu-ios minimal)",
+ "entries": [
+  {
+   "i": 0,
+   "t": "[    0.000000] Booting Linux on physical CPU 0x0"
+  },
+  {
+   "i": 1,
+   "t": "[    0.000000] Linux version 6.17.0-rc1+ (archlinux@archlinux) (clang version 23.1.4, LLD 23.1.7) #1 SMP PREEMPT Wed Dec 30 14:44:39 IST 2026"
+  },
+  {
+   "i": 2,
+   "t": "[    0.000000] CPU: ARMv7 Processor [410fc080] revision 0 (ARMv7), cr=10c5387d"
+  },
+  {
+   "i": 3,
+   "t": "[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, VIPT nonaliasing instruction cache"
+  },
+  {
+   "i": 4,
+   "t": "[    0.000000] OF: fdt: Machine model: Apple iPhone 4 (qemu-ios minimal)",
+   "a": "soc"
+  },
+  {
+   "i": 5,
+   "t": "[    0.000000] earlycon: s5l0 at MMIO32 0x82500000 (options '')",
+   "a": "uart"
+  },
+  {
+   "i": 6,
+   "t": "[    0.000000] printk: legacy bootconsole [s5l0] enabled"
+  },
+  {
+   "i": 7,
+   "t": "[    0.000000] printk: debug: skip boot console de-registration."
+  },
+  {
+   "i": 8,
+   "t": "[    0.000000] Memory policy: Data cache writeback"
+  },
+  {
+   "i": 9,
+   "t": "[    0.000000] cma: Reserved 96 MiB at 0x59c00000"
+  },
+  {
+   "i": 10,
+   "t": "[    0.000000] Zone ranges:",
+   "a": "ram"
+  },
+  {
+   "i": 11,
+   "t": "[    0.000000]   Normal   [mem 0x0000000040000000-0x000000005fffffff]"
+  },
+  {
+   "i": 12,
+   "t": "[    0.000000]   HighMem  empty"
+  },
+  {
+   "i": 13,
+   "t": "[    0.000000] Movable zone start for each node"
+  },
+  {
+   "i": 14,
+   "t": "[    0.000000] Early memory node ranges"
+  },
+  {
+   "i": 15,
+   "t": "[    0.000000]   node   0: [mem 0x0000000040000000-0x000000005fffffff]"
+  },
+  {
+   "i": 16,
+   "t": "[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000005fffffff]"
+  },
+  {
+   "i": 17,
+   "t": "[    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT"
+  },
+  {
+   "i": 18,
+   "t": "[    0.000000] CPU: All CPU(s) started in SVC mode."
+  },
+  {
+   "i": 19,
+   "t": "[    0.000000] percpu: Embedded 20 pages/cpu s49772 r8192 d23956 u81920"
+  },
+  {
+   "i": 20,
+   "t": "[    0.000000] pcpu-alloc: s49772 r8192 d23956 u81920 alloc=20*4096"
+  },
+  {
+   "i": 21,
+   "t": "[    0.000000] pcpu-alloc: [0] 0 "
+  },
+  {
+   "i": 22,
+   "t": "[    0.000000] Kernel command line: earlycon=s5l,0x82500000 console=ttySAC0,115200 rdinit=/init panic=-1 loglevel=8 keep_bootcon",
+   "a": "cmdline"
+  },
+  {
+   "i": 23,
+   "t": "[    0.000000] printk: log buffer data + meta data: 131072 + 409600 = 540672 bytes"
+  },
+  {
+   "i": 24,
+   "t": "[    0.000000] Dentry cache hash table entries: 65536 (order: 6, 262144 bytes, linear)"
+  },
+  {
+   "i": 25,
+   "t": "[    0.000000] Inode-cache hash table entries: 32768 (order: 5, 131072 bytes, linear)"
+  },
+  {
+   "i": 26,
+   "t": "[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 131072"
+  },
+  {
+   "i": 27,
+   "t": "[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off"
+  },
+  {
+   "i": 28,
+   "t": "[    0.000000] SLUB: HWalign=16, Order=0-3, MinObjects=0, CPUs=1, Nodes=1"
+  },
+  {
+   "i": 29,
+   "t": "[    0.000000] ftrace: allocating 40765 entries in 120 pages"
+  },
+  {
+   "i": 30,
+   "t": "[    0.000000] ftrace: allocated 120 pages with 4 groups"
+  },
+  {
+   "i": 31,
+   "t": "[    0.000000] Running RCU self tests"
+  },
+  {
+   "i": 32,
+   "t": "[    0.000000] Running RCU synchronous self tests"
+  },
+  {
+   "i": 33,
+   "t": "[    0.000000] rcu: Preemptible hierarchical RCU implementation."
+  },
+  {
+   "i": 34,
+   "t": "[    0.000000] rcu: \tRCU event tracing is enabled."
+  },
+  {
+   "i": 35,
+   "t": "[    0.000000] rcu: \tRCU lockdep checking is enabled."
+  },
+  {
+   "i": 36,
+   "t": "[    0.000000] rcu: \tRCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=1."
+  },
+  {
+   "i": 37,
+   "t": "[    0.000000] \tTrampoline variant of Tasks RCU enabled."
+  },
+  {
+   "i": 38,
+   "t": "[    0.000000] \tRude variant of Tasks RCU enabled."
+  },
+  {
+   "i": 39,
+   "t": "[    0.000000] \tTracing variant of Tasks RCU enabled."
+  },
+  {
+   "i": 40,
+   "t": "[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies."
+  },
+  {
+   "i": 41,
+   "t": "[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1"
+  },
+  {
+   "i": 42,
+   "t": "[    0.000000] Running RCU synchronous self tests"
+  },
+  {
+   "i": 43,
+   "t": "[    0.000000] RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1."
+  },
+  {
+   "i": 44,
+   "t": "[    0.000000] RCU Tasks Rude: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1."
+  },
+  {
+   "i": 45,
+   "t": "[    0.000000] RCU Tasks Trace: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1."
+  },
+  {
+   "i": 46,
+   "t": "[    0.000000] NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 16"
+  },
+  {
+   "i": 47,
+   "t": "[    0.000000] VIC @(ptrval): id 0x00041192, vendor 0x41",
+   "a": "vic"
+  },
+  {
+   "i": 48,
+   "t": "[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention."
+  },
+  {
+   "i": 49,
+   "t": "[    0.000000] clocksource: timer: mask: 0xffffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns",
+   "a": "timer"
+  },
+  {
+   "i": 50,
+   "t": "[    0.000000] Console: colour dummy device 80x30"
+  },
+  {
+   "i": 51,
+   "t": "[    0.000000] Lock dependency validator: Copyright (c) 2006 Red Hat, Inc., Ingo Molnar"
+  },
+  {
+   "i": 52,
+   "t": "[    0.000000] ... MAX_LOCKDEP_SUBCLASSES:  8"
+  },
+  {
+   "i": 53,
+   "t": "[    0.000000] ... MAX_LOCK_DEPTH:          48"
+  },
+  {
+   "i": 54,
+   "t": "[    0.000000] ... MAX_LOCKDEP_KEYS:        8192"
+  },
+  {
+   "i": 55,
+   "t": "[    0.000000] ... CLASSHASH_SIZE:          4096"
+  },
+  {
+   "i": 56,
+   "t": "[    0.000000] ... MAX_LOCKDEP_ENTRIES:     32768"
+  },
+  {
+   "i": 57,
+   "t": "[    0.000000] ... MAX_LOCKDEP_CHAINS:      65536"
+  },
+  {
+   "i": 58,
+   "t": "[    0.000000] ... CHAINHASH_SIZE:          32768"
+  },
+  {
+   "i": 59,
+   "t": "[    0.000000]  memory used by lock dependency info: 4125 kB"
+  },
+  {
+   "i": 60,
+   "t": "[    0.000000]  memory used for stack traces: 2112 kB"
+  },
+  {
+   "i": 61,
+   "t": "[    0.000000]  per task-struct memory footprint: 1536 bytes"
+  },
+  {
+   "i": 62,
+   "t": "[    0.000000] sched_clock: 32 bits at 100 Hz, resolution 10000000ns, wraps every 21474836475000000ns"
+  },
+  {
+   "i": 63,
+   "t": "[    0.000000] Calibrating delay loop... 875.72 BogoMIPS (lpj=4378624)"
+  },
+  {
+   "i": 64,
+   "t": "[    0.080000] CPU: Testing write buffer coherency: ok"
+  },
+  {
+   "i": 65,
+   "t": "[    0.080000] CPU0: Spectre v2: firmware did not set auxiliary control register IBE bit, system vulnerable"
+  },
+  {
+   "i": 66,
+   "t": "[    0.080000] pid_max: default: 32768 minimum: 301"
+  },
+  {
+   "i": 67,
+   "t": "[    0.080000] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)"
+  },
+  {
+   "i": 68,
+   "t": "[    0.080000] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)"
+  },
+  {
+   "i": 69,
+   "t": "[    0.110000] Running RCU synchronous self tests"
+  }
+ ],
+ "tail": [
+  {
+   "i": 70,
+   "t": "[    4.390000] Key type dns_resolver registered"
+  },
+  {
+   "i": 71,
+   "t": "[    4.390000] Registering SWP/SWPB emulation handler"
+  },
+  {
+   "i": 72,
+   "t": "[    4.990000] Loading compiled-in X.509 certificates"
+  },
+  {
+   "i": 73,
+   "t": "[    5.250000] clk: Disabling unused clocks"
+  },
+  {
+   "i": 74,
+   "t": "[    5.250000] ALSA device list:"
+  },
+  {
+   "i": 75,
+   "t": "[    5.250000]   No soundcards found."
+  },
+  {
+   "i": 76,
+   "t": "[    5.420000] Freeing unused kernel image (initmem) memory: 1024K"
+  },
+  {
+   "i": 77,
+   "t": "[    5.420000] Run /init as init process"
+  },
+  {
+   "i": 78,
+   "t": "[    5.420000]   with arguments:"
+  },
+  {
+   "i": 79,
+   "t": "[    5.420000]     /init"
+  },
+  {
+   "i": 80,
+   "t": "[    5.420000]   with environment:"
+  },
+  {
+   "i": 81,
+   "t": "[    5.420000]     HOME=/"
+  },
+  {
+   "i": 82,
+   "t": "[    5.420000]     TERM=linux"
+  },
+  {
+   "i": 83,
+   "t": "[a4-initramfs] Linux 6.17.0-rc1+ armv7l on Apple iPhone 4 (qemu-ios minimal)"
+  },
+  {
+   "i": 84,
+   "t": "[a4-initramfs] cmdline: earlycon=s5l,0x82500000 console=ttySAC0,115200 rdinit=/init panic=-1 loglevel=8 keep_bootcon"
+  },
+  {
+   "i": 85,
+   "t": "~ # \u001b[6n"
+  }
+ ]
+}

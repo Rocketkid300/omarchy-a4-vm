@@ -5,6 +5,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="{{ 'assets/brand/favicon.ico' | url }}" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="{{ 'assets/brand/a4-monogram-favicon.svg' | url }}" />
+  <link rel="apple-touch-icon" href="{{ 'assets/brand/apple-touch-icon.png' | url }}" />
+  <link rel="mask-icon" href="{{ 'assets/brand/a4-monogram-favicon.svg' | url }}" color="#111111" />
+  <meta property="og:image" content="{{ 'assets/brand/a4-social.png' | url }}" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#111111" />
 {% endblock %}
 
 {% block site_nav %}
@@ -23,5 +30,5 @@
 {% endblock %}
 
 {% block logo %}
-  <span class="a4-mark" aria-hidden="true">A4</span>
+  <img class="a4-brand__mark a4-monogram" src="{{ 'assets/brand/a4-monogram-light.svg' | url }}" alt="A4 LAB" width="42" height="31" />
 {% endblock %}

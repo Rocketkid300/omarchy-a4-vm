@@ -1,5 +1,5 @@
 diff --git a/hw/arm/ipad1.c b/hw/arm/ipad1.c
-index 1a0bf2d..0a86f68 100644
+index 1a0bf2d..e250927 100644
 --- a/hw/arm/ipad1.c
 +++ b/hw/arm/ipad1.c
 @@ -52,6 +52,8 @@
@@ -192,19 +192,36 @@ index 1a0bf2d..0a86f68 100644
          exit(1);
      }
  
-@@ -1956,6 +2100,18 @@ static void ipad1_init(MachineState *machine)
+@@ -1956,6 +2100,35 @@ static void ipad1_init(MachineState *machine)
  
      s->pwroff_timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, ipad1_pwroff_tick, s);
      s->ap_off_timer = timer_new_ms(QEMU_CLOCK_VIRTUAL, ipad1_ap_cut, s);
 +    /*
 +     * Transitional virtio-mmio block transport for bring-up (NOT Apple A4
 +     * hardware). Gives Linux a persistent rootfs disk on this A4 machine while
-+     * NAND/FMSS/USB storage paths are not wired to the kernel. Uses a reserved
-+     * MMIO/IRQ slot that does not collide with S5L8930 peripherals.
++     * NAND/FMSS/USB storage paths are not wired to the kernel.
++     *
++     * Chosen to avoid the documented S5L8930 conflicts:
++     *  - 0x90000000 is above the highest modeled peripheral (DART2 window
++     *    ends ~0x89d02000) and unused in s5l8930.h / ipad1.c.
++     *  - IRQ 0x7f (VIC3 line 31) is not assigned by any S5L8930 model or
++     *    board code (previously virtio shared 0x30 with s5l8920.vxd and
++     *    its MMIO overlapped s->chipid at 0xBF500000).
 +     */
 +    {
-+        hwaddr vbase = 0xBF500000ULL;
-+        int virq = 0x30; /* VIC1, unused by S5L8930 model */
++        hwaddr vbase = 0x90000000ULL;
++        int virq = 0x7f; /* VIC3 line 31, unused by S5L8930 model */
++        sysbus_create_simple("virtio-mmio", vbase, ipad1_irq(s, virq));
++    }
++    /*
++     * Second transitional virtio-mmio transport for input (virtio-keyboard /
++     * virtio-mouse). 0x90001000 sits in the same free 0x90000000 hole
++     * (first transport uses 0x90000000+0x200); IRQ 0x7e = VIC3 line 30,
++     * unused by the S5L8930 model.
++     */
++    {
++        hwaddr vbase = 0x90001000ULL;
++        int virq = 0x7e; /* VIC3 line 30, unused */
 +        sysbus_create_simple("virtio-mmio", vbase, ipad1_irq(s, virq));
 +    }
 +

@@ -32,6 +32,13 @@ jobs:
       - name: Install pinned dependencies
         run: pip install -r requirements.txt
 
+      - name: Verify evidence manifest is current
+        run: |
+          python3 scripts/artifact-manifest.py
+          git diff --exit-code docs/generated/artifacts-manifest.json || {
+            echo "artifacts-manifest.json is stale; run scripts/artifact-manifest.py and commit" >&2; exit 1; }
+          python3 tests/test_artifact_manifest.py
+
       - name: Validate SVG XML
         run: |
           python3 - <<'PY'

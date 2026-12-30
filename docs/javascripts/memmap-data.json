@@ -1,0 +1,222 @@
+[
+ {
+  "k": "ram",
+  "n": "DRAM \u2014 guest main memory",
+  "s": "0x40000000",
+  "e": "0x5FFFFFFF",
+  "size": "512 MiB",
+  "kind": "ram",
+  "d": "Primary 512 MiB guest DRAM (S5L8930_DRAM_BASE, 0x20000000). Hosts zImage, DTB, initrd, simplefb.",
+  "src": "s5l8930.h; ipad1.c; DTS memory@40000000"
+ },
+ {
+  "k": "kimg",
+  "n": "zImage / decompressed Image",
+  "s": "0x42000000",
+  "e": "0x44000000",
+  "size": "~9.6 MiB file (Image at 0x40008000)",
+  "kind": "ram",
+  "d": "Loader places raw zImage at DRAM+32 MiB; AUTO_ZRELADDR decompresses to DRAM+TEXT_OFFSET 0x40008000.",
+  "src": "ipad1.c A4_LINUX_KERNEL_LOAD; Linux ARM boot protocol"
+ },
+ {
+  "k": "dtb",
+  "n": "DTB + reserve",
+  "s": "0x48000000",
+  "e": "0x4A1FFFFF",
+  "size": "2 MiB reserve",
+  "kind": "ram",
+  "d": "Flattened device tree at DRAM+128 MiB; /chosen patched with bootargs. Passed in r2.",
+  "src": "ipad1.c A4_LINUX_DTB_LOAD / A4_LINUX_DTB_RESERVE"
+ },
+ {
+  "k": "fb",
+  "n": "simplefb / fbmem",
+  "s": "0x4F700000",
+  "e": "0x4F958000",
+  "size": "0x258000 (2.34 MiB)",
+  "kind": "transitional",
+  "d": "640x960x32 a8r8g8b8 framebuffer, stride 2560, no-map. Transitional bring-up via simple-framebuffer, not a native iPhone 4 display controller.",
+  "src": "ipad1.c fb-base 0x4f700000; DTS framebuffer@4f700000"
+ },
+ {
+  "k": "initrd",
+  "n": "initramfs (top of RAM)",
+  "s": "0x5FDEC000",
+  "e": "0x5FFFFFFF",
+  "size": "~634 KiB (4 KiB aligned)",
+  "kind": "ram",
+  "d": "Packaged at top of RAM below DTB reserve; bounds injected into /chosen linux,initrd-start/end.",
+  "src": "ipad1.c initrd placement"
+ },
+ {
+  "k": "dram_hi",
+  "n": "dram_hi mirror alias",
+  "s": "0x60000000",
+  "e": "0x6000FFFF",
+  "size": "mirror of DRAM_BASE+dram_size",
+  "kind": "ram",
+  "d": "512 MiB n90 lands at 0x60000000; 256 MiB boards at 0x50000000. Linux ignores with DT memory.",
+  "src": "ipad1.c:1507 quirk"
+ },
+ {
+  "k": "sdio",
+  "n": "SDHCI / Wi-Fi SDIO",
+  "s": "0x80000000",
+  "e": "0x80000FFF",
+  "size": "SDHCI window",
+  "kind": "native",
+  "d": "SDHC controller, IRQ 0x26. Not exposed to Linux DT.",
+  "src": "s5l8930.h S5L8930_SDIO_BASE"
+ },
+ {
+  "k": "sram",
+  "n": "On-die SRAM",
+  "s": "0x84000000",
+  "e": "0x8403FFFF",
+  "size": "256 KiB",
+  "kind": "native",
+  "d": "S5L8930_SRAM_BASE; also AMC 2.1 decode buffer aperture. Not exposed to Linux DT.",
+  "src": "s5l8930.h S5L8930_SRAM_BASE"
+ },
+ {
+  "k": "vxd",
+  "n": "s5l8920.vxd H.264 decoder",
+  "s": "0x85000000",
+  "e": "0x85000FFF",
+  "size": "decoder model",
+  "kind": "native",
+  "d": "IRQ 0x30 \u2014 the same IRQ our transitional virtio-mmio also requests.",
+  "src": "ipad1.c:1986-1987 (interrupt 0x30)"
+ },
+ {
+  "k": "usbphy",
+  "n": "USB PHY (otgphy)",
+  "s": "0x86000000",
+  "e": "0x86000FFF",
+  "size": "PHY regs",
+  "kind": "native",
+  "d": "S5L8930 USB PHY, same layout as S5L8720. Not exposed to Linux DT.",
+  "src": "s5l8930.h S5L8930_USB_PHY_BASE"
+ },
+ {
+  "k": "usbotg",
+  "n": "USB OTG (DWC)",
+  "s": "0x86100000",
+  "e": "0x8613FFFF",
+  "size": "0x40000",
+  "kind": "native",
+  "d": "Synopsys DWC OTG device mode, IRQ 0x0D. Linux DT has usbotg_hs, dr_mode=peripheral.",
+  "src": "s5l8930.h S5L8930_USB_OTG_BASE; upstream dtsi"
+ },
+ {
+  "k": "uart0",
+  "n": "UART0 \u2014 ttySAC0 / earlycon",
+  "s": "0x82500000",
+  "e": "0x82500FFF",
+  "size": "0x1000 DT (256 regs)",
+  "kind": "native",
+  "d": "Samsung S5L UART, IRQ 0x16 (Linux 38). Exposed in our DTS and used for earlycon s5l + console ttySAC0.",
+  "src": "DTS serial@82500000; s5l8930.h S5L8930_UART_BASE(0)"
+ },
+ {
+  "k": "pmgr",
+  "n": "PMGR (clocks/gates/timer)",
+  "s": "0xBF100000",
+  "e": "0xBF107FFF",
+  "size": "0x8000",
+  "kind": "native",
+  "d": "Clocks, gates, power, timer window (+0x2000).",
+  "src": "s5l8930.h S5L8930_PMGR_BASE"
+ },
+ {
+  "k": "timer",
+  "n": "Event Timer0",
+  "s": "0xBF102000",
+  "e": "0xBF105FFF",
+  "size": "0x4000 DT",
+  "kind": "native",
+  "d": "apple,s5l8930-timer on osc24M 24 MHz, IRQ 0x06. Kernel routes it to FIQ.",
+  "src": "DTS timer@bf102000; s5l8930.h"
+ },
+ {
+  "k": "vic0",
+  "n": "VIC0 (ARM PL192)",
+  "s": "0xBF200000",
+  "e": "0xBF200FFF",
+  "size": "0x1000",
+  "kind": "native",
+  "d": "hwirq 0x00\u20130x1F, drives CPU IRQ/FIQ.",
+  "src": "s5l8930.h S5L8930_VIC_BASE(0) = 0xbf200000 + n*0x10000"
+ },
+ {
+  "k": "vic1",
+  "n": "VIC1 (ARM PL192)",
+  "s": "0xBF210000",
+  "e": "0xBF210FFF",
+  "size": "0x1000",
+  "kind": "native",
+  "d": "hwirq 0x20\u20130x3F, daisy-chained to VIC0.",
+  "src": "s5l8930.h S5L8930_VIC_BASE(1)"
+ },
+ {
+  "k": "vic2",
+  "n": "VIC2 (ARM PL192)",
+  "s": "0xBF220000",
+  "e": "0xBF220FFF",
+  "size": "0x1000",
+  "kind": "native",
+  "d": "hwirq 0x40\u20130x5F, daisy-chained.",
+  "src": "s5l8930.h S5L8930_VIC_BASE(2)"
+ },
+ {
+  "k": "vic3",
+  "n": "VIC3 (ARM PL192)",
+  "s": "0xBF230000",
+  "e": "0xBF230FFF",
+  "size": "0x1000",
+  "kind": "native",
+  "d": "hwirq 0x60\u20130x7F, daisy-chained.",
+  "src": "s5l8930.h S5L8930_VIC_BASE(3)"
+ },
+ {
+  "k": "overlap",
+  "n": "CHIPID (0xBF500000) \u2014 overlap resolved in M6 hardening",
+  "s": "0xBF500000",
+  "e": "0xBF5001FF",
+  "size": "0x1000 chipid ROM / 0x200 virtio",
+  "kind": "overlap",
+  "d": "s->chipid stays at 0xBF500000 (ipad1.c:1578); transitional virtio-mmio moved to 0x90000000 / IRQ 0x7f. Previously overlapped.",
+  "src": "ipad1.c:1578 and 2110; docs/hardware/MEMORY_MAP.md"
+ },
+ {
+  "k": "virtio",
+  "n": "Transitional virtio-mmio block (moved)",
+  "s": "0x90000000",
+  "e": "0x900001FF",
+  "size": "0x200",
+  "kind": "transitional",
+  "d": "Transitional virtio-mmio for rootfs /dev/vda, moved to 0x90000000 with IRQ 0x7f (VIC3 line 31) during M6 hardening. Not Apple A4 hardware.",
+  "src": "patches/qemu/ipad1-linux-loader.patch (ipad1.c loader block)"
+ },
+ {
+  "k": "gpio",
+  "n": "GPIO interrupt controller",
+  "s": "0xBFA00000",
+  "e": "0xBFA00FFF",
+  "size": "0x1000",
+  "kind": "native",
+  "d": "IRQ 0x74. Not exposed to Linux DT.",
+  "src": "s5l8930.h S5L8930_GPIO_BASE"
+ },
+ {
+  "k": "misc_start",
+  "n": "High MMIO (unmapped in DT)",
+  "s": "0xBF600000",
+  "e": "0xFFFFFFFF",
+  "size": "varies",
+  "kind": "unmapped",
+  "d": "Unimplemented-device window / unmodeled space above GPIO; accesses fault or land in unimp window.",
+  "src": "s5l8930.h; docs/hardware/MEMORY_MAP.md"
+ }
+]

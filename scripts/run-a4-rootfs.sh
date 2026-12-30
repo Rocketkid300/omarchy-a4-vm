@@ -34,7 +34,9 @@ exec "$QEMU" \
     -M iPhone-4 \
     -kernel "$KERNEL" -dtb "$DTB" -initrd "$INITRD" -append "$APPEND" \
     -drive if=none,id=hd0,file="$DISK",format=raw,readonly=off \
-    -device virtio-blk-device,drive=hd0 \
+    -device virtio-blk-device,drive=hd0,bus=virtio-mmio-bus.0 \
+    -device virtio-keyboard-device,bus=virtio-mmio-bus.1 \
+    -device virtio-mouse-device,bus=virtio-mmio-bus.2 \
     -display none -monitor none \
     "${SERIAL_ARGS[@]}" \
     "${EXTRA[@]}"

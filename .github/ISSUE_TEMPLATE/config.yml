@@ -1,1 +1,5 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Security policy
+    url: https://github.com/Rocketkid300/omarchy-a4-vm/blob/main/SECURITY.md
+    about: Report secrets or vulnerabilities privately.
