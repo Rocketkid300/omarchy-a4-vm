@@ -6,7 +6,7 @@ url=https://github.com/blake-lucas/qemu-ios.git
 commit=caccc2bd009c066718695ef20ac83e3541c45fcb
 branch=main
 dir=qemu-ios
-patches=patches/qemu-ios-ipad1-linux-loader.patch
+patches=patches/qemu/ipad1-linux-loader.patch
 notes=QEMU 11.0.5 fork with iPhone/iPad devices. Build with scripts/build-qemu-a4.sh.
 
 [linux-apple-n90]

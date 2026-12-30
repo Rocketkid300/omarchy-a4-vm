@@ -21,24 +21,32 @@ jobs:
 
       - name: Shell syntax
         run: |
-          bash -n scripts/*.sh
+          bash -n scripts/*.sh scripts/hooks/pre-push
 
       - name: ShellCheck (advisory)
         run: |
-          shellcheck -S warning -x scripts/bootstrap.sh scripts/build-kernel-a4.sh scripts/build-initramfs-a4.sh scripts/build-initramfs-a4-rootfs.sh scripts/run-a4.sh scripts/run-a4-rootfs.sh scripts/build-initramfs.sh scripts/run-vm.sh scripts/qemu-env.sh scripts/offline-prep.sh || true
+          shellcheck -S warning -x scripts/bootstrap.sh scripts/build-kernel-a4.sh scripts/build-initramfs-a4.sh scripts/build-initramfs-a4-rootfs.sh scripts/run-a4.sh scripts/run-a4-rootfs.sh scripts/build-initramfs.sh scripts/run-vm.sh scripts/qemu-env.sh scripts/offline-prep.sh scripts/install-git-hooks.sh scripts/hooks/pre-push || true
+
+      - name: Prohibit force-push / main deletion in scripts
+        run: |
+          if grep -rnE 'git\s+push\s+.*(--force|-f\b|--delete\s+main|:\s*main\b)' scripts/; then
+            echo "ERROR: force-push or main branch deletion found in scripts/" >&2
+            exit 1
+          fi
 
       - name: Python syntax
         run: |
-          python3 -m py_compile scripts/vmctl.py scripts/blocks-to-raw.py scripts/reconstruct-root.sh 2>/dev/null || python3 -m py_compile scripts/vmctl.py scripts/blocks-to-raw.py
+          python3 -m py_compile scripts/vmctl.py scripts/blocks-to-raw.py
 
       - name: Compile DTS
         run: |
           dtc -I dts -O dtb -o /tmp/a4.dtb kernel/dts/s5l8930-apple-n90.qemu-ios-min.dts
           ls -l /tmp/a4.dtb
 
-      - name: Validate patch format
+      - name: Validate patch and dependency lock
         run: |
           test -f patches/qemu/ipad1-linux-loader.patch
+          grep -q '^patches=patches/qemu/ipad1-linux-loader.patch$' dependencies.lock
           grep -q '^diff --git a/hw/arm/ipad1.c b/hw/arm/ipad1.c' patches/qemu/ipad1-linux-loader.patch
           grep -q '^diff --git a/hw/arm/meson.build b/hw/arm/meson.build' patches/qemu/ipad1-linux-loader.patch
 
@@ -47,4 +55,9 @@ jobs:
           test -f dependencies.lock
           test -f BUILD.md
           test -f README.md
+          test -f mkdocs.yml
+          test -f docs/index.md
           test -f docs/README.md
+          test -f docs/development/GIT_WORKFLOW.md
+          test -f scripts/hooks/pre-push
+          test -f scripts/install-git-hooks.sh
