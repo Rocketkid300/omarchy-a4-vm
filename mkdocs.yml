@@ -1,6 +1,6 @@
 site_name: A4 LAB
 site_description: Hardware Research · Linux Porting · QEMU Emulation — Bringing Linux 6.17 and Omarchy ARMv7 to the Apple A4 (S5L8930 / iPhone 4).
-site_url: https://github.com/Rocketkid300/omarchy-a4-vm
+site_url: https://rocketkid300.github.io/omarchy-a4-vm/
 repo_name: Rocketkid300/omarchy-a4-vm
 repo_url: https://github.com/Rocketkid300/omarchy-a4-vm
 edit_uri: ""

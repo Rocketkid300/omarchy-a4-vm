@@ -1,0 +1,118 @@
+name: Deploy A4 LAB Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install pinned dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate SVG XML
+        run: |
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as ET
+          svgs = sorted(glob.glob("docs/assets/diagrams/*.svg"))
+          assert svgs, "No SVG diagrams found"
+          for path in svgs:
+              ET.parse(path)
+              print("SVG OK:", path)
+          PY
+
+      - name: Build MkDocs site (strict)
+        env:
+          NO_MKDOCS_2_WARNING: "1"
+        run: mkdocs build --strict
+
+      - name: Validate internal links and image paths in site/
+        run: |
+          python3 - <<'PY'
+          import os
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit, unquote
+
+          SITE = "site"
+          BASE = "/omarchy-a4-vm/"
+          class LinkParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.refs = []
+              def handle_starttag(self, tag, attrs):
+                  d = dict(attrs)
+                  if tag == "a" and "href" in d:
+                      self.refs.append(("href", d["href"]))
+                  elif tag == "img" and "src" in d:
+                      self.refs.append(("src", d["src"]))
+
+          errors = []
+          for root, _, files in os.walk(SITE):
+              for f in files:
+                  if not f.endswith(".html"):
+                      continue
+                  full = os.path.join(root, f)
+                  p = LinkParser()
+                  with open(full, encoding="utf-8") as fh:
+                      p.feed(fh.read())
+                  for kind, raw in p.refs:
+                      if not raw or raw.startswith(("http://", "https://", "mailto:", "#", "data:", "javascript:")):
+                          continue
+                      path = unquote(urlsplit(raw).path)
+                      if not path:
+                          continue
+                      if path.startswith(BASE):
+                          cand = os.path.join(SITE, path[len(BASE):])
+                      elif path.startswith("/"):
+                          cand = os.path.join(SITE, path.lstrip("/"))
+                      else:
+                          cand = os.path.normpath(os.path.join(root, path))
+                      if os.path.isdir(cand):
+                          cand = os.path.join(cand, "index.html")
+                      if not os.path.exists(cand):
+                          errors.append(f"{full}: broken {kind}={raw} -> {cand}")
+          if errors:
+              print("\n".join(errors))
+              raise SystemExit(1)
+          print("All internal links and image paths verified.")
+          PY
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

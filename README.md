@@ -4,8 +4,8 @@
 
 Private engineering workspace for booting mainline-derived **Linux 6.17 (`apple-n90`)** and the official **Omarchy A (`armv7h`)** userspace directly on an emulated **Apple A4 / S5L8930 (iPhone 4, N90AP)** via `qemu-ios -M iPhone-4`.
 
-- **Repository:** <https://github.com/Rocketkid300/omarchy-a4-vm> (private)
-- **Docs site (local MkDocs Material):** `docs/` — configured by [`mkdocs.yml`](mkdocs.yml)
+- **Repository:** <https://github.com/Rocketkid300/omarchy-a4-vm> (public)
+- **Live A4 LAB site (GitHub Pages):** <https://rocketkid300.github.io/omarchy-a4-vm/>
 
 ---
 
