@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 490" role="img" aria-labelledby="mem-title mem-desc">
+  <title id="mem-title">S5L8930 / qemu-ios Physical Memory Map</title>
+  <desc id="mem-desc">Physical address map showing 512 MiB DRAM at 0x40000000, kernel/DTB/framebuffer/initrd staging, MMIO peripherals, and the 0xBF500000 CHIPID/virtio-mmio overlap.</desc>
+  <defs>
+    <style>
+      .bg { fill: #0d0d0c; }
+      .row { fill: #141412; stroke: #2a2824; stroke-width: 1; }
+      .row-ram { fill: #161816; stroke: #547e5c; stroke-width: 1.1; }
+      .row-trans { fill: #1b1713; stroke: #c99a49; stroke-width: 1.1; stroke-dasharray: 5 3; }
+      .row-warn { fill: #201411; stroke: #d96b38; stroke-width: 1.3; }
+      .addr { font-family: "IBM Plex Mono", ui-monospace, monospace; fill: #d96b38; font-size: 11px; font-weight: 600; }
+      .addr-mut { font-family: "IBM Plex Mono", ui-monospace, monospace; fill: #a39d92; font-size: 10.5px; }
+      .lbl { font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; fill: #ebe6dc; font-size: 12.5px; font-weight: 600; }
+      .sub { font-family: "IBM Plex Mono", ui-monospace, monospace; fill: #a39d92; font-size: 10.2px; }
+      .kicker { font-family: "IBM Plex Mono", ui-monospace, monospace; fill: #d96b38; font-size: 10px; letter-spacing: 1.2px; }
+      .tag-ok { font-family: "IBM Plex Mono", ui-monospace, monospace; fill: #6aa876; font-size: 9.8px; }
+      .tag-tr { font-family: "IBM Plex Mono", ui-monospace, monospace; fill: #c99a49; font-size: 9.8px; }
+      .tag-w { font-family: "IBM Plex Mono", ui-monospace, monospace; fill: #d96b38; font-size: 9.8px; font-weight: 600; }
+    </style>
+  </defs>
+
+  <rect width="980" height="490" class="bg"/>
+  <text x="28" y="30" class="kicker">FIG. 03 — PHYSICAL ADDRESS SPACE</text>
+  <text x="28" y="50" class="lbl" style="font-size:15px;">S5L8930 / qemu-ios Bring-Up Memory Map (not drawn to linear scale)</text>
+  <line x1="28" y1="62" x2="952" y2="62" stroke="#2a2824" stroke-width="1"/>
+
+  <!-- Left column: DRAM 512 MiB -->
+  <text x="28" y="88" class="kicker">DRAM · 0x40000000 – 0x60000000 (512 MiB)</text>
+
+  <rect x="28" y="100" width="442" height="50" class="row-ram"/>
+  <text x="42" y="121" class="addr">0x40008000</text>
+  <text x="150" y="121" class="lbl">Decompressed Linux Image</text>
+  <text x="42" y="138" class="sub">DRAM + TEXT_OFFSET (AUTO_ZRELADDR target)</text>
+  <text x="456" y="121" class="tag-ok" text-anchor="end">RAM</text>
+
+  <rect x="28" y="156" width="442" height="50" class="row-ram"/>
+  <text x="42" y="177" class="addr">0x42000000</text>
+  <text x="150" y="177" class="lbl">zImage Load Address</text>
+  <text x="42" y="194" class="sub">A4_LINUX_KERNEL_LOAD (DRAM + 32 MiB)</text>
+  <text x="456" y="177" class="tag-ok" text-anchor="end">PC ENTRY</text>
+
+  <rect x="28" y="212" width="442" height="50" class="row-ram"/>
+  <text x="42" y="233" class="addr">0x48000000</text>
+  <text x="150" y="233" class="lbl">Flattened Device Tree (DTB)</text>
+  <text x="42" y="250" class="sub">A4_LINUX_DTB_LOAD (+ 2 MiB reserve to 0x48200000)</text>
+  <text x="456" y="233" class="tag-ok" text-anchor="end">r2</text>
+
+  <rect x="28" y="268" width="442" height="54" class="row-trans"/>
+  <text x="42" y="289" class="addr" style="fill:#c99a49;">0x4F700000</text>
+  <text x="150" y="289" class="lbl">simplefb / fbmem (no-map)</text>
+  <text x="42" y="306" class="sub">size 0x258000 (2.34 MiB) · 640×960 · stride 2560 · a8r8g8b8</text>
+  <text x="456" y="289" class="tag-tr" text-anchor="end">SIMPLEDRM</text>
+
+  <rect x="28" y="328" width="442" height="50" class="row-ram"/>
+  <text x="42" y="349" class="addr">top − size</text>
+  <text x="150" y="349" class="lbl">initramfs (4 KiB aligned down)</text>
+  <text x="42" y="366" class="sub">injected into /chosen linux,initrd-{start,end}</text>
+  <text x="456" y="349" class="tag-ok" text-anchor="end">~634 KiB</text>
+
+  <rect x="28" y="384" width="442" height="46" class="row"/>
+  <text x="42" y="405" class="addr-mut">0x60000000</text>
+  <text x="150" y="405" class="lbl" style="color:#a39d92;">dram_hi mirror alias (n90 quirk)</text>
+  <text x="42" y="420" class="sub">ipad1.c:1507 maps DRAM_BASE + dram_size</text>
+  <text x="456" y="405" class="sub" text-anchor="end">QEMU</text>
+
+  <!-- Right column: MMIO Peripherals -->
+  <text x="510" y="88" class="kicker">MMIO PERIPHERALS · 0x80000000 – 0xBFA01000</text>
+
+  <rect x="510" y="100" width="442" height="40" class="row"/>
+  <text x="524" y="124" class="addr-mut">0x80000000</text>
+  <text x="630" y="124" class="lbl" style="font-size:12px;">SDIO (SDHCI)</text>
+  <text x="938" y="124" class="sub" text-anchor="end">IRQ 0x26 · no DT</text>
+
+  <rect x="510" y="146" width="442" height="48" class="row-ram"/>
+  <text x="524" y="166" class="addr">0x82500000</text>
+  <text x="630" y="166" class="lbl" style="font-size:12px;">UART0 (ttySAC0 / earlycon s5l)</text>
+  <text x="524" y="183" class="sub">size 0x1000 DT · exynos4210_uart_create · IRQ 0x16 (Linux 38)</text>
+  <text x="938" y="166" class="tag-ok" text-anchor="end">VERIFIED</text>
+
+  <rect x="510" y="200" width="442" height="38" class="row"/>
+  <text x="524" y="223" class="addr-mut">0x84000000</text>
+  <text x="630" y="223" class="lbl" style="font-size:12px;">SRAM (256 KiB)</text>
+  <text x="938" y="223" class="sub" text-anchor="end">size 0x40000 · no DT</text>
+
+  <rect x="510" y="244" width="442" height="38" class="row"/>
+  <text x="524" y="267" class="addr-mut">0x85000000</text>
+  <text x="630" y="267" class="lbl" style="font-size:12px;">VXD (H.264 decoder)</text>
+  <text x="938" y="267" class="tag-w" text-anchor="end">IRQ 0x30 *</text>
+
+  <rect x="510" y="288" width="442" height="46" class="row-ram"/>
+  <text x="524" y="308" class="addr">0xBF102000</text>
+  <text x="630" y="308" class="lbl" style="font-size:12px;">PMGR Event Timer0</text>
+  <text x="524" y="324" class="sub">inside PMGR 0xBF100000 (+0x2000) · 24 MHz · IRQ 0x06</text>
+  <text x="938" y="308" class="tag-ok" text-anchor="end">VERIFIED</text>
+
+  <rect x="510" y="340" width="442" height="42" class="row-ram"/>
+  <text x="524" y="359" class="addr">0xBF200000–230000</text>
+  <text x="668" y="359" class="lbl" style="font-size:12px;">4× PL192 VIC</text>
+  <text x="524" y="374" class="sub">stride 0x10000 · size 0x1000 each · VIC3→VIC2→VIC1→VIC0</text>
+  <text x="938" y="359" class="tag-ok" text-anchor="end">VERIFIED</text>
+
+  <rect x="510" y="388" width="442" height="54" class="row-warn"/>
+  <text x="524" y="408" class="addr">0xBF500000</text>
+  <text x="630" y="408" class="lbl" style="font-size:12px;">virtio-mmio / CHIPID COLLISION</text>
+  <text x="524" y="424" class="sub">ipad1.c:1578 maps s->chipid; :2110 maps virtio-mmio</text>
+  <text x="524" y="436" class="sub">IRQ 0x30 (VIC1:0x10) also shared with s5l8920.vxd</text>
+  <text x="938" y="408" class="tag-w" text-anchor="end">OVERLAP *</text>
+
+  <!-- Footer -->
+  <line x1="28" y1="456" x2="952" y2="456" stroke="#2a2824" stroke-width="1"/>
+  <text x="28" y="476" class="sub">* Audit debt: relocate virtio-mmio off 0xBF500000 / IRQ 0x30 when hardening M6.</text>
+  <text x="952" y="476" class="sub" text-anchor="end">sources: s5l8930.h · ipad1.c · dts</text>
+</svg>

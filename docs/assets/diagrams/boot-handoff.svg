@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 340" role="img" aria-labelledby="bh-title bh-desc">
+  <title id="bh-title">CPU-to-Kernel Boot Handoff Sequence</title>
+  <desc id="bh-desc">Step-by-step execution flow from QEMU ipad1_init through ipad1_linux_reset register contract to zImage decompression, ttySAC0 console, initramfs, and systemd.</desc>
+  <defs>
+    <style>
+      .bg { fill: #0d0d0c; }
+      .box { fill: #141412; stroke: #2b2925; stroke-width: 1.2; }
+      .box-hi { fill: #1d1511; stroke: #d96b38; stroke-width: 1.3; }
+      .box-ok { fill: #161916; stroke: #547e5c; stroke-width: 1.2; }
+      .num { font-family: "IBM Plex Mono", ui-monospace, monospace; fill: #d96b38; font-size: 10px; font-weight: 600; }
+      .ttl { font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; fill: #ebe6dc; font-size: 12px; font-weight: 600; }
+      .sub { font-family: "IBM Plex Mono", ui-monospace, monospace; fill: #a39d92; font-size: 9.8px; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; fill: #ebe6dc; font-size: 10.2px; }
+      .kicker { font-family: "IBM Plex Mono", ui-monospace, monospace; fill: #d96b38; font-size: 10px; letter-spacing: 1.2px; }
+      .wire { stroke: #6b655c; stroke-width: 1.3; fill: none; }
+      .wire-hi { stroke: #d96b38; stroke-width: 1.4; fill: none; }
+    </style>
+    <marker id="ba" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 7 4 L 0 7 z" fill="#6b655c"/>
+    </marker>
+    <marker id="ba-hi" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 7 4 L 0 7 z" fill="#d96b38"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="340" class="bg"/>
+  <text x="28" y="30" class="kicker">FIG. 04 — BOOT HANDOFF PROTOCOL</text>
+  <text x="28" y="50" class="ttl" style="font-size:15px;">QEMU Reset → ARMv7 DT Boot Contract → Linux 6.17 → Omarchy Userspace</text>
+  <line x1="28" y1="62" x2="952" y2="62" stroke="#2a2824" stroke-width="1"/>
+
+  <!-- Row 1: QEMU stages -->
+  <rect x="28" y="82" width="166" height="92" class="box"/>
+  <text x="40" y="100" class="num">01 · ipad1_init</text>
+  <text x="40" y="118" class="ttl">Machine Setup</text>
+  <text x="40" y="136" class="sub">Checks exactly 1 of:</text>
+  <text x="40" y="150" class="sub">-kernel, iboot, bootrom,</text>
+  <text x="40" y="164" class="sub">kboot. Requires -dtb.</text>
+
+  <line x1="194" y1="128" x2="218" y2="128" class="wire" marker-end="url(#ba)"/>
+
+  <rect x="220" y="82" width="218" height="92" class="box-hi"/>
+  <text x="232" y="100" class="num">02 · ipad1_linux_reset</text>
+  <text x="232" y="118" class="ttl">Stage Images + Patch FDT</text>
+  <text x="232" y="136" class="sub">zImage  → 0x42000000</text>
+  <text x="232" y="150" class="sub">DTB     → 0x48000000</text>
+  <text x="232" y="164" class="sub">initrd  → top-of-RAM (4K)</text>
+
+  <line x1="438" y1="128" x2="462" y2="128" class="wire-hi" marker-end="url(#ba-hi)"/>
+
+  <rect x="464" y="82" width="234" height="92" class="box-hi"/>
+  <text x="476" y="100" class="num">03 · CPU ENTRY CONTRACT</text>
+  <text x="476" y="118" class="ttl">SVC · IRQ/FIQ Masked</text>
+  <text x="476" y="136" class="mono">r0 = 0x00000000</text>
+  <text x="476" y="150" class="mono">r1 = 0xffffffff  (DT boot)</text>
+  <text x="476" y="164" class="mono">r2 = 0x48000000  PC=0x42000000</text>
+
+  <line x1="698" y1="128" x2="722" y2="128" class="wire-hi" marker-end="url(#ba-hi)"/>
+
+  <rect x="724" y="82" width="228" height="92" class="box"/>
+  <text x="736" y="100" class="num">04 · zImage DECOMPRESS</text>
+  <text x="736" y="118" class="ttl">AUTO_ZRELADDR</text>
+  <text x="736" y="136" class="sub">MMU &amp; D-cache start off.</text>
+  <text x="736" y="150" class="sub">Inflates Image to 0x40008000.</text>
+  <text x="736" y="164" class="sub">No overlap with 0x42000000.</text>
+
+  <!-- Connector down -->
+  <path d="M 838 174 L 838 196 L 111 196 L 111 214" class="wire" marker-end="url(#ba)"/>
+
+  <!-- Row 2: Kernel -> Userspace -->
+  <rect x="28" y="216" width="194" height="84" class="box-ok"/>
+  <text x="40" y="234" class="num" style="fill:#6aa876;">05 · EARLYCON + UART</text>
+  <text x="40" y="252" class="ttl">s5l0 → ttySAC0</text>
+  <text x="40" y="270" class="sub">MMIO 0x82500000 · irq 38</text>
+  <text x="40" y="284" class="sub">Timer0 @ 0xBF102000 · 24 MHz</text>
+
+  <line x1="222" y1="258" x2="246" y2="258" class="wire" marker-end="url(#ba)"/>
+
+  <rect x="248" y="216" width="214" height="84" class="box-ok"/>
+  <text x="260" y="234" class="num" style="fill:#6aa876;">06 · DEVICES + INITRD</text>
+  <text x="260" y="252" class="ttl">simpledrm + virtio-blk</text>
+  <text x="260" y="270" class="sub">fb0 @ 0x4F700000 (3.65s)</text>
+  <text x="260" y="284" class="sub">/dev/vda 12.0 GiB (4.30s)</text>
+
+  <line x1="462" y1="258" x2="486" y2="258" class="wire" marker-end="url(#ba)"/>
+
+  <rect x="488" y="216" width="214" height="84" class="box-ok"/>
+  <text x="500" y="234" class="num" style="fill:#6aa876;">07 · /init → switch_root</text>
+  <text x="500" y="252" class="ttl">M7 Shell / M8 Rootfs</text>
+  <text x="500" y="270" class="sub">run-a4.sh: BusyBox ~ #</text>
+  <text x="500" y="284" class="sub">run-a4-rootfs.sh: /sbin/init</text>
+
+  <line x1="702" y1="258" x2="726" y2="258" class="wire" marker-end="url(#ba)"/>
+
+  <rect x="728" y="216" width="224" height="84" class="box" style="stroke:#c99a49; stroke-dasharray:5 3;"/>
+  <text x="740" y="234" class="num" style="fill:#c99a49;">08 · SYSTEMD · OMARCHY</text>
+  <text x="740" y="252" class="ttl">Login Reached · UI Open</text>
+  <text x="740" y="270" class="sub">Multi-User + Graphical target</text>
+  <text x="740" y="284" class="sub">omarchy-a login: (ttySAC0)</text>
+
+  <text x="28" y="324" class="sub">source: patches/qemu/ipad1-linux-loader.patch (ipad1.c:727–856, 1473–1484) · timings from logs/a4-omarchy-3.log</text>
+</svg>

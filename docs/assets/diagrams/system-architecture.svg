@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 510" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">A4 LAB System Architecture</title>
+  <desc id="arch-desc">Comparison of the genuine Apple A4 S5L8930 QEMU path with transitional virtio-mmio and simplefb aids versus the generic ARM virt control VM.</desc>
+  <defs>
+    <style>
+      .bg { fill: #0d0d0c; }
+      .grid { stroke: #1a1917; stroke-width: 1; }
+      .frame { fill: #141412; stroke: #2b2925; stroke-width: 1.25; }
+      .frame-hi { fill: #141412; stroke: #d96b38; stroke-width: 1.25; }
+      .frame-ctrl { fill: #111110; stroke: #2b2925; stroke-width: 1; stroke-dasharray: 4 4; }
+      .box-native { fill: #171916; stroke: #547e5c; stroke-width: 1.1; }
+      .box-trans { fill: #1b1713; stroke: #c99a49; stroke-width: 1.1; stroke-dasharray: 5 3; }
+      .box-gap { fill: #1a1413; stroke: #8f5044; stroke-width: 1.1; stroke-dasharray: 3 3; }
+      .box-core { fill: #181715; stroke: #3d3932; stroke-width: 1.1; }
+      .box-accent { fill: #1d1511; stroke: #d96b38; stroke-width: 1.2; }
+      .lbl { font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; fill: #ebe6dc; font-size: 13px; font-weight: 600; }
+      .sub { font-family: "IBM Plex Mono", ui-monospace, monospace; fill: #a39d92; font-size: 10.5px; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; fill: #ebe6dc; font-size: 11px; }
+      .kicker { font-family: "IBM Plex Mono", ui-monospace, monospace; fill: #d96b38; font-size: 10px; letter-spacing: 1.2px; }
+      .kicker-ok { font-family: "IBM Plex Mono", ui-monospace, monospace; fill: #6aa876; font-size: 10px; letter-spacing: 1.1px; }
+      .kicker-tr { font-family: "IBM Plex Mono", ui-monospace, monospace; fill: #c99a49; font-size: 10px; letter-spacing: 1.1px; }
+      .kicker-gap { font-family: "IBM Plex Mono", ui-monospace, monospace; fill: #b86152; font-size: 10px; letter-spacing: 1.1px; }
+      .kicker-mut { font-family: "IBM Plex Mono", ui-monospace, monospace; fill: #767168; font-size: 10px; letter-spacing: 1.1px; }
+      .wire { stroke: #6b655c; stroke-width: 1.25; fill: none; }
+      .wire-hi { stroke: #d96b38; stroke-width: 1.4; fill: none; }
+      .wire-ok { stroke: #6aa876; stroke-width: 1.25; fill: none; }
+    </style>
+    <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#181715" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 7 4 L 0 7 z" fill="#6b655c"/>
+    </marker>
+    <marker id="arr-hi" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 7 4 L 0 7 z" fill="#d96b38"/>
+    </marker>
+    <marker id="arr-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 7 4 L 0 7 z" fill="#6aa876"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="510" class="bg"/>
+  <rect width="980" height="510" fill="url(#g)"/>
+
+  <!-- Header strip -->
+  <text x="28" y="30" class="kicker">FIG. 02 — SYSTEM ARCHITECTURE</text>
+  <text x="28" y="50" class="lbl" style="font-size:15px;">A4 Target Path (-M iPhone-4) vs Generic ARM Control VM (-M virt)</text>
+  <line x1="28" y1="62" x2="952" y2="62" stroke="#2a2824" stroke-width="1"/>
+
+  <!-- Primary A4 Target Column -->
+  <rect x="28" y="80" width="668" height="368" class="frame"/>
+  <text x="44" y="102" class="kicker">PRIMARY TARGET · -M iPhone-4 (S5L8930 / N90AP · 512 MiB DRAM)</text>
+
+  <!-- Userspace Layer -->
+  <rect x="44" y="116" width="636" height="84" class="box-core"/>
+  <text x="58" y="135" class="kicker-mut">USERSPACE · OMARCHY A (ARMV7H ROOTFS · omarchy-a4-root-a4.raw)</text>
+  <rect x="58" y="146" width="184" height="42" class="box-native"/>
+  <text x="70" y="164" class="mono">systemd + ttySAC0</text>
+  <text x="70" y="179" class="sub">multi-user · login [VERIFIED]</text>
+
+  <rect x="256" y="146" width="194" height="42" class="box-gap"/>
+  <text x="268" y="164" class="mono">greetd / labwc / quickshell</text>
+  <text x="268" y="179" class="sub">no desktop proof yet [GAP]</text>
+
+  <rect x="464" y="146" width="202" height="42" class="box-gap"/>
+  <text x="476" y="164" class="mono">input / seat / powerd</text>
+  <text x="476" y="179" class="sub">/sys/class/input empty [GAP]</text>
+
+  <!-- Arrows Userspace -> Kernel -->
+  <line x1="150" y1="226" x2="150" y2="202" class="wire-ok" marker-end="url(#arr-ok)"/>
+  <line x1="353" y1="226" x2="353" y2="202" class="wire" marker-end="url(#arr)" stroke-dasharray="3 3"/>
+
+  <!-- Kernel Layer -->
+  <rect x="44" y="226" width="636" height="82" class="box-accent"/>
+  <text x="58" y="245" class="kicker">KERNEL · archeYR/linux apple-n90 · 6.17.0-rc1+ (8e79d535)</text>
+  <text x="58" y="264" class="mono">zImage (clang 23.1.4 / LLD 23.1.7) + s5l8930-apple-n90.qemu-ios-min.dtb</text>
+  <text x="58" y="281" class="sub">ARMv7-A · VFPv3/NEON · CONFIG_ARM_VIC_NR=4 · CLKSRC_APPLE_S5L8930 · SERIAL_SAMSUNG</text>
+  <text x="58" y="297" class="sub">Built-in bring-up drivers: VIRTIO_MMIO=y · VIRTIO_BLK=y · DRM_SIMPLEDRM=y · EXT4_FS=y</text>
+
+  <!-- Arrows Kernel -> QEMU -->
+  <line x1="190" y1="334" x2="190" y2="310" class="wire-ok" marker-end="url(#arr-ok)"/>
+  <line x1="510" y1="334" x2="510" y2="310" class="wire-hi" marker-end="url(#arr-hi)"/>
+
+  <!-- QEMU Layer -->
+  <rect x="44" y="334" width="636" height="98" class="box-core"/>
+  <text x="58" y="353" class="kicker-mut">EMULATOR · qemu-ios 11.0.5 (caccc2bd) + ipad1-linux-loader.patch</text>
+
+  <!-- Native A4 block -->
+  <rect x="58" y="364" width="332" height="56" class="box-native"/>
+  <text x="70" y="381" class="kicker-ok">NATIVE S5L8930 MODELS</text>
+  <text x="70" y="397" class="mono">Cortex-A8 · 4× PL192 VIC · PMGR Timer0</text>
+  <text x="70" y="411" class="sub">UART0 0x82500000 (exynos4210 model) · 512M DRAM</text>
+
+  <!-- Transitional block -->
+  <rect x="404" y="364" width="262" height="56" class="box-trans"/>
+  <text x="416" y="381" class="kicker-tr">TRANSITIONAL BRING-UP AIDS</text>
+  <text x="416" y="397" class="mono">virtio-mmio @ 0xBF500000 (irq 0x30)</text>
+  <text x="416" y="411" class="sub">simplefb @ 0x4F700000 · 640×960 a8r8g8b8</text>
+
+  <!-- Control VM Column -->
+  <rect x="720" y="80" width="232" height="368" class="frame-ctrl"/>
+  <text x="736" y="102" class="kicker-mut">CONTROL VM · -M virt</text>
+  <text x="736" y="117" class="sub">Fallback only (not A4)</text>
+
+  <rect x="736" y="132" width="200" height="72" class="box-native"/>
+  <text x="748" y="150" class="kicker-ok">VERIFIED BASELINE (M5)</text>
+  <text x="748" y="167" class="mono">Omarchy A Desktop</text>
+  <text x="748" y="182" class="sub">greetd → labwc → quickshell</text>
+  <text x="748" y="196" class="sub">640×960 · PIN unlock · SSH</text>
+
+  <line x1="836" y1="226" x2="836" y2="206" class="wire-ok" marker-end="url(#arr-ok)"/>
+
+  <rect x="736" y="228" width="200" height="68" class="box-core"/>
+  <text x="748" y="246" class="kicker-mut">ALPINE KERNEL</text>
+  <text x="748" y="263" class="mono">linux-virt 7.3.11-0-virt</text>
+  <text x="748" y="279" class="sub">console=ttyAMA0 · /dev/vda</text>
+  <text x="748" y="291" class="sub">830 modules (initramfs)</text>
+
+  <line x1="836" y1="322" x2="836" y2="298" class="wire" marker-end="url(#arr)"/>
+
+  <rect x="736" y="324" width="200" height="68" class="box-core"/>
+  <text x="748" y="342" class="kicker-mut">UPSTREAM QEMU 11.2.0</text>
+  <text x="748" y="359" class="mono">-M virt -cpu cortex-a7</text>
+  <text x="748" y="375" class="sub">virtio-gpu-pci · pixman</text>
+  <text x="748" y="387" class="sub">omarchy-a4-root.raw (intact)</text>
+
+  <text x="736" y="422" class="sub">Note: QEMU virt rejects</text>
+  <text x="736" y="436" class="sub">-cpu cortex-a8.</text>
+
+  <!-- Legend bar -->
+  <line x1="28" y1="468" x2="952" y2="468" stroke="#2a2824" stroke-width="1"/>
+  <rect x="28" y="480" width="12" height="12" class="box-native"/>
+  <text x="46" y="490" class="sub">Native A4 / verified</text>
+  <rect x="198" y="480" width="12" height="12" class="box-trans"/>
+  <text x="216" y="490" class="sub">Transitional aid (not A4 silicon)</text>
+  <rect x="444" y="480" width="12" height="12" class="box-gap"/>
+  <text x="462" y="490" class="sub">Open gap / unverified</text>
+  <rect x="630" y="480" width="12" height="12" class="box-accent"/>
+  <text x="648" y="490" class="sub">Active bring-up surface</text>
+  <text x="952" y="490" class="sub" text-anchor="end">A4 LAB · rev 2026-12-30</text>
+</svg>

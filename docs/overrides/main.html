@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+{% endblock %}
+
+{% block site_nav %}
+  {% if page and page.meta and page.meta.template == "home.html" %}
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
+{% block htmltitle %}
+  {% if page and page.meta and page.meta.template == "home.html" %}
+    <title>A4 LAB — Hardware Research · Linux Porting · QEMU Emulation</title>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
+{% block logo %}
+  <span class="a4-mark" aria-hidden="true">A4</span>
+{% endblock %}

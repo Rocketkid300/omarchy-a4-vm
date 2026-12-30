@@ -1,38 +1,38 @@
 # Documentation Index
 
-Evidence-first docs for the A4 bring-up. Status labels used throughout: **Verified / Built / Tested / Partial / Planned / Unknown**.
+A4 LAB uses MkDocs Material (`mkdocs.yml`) for the full searchable site. Start from the [homepage](index.md) or jump straight to a technical notebook below.
 
-## Start here
-- [Project overview](PROJECT_OVERVIEW.md)
-- [Current state](CURRENT_STATE.md)
-- [Roadmap](../ROADMAP.md)
+## Lab Notes
+- [Current State](CURRENT_STATE.md) — proven vs open work + source-audit debt
+- [Evidence Gallery](gallery.md) — serial captures (`-M iPhone-4`) and labeled control VM screenshots (`-M virt`)
+- [Project Overview](PROJECT_OVERVIEW.md) — objective and scope
+- [Milestones & Roadmap](milestones/MILESTONE_HISTORY.md) — M5–M11 log
 
-## Architecture / hardware
-- [Architecture overview](architecture/OVERVIEW.md)
-- [Memory map](hardware/MEMORY_MAP.md)
-- [A4/S5L8930 notes](hardware/APPLE_A4.md)
+## Bring-Up Guide
+- [Tutorials Index](tutorials/README.md) — 5-part path from empty checkout to graphical bring-up
 
-## QEMU
-- [iPhone4 machine / loader](qemu/IPHONE4_MACHINE.md)
+## Architecture & Hardware
+- [Architecture Overview](architecture/OVERVIEW.md) — native S5L8930 vs transitional scaffolding vs control VM
+- [Boot Flow & Handoff](architecture/BOOT_FLOW.md) — `ipad1_linux_reset()`, register state, real timings
+- [Apple A4 / S5L8930](hardware/APPLE_A4.md) — `a4_n90` parameters and hardware gaps
+- [Memory Map](hardware/MEMORY_MAP.md) — DRAM layout, MMIO regions, `0xBF500000` overlap
+- [Interrupts & UART](hardware/INTERRUPTS_AND_UART.md) — PL192 VIC daisy-chain, IRQ `0x30`, `ttySAC0`
 
-## Kernel / boot
-- [Kernel build/config](kernel/KERNEL_BUILD.md)
-- [Device tree](kernel/DEVICE_TREE.md)
-- [Boot flow](architecture/BOOT_FLOW.md)
+## Subsystems
+- [QEMU iPhone 4 Machine](qemu/IPHONE4_MACHINE.md)
+- [Kernel Build & Config](kernel/KERNEL_BUILD.md)
+- [Device Tree Reference](kernel/DEVICE_TREE.md)
+- [Omarchy A4 Port](omarchy/OMARCHY_A4_PORT.md)
 
-## Omarchy/userspace
-- [Omarchy A port status](omarchy/OMARCHY_A4_PORT.md)
+## Workflow & Operations
+- [Host Environment](development/HOST_ENVIRONMENT.md)
+- [Bootstrap & Patches](development/PATCH_MANAGEMENT.md)
+- [Git & Branch Protection](development/GIT_WORKFLOW.md)
+- [Troubleshooting](development/TROUBLESHOOTING.md)
+- [How-To Recipes](how-to/README.md)
 
-## Development
-- [Host/setup](development/HOST_ENVIRONMENT.md)
-- [Bootstrap/patch management](development/PATCH_MANAGEMENT.md)
-- [Debugging/troubleshooting](development/TROUBLESHOOTING.md)
-
-## Milestones / decisions / research
-- [Milestones](milestones/MILESTONE_HISTORY.md)
-- [Decisions](decisions/DECISION_INDEX.md)
-- [Existing research notes](research/) (preserved)
-
-## Evidence
-- Serial logs: `logs/a4-serial-1.log`, `logs/a4-omarchy-3.log`, `logs/a4-omarchy-graphical-3.log`
-- Patch: `patches/qemu/ipad1-linux-loader.patch`
+## Decisions, Reference & Research
+- [Architecture Decisions](decisions/DECISION_INDEX.md)
+- [Explanations](explanations/README.md)
+- [Reference Index](reference/README.md)
+- [Research Archive](research/iceman-s5l8930-hardware-map.md)

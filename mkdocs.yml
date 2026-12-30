@@ -1,0 +1,136 @@
+site_name: A4 LAB
+site_description: Hardware Research · Linux Porting · QEMU Emulation — Bringing Linux 6.17 and Omarchy ARMv7 to the Apple A4 (S5L8930 / iPhone 4).
+site_url: https://github.com/Rocketkid300/omarchy-a4-vm
+repo_name: Rocketkid300/omarchy-a4-vm
+repo_url: https://github.com/Rocketkid300/omarchy-a4-vm
+edit_uri: ""
+
+docs_dir: docs
+site_dir: site
+
+exclude_docs: |
+  /README.md
+  overrides/**
+  screenshots/*.ppm
+  screenshots/host-*.png
+  research/virt-allow-cortex-a8.patch
+
+theme:
+  name: material
+  custom_dir: docs/overrides
+  language: en
+  font: false
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    scheme: slate
+    primary: custom
+    accent: custom
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+
+extra_css:
+  - stylesheets/a4lab.css
+
+extra_javascript:
+  - javascripts/a4lab.js
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Rocketkid300/omarchy-a4-vm
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: "§"
+      permalink_title: Link to section
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Overview: index.md
+  - Lab Notes:
+      - Current State: CURRENT_STATE.md
+      - Evidence Gallery: gallery.md
+      - Project History: PROJECT_OVERVIEW.md
+      - Milestones & Roadmap: milestones/MILESTONE_HISTORY.md
+  - Bring-Up Guide:
+      - tutorials/README.md
+      - 01 · Project & Goal: tutorials/01-project-and-goal.md
+      - 02 · Build QEMU & Kernel: tutorials/02-build-qemu-and-kernel.md
+      - 03 · First A4 Linux Shell: tutorials/03-boot-a4-linux-shell.md
+      - 04 · Boot Omarchy Rootfs: tutorials/04-boot-omarchy-rootfs.md
+      - 05 · Towards 640×960 Desktop: tutorials/05-graphical-bringup.md
+  - Architecture:
+      - System Overview: architecture/OVERVIEW.md
+      - Boot Flow & Handoff: architecture/BOOT_FLOW.md
+      - Apple A4 / S5L8930: hardware/APPLE_A4.md
+      - Memory Map: hardware/MEMORY_MAP.md
+      - Interrupts & UART: hardware/INTERRUPTS_AND_UART.md
+  - Subsystems:
+      - QEMU iPhone 4 Machine: qemu/IPHONE4_MACHINE.md
+      - Kernel Build & Config: kernel/KERNEL_BUILD.md
+      - Device Tree Reference: kernel/DEVICE_TREE.md
+      - Omarchy A4 Port: omarchy/OMARCHY_A4_PORT.md
+  - Workflow & Ops:
+      - Host Environment: development/HOST_ENVIRONMENT.md
+      - Bootstrap & Patches: development/PATCH_MANAGEMENT.md
+      - Git & Branch Protection: development/GIT_WORKFLOW.md
+      - Troubleshooting: development/TROUBLESHOOTING.md
+      - How-To Recipes: how-to/README.md
+  - Decisions & Reference:
+      - Architecture Decisions: decisions/DECISION_INDEX.md
+      - Explanations: explanations/README.md
+      - Reference Index: reference/README.md
+      - Research Archive:
+          - S5L8930 Hardware Map: research/iceman-s5l8930-hardware-map.md
+          - QEMU-iOS Loader Study: research/iceman-qemu-ios-loader.md
+          - Minimal DTB Study: research/iceman-dtb-minimal.md
+          - A4 Boot Chain: research/a4-boot-chain.md
+          - Omarchy A4 Port Study: research/OMARCHY_A_A4_PORT.md
+          - Omarchy Startup & PIN: research/omarchy-startup-and-pin.md
+          - Hardware & QEMU Models: research/a4-hardware-and-qemu-models.md
+          - QEMU Cortex-A8 Machine: research/qemu-a8-machine.md
+          - QEMU-iOS Linux Plan: research/qemu-ios-a4-linux-plan.md
+          - Cortex-A8 on virt: research/virt-cortex-a8-feasibility.md
+          - virt A8 Test Plan: research/virt-allow-cortex-a8-TEST-PLAN.md
+          - wlroots Software GL: research/wlroots-software-gl.md
+          - iPhone 4 Install Roadmap: research/iphone4-install-roadmap.md
+          - Remnants & Prior Attempts: research/remnants-and-prior-attempts.md
+      - Earlier Logs & Notes:
+          - Initial Investigation: 01-investigation.md
+          - Generic VM Architecture: 02-vm-architecture.md
+          - Early iPhone 4 Roadmap: 04-iphone4-roadmap.md

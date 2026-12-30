@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 330" role="img" aria-labelledby="irq-title irq-desc">
+  <title id="irq-title">PL192 VIC Daisy-Chain and Interrupt Routing</title>
+  <desc id="irq-desc">Four daisy-chained ARM PL192 VIC controllers on S5L8930 showing wired IRQ numbers and the IRQ 0x30 sharing between VXD and transitional virtio-mmio.</desc>
+  <defs>
+    <style>
+      .bg { fill: #0d0d0c; }
+      .vic { fill: #141412; stroke: #547e5c; stroke-width: 1.2; }
+      .cpu { fill: #1d1511; stroke: #d96b38; stroke-width: 1.3; }
+      .dev { fill: #161614; stroke: #2f2d28; stroke-width: 1; }
+      .dev-w { fill: #201411; stroke: #d96b38; stroke-width: 1.2; stroke-dasharray: 4 3; }
+      .kicker { font-family: "IBM Plex Mono", ui-monospace, monospace; fill: #d96b38; font-size: 10px; letter-spacing: 1.2px; }
+      .ttl { font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; fill: #ebe6dc; font-size: 13px; font-weight: 600; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; fill: #ebe6dc; font-size: 10.5px; }
+      .sub { font-family: "IBM Plex Mono", ui-monospace, monospace; fill: #a39d92; font-size: 9.8px; }
+      .w { stroke: #6aa876; stroke-width: 1.4; fill: none; }
+      .ww { stroke: #d96b38; stroke-width: 1.3; fill: none; stroke-dasharray: 4 2; }
+      .wd { stroke: #6b655c; stroke-width: 1.1; fill: none; }
+    </style>
+    <marker id="ia-g" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 7 4 L 0 7 z" fill="#6aa876"/>
+    </marker>
+    <marker id="ia-o" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 7 4 L 0 7 z" fill="#d96b38"/>
+    </marker>
+    <marker id="ia-m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 7 4 L 0 7 z" fill="#6b655c"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="330" class="bg"/>
+  <text x="28" y="30" class="kicker">FIG. 05 — INTERRUPT ROUTING</text>
+  <text x="28" y="50" class="ttl" style="font-size:15px;">4× ARM PL192 VIC Daisy-Chain (ipad1_irq(s, n) → vic[n/32] input n%32)</text>
+  <line x1="28" y1="62" x2="952" y2="62" stroke="#2a2824" stroke-width="1"/>
+
+  <!-- VIC boxes (left to right: VIC3 -> VIC2 -> VIC1 -> VIC0 -> CPU) -->
+  <rect x="28" y="96" width="166" height="72" class="vic"/>
+  <text x="42" y="118" class="ttl">VIC3</text>
+  <text x="42" y="136" class="mono">0xBF230000</text>
+  <text x="42" y="153" class="sub">hwirq 0x60 – 0x7F</text>
+
+  <line x1="194" y1="132" x2="228" y2="132" class="w" marker-end="url(#ia-g)"/>
+  <text x="211" y="123" class="sub" text-anchor="middle">daisy</text>
+
+  <rect x="230" y="96" width="166" height="72" class="vic"/>
+  <text x="244" y="118" class="ttl">VIC2</text>
+  <text x="244" y="136" class="mono">0xBF220000</text>
+  <text x="244" y="153" class="sub">hwirq 0x40 – 0x5F</text>
+
+  <line x1="396" y1="132" x2="430" y2="132" class="w" marker-end="url(#ia-g)"/>
+  <text x="413" y="123" class="sub" text-anchor="middle">daisy</text>
+
+  <rect x="432" y="96" width="166" height="72" class="vic"/>
+  <text x="446" y="118" class="ttl">VIC1</text>
+  <text x="446" y="136" class="mono">0xBF210000</text>
+  <text x="446" y="153" class="sub">hwirq 0x20 – 0x3F</text>
+
+  <line x1="598" y1="132" x2="632" y2="132" class="w" marker-end="url(#ia-g)"/>
+  <text x="615" y="123" class="sub" text-anchor="middle">daisy</text>
+
+  <rect x="634" y="96" width="166" height="72" class="vic"/>
+  <text x="648" y="118" class="ttl">VIC0</text>
+  <text x="648" y="136" class="mono">0xBF200000</text>
+  <text x="648" y="153" class="sub">hwirq 0x00 – 0x1F</text>
+
+  <line x1="800" y1="120" x2="832" y2="120" class="w" marker-end="url(#ia-g)"/>
+  <line x1="800" y1="144" x2="832" y2="144" class="w" marker-end="url(#ia-g)"/>
+  <text x="816" y="114" class="sub" text-anchor="middle">IRQ</text>
+  <text x="816" y="158" class="sub" text-anchor="middle">FIQ</text>
+
+  <rect x="834" y="96" width="118" height="72" class="cpu"/>
+  <text x="893" y="126" class="ttl" text-anchor="middle">CPU</text>
+  <text x="893" y="144" class="sub" text-anchor="middle">cortex-a8</text>
+  <text x="893" y="158" class="sub" text-anchor="middle">1 core</text>
+
+  <!-- Wired sources below -->
+  <line x1="111" y1="202" x2="111" y2="170" class="wd" marker-end="url(#ia-m)"/>
+  <rect x="28" y="204" width="166" height="44" class="dev"/>
+  <text x="40" y="223" class="mono">GPIO · 0x74</text>
+  <text x="40" y="238" class="sub">VIC3:0x14 (no DT yet)</text>
+
+  <line x1="313" y1="202" x2="313" y2="170" class="wd" marker-end="url(#ia-m)"/>
+  <rect x="230" y="204" width="166" height="44" class="dev"/>
+  <text x="242" y="223" class="mono">AMC · 0x56+</text>
+  <text x="242" y="238" class="sub">VIC2 (no DT yet)</text>
+
+  <line x1="482" y1="202" x2="482" y2="170" class="wd" marker-end="url(#ia-m)"/>
+  <line x1="548" y1="252" x2="548" y2="170" class="ww" marker-end="url(#ia-o)"/>
+  <rect x="412" y="204" width="118" height="44" class="dev"/>
+  <text x="422" y="223" class="mono">SDIO · 0x26</text>
+  <text x="422" y="238" class="sub">VIC1:0x06</text>
+
+  <rect x="412" y="254" width="198" height="48" class="dev-w"/>
+  <text x="422" y="273" class="mono" style="fill:#d96b38;">0x30 (VIC1:0x10) SHARED!</text>
+  <text x="422" y="288" class="sub">s5l8920.vxd + virtio-mmio</text>
+
+  <line x1="680" y1="202" x2="680" y2="170" class="w" marker-end="url(#ia-g)"/>
+  <line x1="758" y1="252" x2="758" y2="170" class="w" marker-end="url(#ia-g)"/>
+  <rect x="634" y="204" width="112" height="44" class="dev"/>
+  <text x="644" y="223" class="mono">Timer0 · 0x06</text>
+  <text x="644" y="238" class="sub">VIC0:0x06 [OK]</text>
+
+  <rect x="634" y="254" width="198" height="48" class="dev"/>
+  <text x="644" y="273" class="mono">UART0 · 0x16 (Linux 38)</text>
+  <text x="644" y="288" class="sub">VIC0:0x16 · ttySAC0 [OK]</text>
+
+  <text x="28" y="318" class="sub">sources: ipad1.c:454, 1587–1602, 1987, 2111 · kernel/dts/s5l8930-apple-n90.qemu-ios-min.dts</text>
+</svg>
