@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck python3 device-tree-compiler
+
+      - name: Shell syntax
+        run: |
+          bash -n scripts/*.sh
+
+      - name: ShellCheck (advisory)
+        run: |
+          shellcheck -S warning -x scripts/bootstrap.sh scripts/build-kernel-a4.sh scripts/build-initramfs-a4.sh scripts/build-initramfs-a4-rootfs.sh scripts/run-a4.sh scripts/run-a4-rootfs.sh scripts/build-initramfs.sh scripts/run-vm.sh scripts/qemu-env.sh scripts/offline-prep.sh || true
+
+      - name: Python syntax
+        run: |
+          python3 -m py_compile scripts/vmctl.py scripts/blocks-to-raw.py scripts/reconstruct-root.sh 2>/dev/null || python3 -m py_compile scripts/vmctl.py scripts/blocks-to-raw.py
+
+      - name: Compile DTS
+        run: |
+          dtc -I dts -O dtb -o /tmp/a4.dtb kernel/dts/s5l8930-apple-n90.qemu-ios-min.dts
+          ls -l /tmp/a4.dtb
+
+      - name: Validate patch format
+        run: |
+          test -f patches/qemu/ipad1-linux-loader.patch
+          grep -q '^diff --git a/hw/arm/ipad1.c b/hw/arm/ipad1.c' patches/qemu/ipad1-linux-loader.patch
+          grep -q '^diff --git a/hw/arm/meson.build b/hw/arm/meson.build' patches/qemu/ipad1-linux-loader.patch
+
+      - name: Validate key files exist
+        run: |
+          test -f dependencies.lock
+          test -f BUILD.md
+          test -f README.md
+          test -f docs/README.md

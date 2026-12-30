@@ -1,0 +1,22 @@
+# Pinned upstream dependencies for omarchy-a4-vm (reproducible)
+# Format: simple KEY=VALUE records.
+
+[qemu-ios]
+url=https://github.com/blake-lucas/qemu-ios.git
+commit=caccc2bd009c066718695ef20ac83e3541c45fcb
+branch=main
+dir=qemu-ios
+patches=patches/qemu-ios-ipad1-linux-loader.patch
+notes=QEMU 11.0.5 fork with iPhone/iPad devices. Build with scripts/build-qemu-a4.sh.
+
+[linux-apple-n90]
+url=https://github.com/archeYR/linux.git
+commit=8e79d535d2068ae9b9475d2e6850a6edd67fad5b
+branch=apple-n90
+dir=kernel/linux-apple-n90
+config=kernel/config/s5l8930-a4-build.config
+notes=archeYR Linux for Apple n90/S5L8930. Build with scripts/build-kernel-a4.sh (clang/LLD).
+
+[host-tools]
+required=git,python3,make,ninja,meson,pkg-config,dtc,clang,lld,ld.lld,llvm-ar,llvm-nm,llvm-objcopy,llvm-readelf,llvm-objdump,llvm-as,cpio,gzip,flex,bison,bc
+optional=qemu-img,gh,shellcheck

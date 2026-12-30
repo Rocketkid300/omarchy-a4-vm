@@ -1,0 +1,29 @@
+#!/bin/busybox sh
+# Minimal initramfs init for the Alpine linux-virt ARMv7 kernel on QEMU virt.
+# Loads the virtio-blk + ext4 modules (they are modules in Alpine's kernel),
+# mounts the bare ext4 root image (/dev/vda) and switches root.
+export PATH=/bin:/sbin
+/bin/busybox mkdir -p /proc /sys /dev /newroot /tmp
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+echo "[initramfs] loading virtio_blk + ext4"
+modprobe virtio_blk 2>/dev/null
+modprobe ext4 2>/dev/null
+i=0
+while [ ! -b /dev/vda ] && [ "$i" -lt 60 ]; do sleep 0.25; i=$((i + 1)); done
+if [ ! -b /dev/vda ]; then
+    echo "[initramfs] ERROR: /dev/vda did not appear"
+    exec /bin/sh
+fi
+root=/dev/vda
+init=/sbin/init
+for w in $(cat /proc/cmdline); do
+    case "$w" in
+        root=*) root="${w#root=}" ;;
+        init=*) init="${w#init=}" ;;
+    esac
+done
+echo "[initramfs] mounting $root (ext4, rw) and switching to $init"
+mount -t ext4 -o rw "$root" /newroot || { echo "[initramfs] ERROR: mount $root failed"; exec /bin/sh; }
+exec switch_root /newroot "$init" "$@"

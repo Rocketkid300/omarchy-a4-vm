@@ -7,7 +7,7 @@ QEMU="${A4_QEMU:-$PROJ/build-qemu-ios/qemu-system-arm}"
 KERNEL="${A4_KERNEL:-$PROJ/kernel/build-linux-a4/arch/arm/boot/zImage}"
 DTB="${A4_DTB:-$PROJ/kernel/dts/s5l8930-apple-n90.qemu-ios-min.dtb}"
 INITRD="${A4_INITRD:-$PROJ/kernel/initramfs-a4-rootfs.cpio.gz}"
-DISK="${A4_DISK:-$PROJ/disks/omarchy-a4-root-work.raw}"
+DISK="${A4_DISK:-$PROJ/disks/omarchy-a4-root-a4.raw}"
 APPEND="${A4_APPEND:-earlycon=s5l,0x82500000 console=ttySAC0,115200 rdinit=/init root=/dev/vda rw rootwait panic=-1 loglevel=7 systemd.mask=omarchy-powerd.service systemd.mask=serial-getty@ttyGS0.service systemd.mask=serial-getty@ttyAMA0.service systemd.mask=dev-zram0.swap systemd.mask=systemd-zram-setup@zram0.service systemd.mask=orchard-usb-network.service systemd.mask=dev-ttyAMA0.device systemd.mask=sys-subsystem-net-devices-usb0.device}"
 SERIAL=""
 EXTRA=()
