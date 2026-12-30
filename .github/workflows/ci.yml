@@ -55,7 +55,7 @@ jobs:
           if git ls-files | grep -E '(\.raw$|\.qcow2$|\.venv/|^site/|^\.env)'; then
             echo "ERROR: tracked disk/build/secret file" >&2; exit 1
           fi
-          if git grep -nE '(ghp_|github_pat_|AKIA|BEGIN (RSA|OPENSSH) PRIVATE KEY|xox[baprs]-)' -- ':!logs/*' ':!docs/research/*' ':!qemu-ios/*' ':!kernel/*' 2>/dev/null; then
+          if git grep -nE '(ghp_[A-Za-z0-9]{20}|github_pat_[A-Za-z0-9_]{20}|AKIA[0-9A-Z]{16}|BEGIN (RSA|OPENSSH|EC) PRIVATE KEY|xox[baprs]-[A-Za-z0-9-]{10})' -- ':!logs/*' ':!docs/research/*' ':!qemu-ios/*' ':!kernel/*' ':!.github/workflows/ci.yml' 2>/dev/null; then
             echo "ERROR: possible secret pattern in tracked files" >&2; exit 1
           fi
 
