@@ -26,7 +26,7 @@ Linux 6.17 + Omarchy A on an emulated Apple A4 / S5L8930 (iPhone 4) via `qemu-io
 | M6 · Genuine A4 QEMU machine + loader | **Verified** (transitional virtio-mmio/simplefb) | `patches/qemu/ipad1-linux-loader.patch` (`hw/arm/ipad1.c`, `hw/arm/meson.build`); 3 modern virtio-mmio transports (`0x90000000` block, `0x90001000` keyboard, `0x90002000` mouse) |
 | M7 · Linux 6.17-rc1+ on `-M iPhone-4` | **Verified** (shell) | [`logs/a4-serial-1.log`](logs/a4-serial-1.log) → `ttySAC0`, BusyBox `~ #` in 5.42 s |
 | M8 · Omarchy A desktop on A4 | **Verified** (desktop) | [`logs/a4-omarchy-graphical-8.log`](logs/a4-omarchy-graphical-8.log) / [journal](logs/a4-omarchy-graphical-8-journal.txt): `simpledrm` 640×960 fb, `greetd` + Quickshell lock screen, PIN unlock, desktop, foot terminal, clean `systemctl poweroff` (A4 halts; no poweroff device) |
-| M9 · Input & on-disk persistence | **Verified** (input + disk proof) | [`logs/a4-input-devices-probe.log`](logs/a4-input-devices-probe.log), [`logs/a4-input-events-probe.log`](logs/a4-input-events-probe.log); QMP keyboard/pointer events observed in guest evdev; `a4-desktop-proof.txt` written in guest and confirmed host-side via read-only `debugfs` after clean shutdown. Second-boot persistence check pending. |
+| M9 · Input & on-disk persistence | **Verified** | [`logs/a4-input-devices-probe.log`](logs/a4-input-devices-probe.log), [`logs/a4-input-events-probe.log`](logs/a4-input-events-probe.log); QMP keyboard/pointer events observed in guest evdev; `a4-desktop-proof.txt` confirmed on disk after clean shutdown and read inside guest on a fresh boot (`logs/a4-m9-persist-boot9-20261231-112549.log`, `logs/a4-m9-persist-boot10-proof-20261231-112549.log`). |
 | M10 · Measured A4 benchmarks | Planned | No A4 benchmark numbers claimed yet |
 | M11 · Reproducible delivery | Partial | `dependencies.lock` + `scripts/bootstrap.sh` + local patch-apply/manifest/tests verified; fresh-clone E2E not yet recorded |
 
@@ -48,8 +48,12 @@ Captured from the genuine `-M iPhone-4` guest framebuffer (`pmemsave` of phys `0
 ./scripts/bootstrap.sh           # clones pinned upstreams, applies patch, restores .config
 ./scripts/build-qemu-a4.sh       # builds build-qemu-ios/qemu-system-arm
 ./scripts/build-kernel-a4.sh     # builds zImage via Clang/LLD
+dtc -I dts -O dtb -o kernel/dts/s5l8930-apple-n90.qemu-ios-min.dtb kernel/dts/s5l8930-apple-n90.qemu-ios-min.dts
+./scripts/build-initramfs-a4.sh      # requires kernel/initramfs-tools/bb/bin/busybox.static
 ./scripts/run-a4.sh              # M7: BusyBox shell on -M iPhone-4
-./scripts/run-a4-rootfs.sh       # M8/M9: Omarchy A rootfs (disks/omarchy-a4-root-a4.raw)
+# M8/M9 rootfs boot requires a local A4 disk image (disks/omarchy-a4-root-a4.raw, gitignored):
+./scripts/build-initramfs-a4-rootfs.sh
+./scripts/run-a4-rootfs.sh --serial logs/a4-omarchy-manual.log
 ```
 
 `run-a4-rootfs.sh` boots headless (`-display none`, serial log via `--serial`). For QMP input/framebuffer capture, append `--extra "-qmp unix:/tmp/a4-qmp.sock,server,nowait"`. A4 boots are slow under single-core TCG (~9 min to lock screen, ~11 min to unlocked desktop).

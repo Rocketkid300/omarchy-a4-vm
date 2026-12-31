@@ -219,7 +219,7 @@ All results below are from the genuine qemu-ios `-M iPhone-4` machine (no `-M vi
 - A/B (2026-12-31): added NetworkManager/ModemManager/bluetooth/iwd/wpa_supplicant/avahi-daemon masks to `scripts/run-a4-rootfs.sh` default append (no A4 network; matches graphical-3 mask set). Boot-11 (`logs/a4-m10-boot11-netmasks-20261231-182940.log`) reached login prompt ~3m11s wall clock (init 4.390s) vs boot-9 ~7m01s (init 14.380s). One sample each; TCG/host-load variance is large — repeat needed. Boot-11 was SIGTERM-killed after measurement (not clean guest shutdown; ext4 journal recovery expected).
 - No host CPU/RAM/input-latency numbers yet.
 - Added controlled benchmark harness: `scripts/bench-a4-boot-run.py` (serial marker timestamps + host CPU/RSS/load samples + QMP clean shutdown JSON) and `scripts/bench-a4-boot-ab.sh` (3x3 A/B, config A=original append, config B=network-masked; identical kernel/DTB/initrd/disk). `scripts/run-a4-rootfs.sh` now auto-creates a repo-local libsndio.so.7 compat shim when needed (build dir, no system changes).
-- Recovery boot `logs/a4-m10-recovery-boot12-20261231-231029.log` is running (post-boot11 unclean SIGTERM) before the 3x3 A/B sequence.
+- Recovery boot `logs/a4-m10-recovery-boot12-20261231-231029.log` reached graphical target but no serial login prompt appeared; the harness process was killed by a 900s tool-timeout before clean shutdown (no JSON result, no clean-shutdown markers) — disk left dirty again. Harness patched to trigger clean shutdown 60s after graphical target when login prompt is absent; recovery boot 13 started with clean-shutdown handling.
 
 ### Still open
 - Native S5L8930 display/NAND/USB/touch drivers; network inside A4 guest.
