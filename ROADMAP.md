@@ -21,11 +21,13 @@
 ## M9 — Experience
 - [x] A4 input (virtio keyboard/mouse) working in userspace; QMP events observed in guest evdev
 - [x] Persistent storage proof (file written + clean shutdown; host-side `debugfs` confirms on disk)
-- [ ] Persistence verified across a fresh second A4 boot
+- [x] Persistence verified across a fresh second A4 boot (boot-9 clean reboot + boot-10 in-guest proof-file read)
 - [ ] Network (if feasible)
 
 ## M10 — Optimisation
-- [ ] Measured boot/CPU/RAM/graphics benchmarks (no numbers claimed yet)
+- [x] Baseline timing extraction from existing logs (`scripts/measure-a4-boot.py`)
+- [~] Controlled A/B (original vs network-service masks) — 1 noisy sample each recorded; 3x3 clean-shutdown benchmark in progress
+- [ ] Final measured boot/CPU/RAM/graphics benchmark report (no final claim until controlled runs complete)
 
 ## M11 — Delivery
 - [ ] Reproducible fresh-clone build+boot guide verified end-to-end

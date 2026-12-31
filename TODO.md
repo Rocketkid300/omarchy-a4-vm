@@ -35,7 +35,8 @@
 ## M10 (performance)
 - [x] Baseline boot timing extraction from existing A4 logs (`scripts/measure-a4-boot.py`, `benchmarks/a4-boot-timings-2026-12-31.{md,json}`).
 - [~] Evidence-backed optimization A/B: network-service masks added to `scripts/run-a4-rootfs.sh` (matches graphical-3); boot11 reached login ~3m11s vs boot9 ~7m01s (1 sample each, noisy; repeat needed).
-- [ ] Repeatable host-side wall-clock/CPU/RAM measurement wrapper for A4 boots.
+- [x] Repeatable host-side wall-clock/CPU/RAM measurement wrapper for A4 boots (`scripts/bench-a4-boot-run.py`, `scripts/bench-a4-boot-ab.sh`).
+- [~] Controlled 3x3 clean-shutdown A/B benchmark in progress (real `-M iPhone-4`, identical kernel/DTB/initrd/disk; only service-mask append differs).
 - [ ] Input responsiveness measurement.
 
 ## Housekeeping
