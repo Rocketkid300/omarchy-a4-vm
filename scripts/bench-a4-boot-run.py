@@ -233,6 +233,19 @@ def main():
                 except Exception:
                     pass
                 break
+            # fallback: if powerdown didn't trigger shutdown, try ctrl-alt-del
+            if login_seen and shutdown_requested and (now - shutdown_requested) > 60 and "shutdown_ctrl_alt_del" not in markers:
+                try:
+                    qmp_cmd(qmp, "send-key", {"keys": [{"type":"qcode","data":"ctrl"},{"type":"qcode","data":"alt"},{"type":"qcode","data":"delete"}]})
+                    markers["shutdown_ctrl_alt_del"] = {"host_seconds": now - t_start}
+                except Exception as e:
+                    markers["shutdown_ctrl_alt_del_error"] = {"error": str(e), "host_seconds": now - t_start}
+            if login_seen and shutdown_requested and (now - shutdown_requested) > 150 and "shutdown_powerdown_retry" not in markers:
+                try:
+                    qmp_cmd(qmp, "system_powerdown")
+                    markers["shutdown_powerdown_retry"] = {"host_seconds": now - t_start}
+                except Exception:
+                    pass
             if not login_seen and (now - t_start) > args.timeout:
                 timed_out = True
                 markers["timeout"] = {"host_seconds": now - t_start}
