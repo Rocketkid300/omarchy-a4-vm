@@ -13,23 +13,16 @@ The helper `ipad1_irq(s, irq)` (`ipad1.c:454`) converts a flat global IRQ number
 
 - **UART0:** QEMU `S5L8930_IRQ_UART(0) = 0x16` → `VIC0` line `0x16` (22) → Linux virtual IRQ **`38`** in `dmesg`.
 - **Timer0:** QEMU `S5L8930_IRQ_TIMER0 = 0x06` → `VIC0` line `0x06`.
-- **`virtio-mmio`:** QEMU `0x30` (`48`) → `VIC1` (`48 / 32 = 1`) line `0x10` (`48 % 32 = 16`).
+- **VXD (H.264 decoder):** QEMU `0x30` (`48`) → `VIC1` (`48 / 32 = 1`) line `0x10` (`48 % 32 = 16`).
+- **virtio-mmio (transitional):** block `0x7f` (VIC3:31), keyboard `0x7e` (VIC3:30), mouse `0x7d` (VIC3:29).
 
 <div class="a4-diagram-plate">
-  <img src="../../assets/diagrams/interrupt-routing.svg" alt="4x ARM PL192 VIC daisy-chain diagram showing wired S5L8930 interrupts and the shared IRQ 0x30 line between VXD and virtio-mmio" />
+  <img src="../../assets/diagrams/interrupt-routing.svg" alt="4x ARM PL192 VIC daisy-chain diagram showing wired S5L8930 interrupts (UART0, timer0, VXD) and transitional virtio-mmio lines on VIC3" />
 </div>
 
-### The IRQ `0x30` collision
+### IRQ `0x30` collision (resolved)
 
-Our patch comment at `ipad1.c:2111` claims `0x30` is unused by the S5L8930 model. Reading line `1827` and line `1987` of the same file proves otherwise:
-
-```c
-/* ipad1.c:1986–1987 */
-/* VXD, the H.264 decoder (DT vxd: reg 0x85000000, interrupt 0x30). */
-sysbus_create_simple("s5l8920.vxd", 0x85000000, ipad1_irq(s, 0x30));
-```
-
-Linux doesn't bind `s5l8920.vxd` yet, so `virtio_blk` sees no spurious interrupts today. Once we harden M6 (or add multimedia nodes), `virtio-mmio` must move to a free IRQ line.
+An early bring-up patch placed transitional `virtio-mmio` on IRQ `0x30`, which collides with `s5l8920.vxd` (`ipad1.c:1986–1987`, `sysbus_create_simple("s5l8920.vxd", 0x85000000, ipad1_irq(s, 0x30))`). M6 hardening moved virtio-mmio to VIC3 lines 31–29 (`0x7f`/`0x7e`/`0x7d`), leaving VXD as the sole owner of `0x30`.
 
 ---
 

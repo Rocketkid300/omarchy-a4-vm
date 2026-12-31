@@ -37,3 +37,28 @@ Status: accepted pending test.
 No loop mounts (unprivileged loop-0 is inaccessible). Use `debugfs -w`, `e2fsck`, `resize2fs`, `openssl passwd -6`,
 or first boot with `init=/bin/sh`/SSH keys. Exact account state mirrors `install_device.set_account`.
 Status: accepted.
+
+## D8 — A4 bring-up uses transitional virtio-mmio + simplefb/simpledrm, not native S5L8930 peripherals
+`qemu-ios -M iPhone-4` lacks Linux-usably-wired NAND/USB/display/input for this bring-up. We use
+three modern virtio-mmio transports (`force-legacy=false`: block `0x90000000` IRQ `0x7f`, keyboard
+`0x90001000` IRQ `0x7e`, mouse `0x90002000` IRQ `0x7d`, all VIC3) and the existing `simple-framebuffer`
+node at `0x4F700000` (640×960 a8r8g8b8) bound by Linux `simpledrm`. Native S5L8930 peripherals remain
+the long-term target.
+Status: accepted for M6-M9 bring-up (verified by boot 8).
+
+## D9 — Modern virtio-mmio is required for virtio-input on Linux
+Linux `virtio_input_probe()` rejects legacy virtio-mmio with `-ENODEV` (`VIRTIO_F_VERSION_1` required).
+All three A4 virtio-mmio transports are created with `force-legacy=false`; virtio-blk also works in
+modern mode. The committed patch (`patches/qemu/ipad1-linux-loader.patch`) must include this property.
+Status: accepted (verified by `logs/a4-input-devices-probe.log`, `logs/a4-input-events-probe.log`).
+
+## D10 — A4 framebuffer proof is captured via QMP `pmemsave`, not a QEMU display backend
+`scripts/build-qemu-a4.sh` builds headless (`--disable-sdl --disable-gtk --disable-vnc`). The verified
+M8/M9 desktop evidence is captured by QMP `pmemsave` of guest physical `0x4F700000` (2,457,600 bytes,
+640×960×4, stride 2560) converted 1:1 to PNG.
+Status: accepted (verified; display backend remains optional).
+
+## D11 — A4 boot evidence and artifacts are committed; large build/runtime state is not
+Logs/screenshots/patches/DTS/docs are committed as evidence. `qemu-ios/`, `kernel/linux-apple-n90/`,
+`build-qemu-ios/`, `kernel/build-linux-a4/`, `disks/`, and `vm/` remain local/ignored per `.gitignore`.
+Status: accepted.

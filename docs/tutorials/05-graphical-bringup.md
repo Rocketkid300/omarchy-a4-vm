@@ -1,44 +1,50 @@
-# 05 · Towards an Interactive 640×960 Desktop
+# 05 · Interactive 640×960 Desktop & Input
 
 <div class="a4-meta-bar">
-  <span><strong>Status:</strong> <span class="a4-st a4-st--gap">Experimental · M8/M9 open</span></span>
+  <span><strong>Status:</strong> <span class="a4-st a4-st--ok">Verified (M8/M9, transitional)</span></span>
   <span><strong>Previous:</strong> <a href="../04-boot-omarchy-rootfs/">04 · Boot Omarchy Rootfs</a></span>
 </div>
 
-This chapter is honestly unfinished: `logs/a4-omarchy-graphical-3.log` proves `-M iPhone-4` can reach `Started Greeter daemon` and `Reached target Graphical Interface`, but **no desktop frame has been captured or interacted with on A4 yet**. Here is the exact playbook for closing that gap.
+This chapter records the verified A4 graphical path. The A4 QEMU build is headless, so framebuffer proof is captured via QMP `pmemsave` (not a local SDL/GTK window).
 
-## What you need beforehand
+## What was verified (boot 8)
 
-- A working `omarchy-a4-root-a4.raw` copy (never touch `disks/omarchy-a4-root.raw`).
-- Serial boot reaching `omarchy-a login:` via `./scripts/run-a4-rootfs.sh`.
+Evidence: `logs/a4-omarchy-graphical-8.log`, `logs/a4-omarchy-graphical-8-journal.txt`, `docs/screenshots/a4-*.png`.
 
-## Step 1 — Compile a display inspection backend
+- `simpledrm` initializes 640×960 `fb0` at `0x4F700000`.
+- `greetd` autologin starts labwc + Quickshell; lock screen renders.
+- PIN `123456` is entered via QMP `input-send-event` to virtio keyboard (`/dev/input/event0`).
+- Desktop unlocks; `Super+Return` opens foot; `uname -r` reports `6.17.0-rc1+`.
+- `touch /home/tablet/a4-desktop-proof.txt` + `sync` + clean `systemctl poweroff` complete; the file is confirmed host-side via read-only `debugfs`.
+- A4 has no poweroff device (`Power off not available: System halted instead`); quit QEMU via QMP `quit`.
 
-Check `scripts/build-qemu-a4.sh`: it currently passes `--disable-sdl --disable-gtk --disable-vnc --disable-opengl`. Without a display backend (or QMP `screendump`), QEMU runs headless and you can never see whether `simpledrmdrmfb` painted a frame.
-
-Reconfigure a test build (or remove `--disable-vnc` / enable QMP) so you can dump the 640×960 framebuffer without touching guest hardware semantics.
-
-## Step 2 — Inspect the earliest failing session unit
-
-Boot interactively on `ttySAC0` (omit `--serial file:...`) and check what `greetd`, `seatd`, and `labwc` actually logged:
+## Reproduce (headless + QMP)
 
 ```bash
-systemctl status greetd seatd systemd-logind --no-pager
-journalctl -b -u greetd --no-pager | tail -n 80
-ls -la /dev/dri /sys/class/input /dev/fb0
+./scripts/run-a4-rootfs.sh --serial logs/a4-omarchy-graphical-9.log \
+  --extra "-qmp unix:/tmp/a4-qmp.sock,server,nowait"
 ```
 
-Expected finding based on current DTS/QEMU state: `/dev/dri/card0` (from `simpledrm`) should exist, and `/sys/class/input` will be **empty**.
+Send keys via QMP (`input-send-event`) and capture framebuffer:
 
-## Step 3 — Check software rendering & input
+```bash
+# example: save 640x960 a8r8g8b8 framebuffer (2,457,600 bytes)
+# QMP: {"execute":"pmemsave","arguments":{"val":1333788672,"size":2457600,"filename":"/tmp/a4.fb"}}
+```
 
-On the `-M virt` control VM, Omarchy A only became responsive after setting `WLR_RENDERER=pixman` + `QT_QUICK_BACKEND=software` and stopping `omarchy-powerd` (which grabs `/dev/input/event*` via `EVIOCGRAB`). Once `labwc` renders on `simpledrm`, bringing up input means either:
+Convert the raw dump to PNG with the same stride/format used in the repo evidence (a8r8g8b8, stride 2560).
 
-- **Transitional fast path:** attach `virtio-input` (separate MMIO hole & IRQ — *not* `0xBF500000` / `0x30`!).
-- **Native A4 path:** wire `qemu-ios`'s existing SPI multitouch and GPIO button models into the Linux device tree and drivers.
+## Input
 
-## Open issues tracking this work
+- virtio keyboard: `0x90001000`, IRQ `0x7e` (VIC3:30), `QEMU Virtio Keyboard` → `event0`
+- virtio mouse: `0x90002000`, IRQ `0x7d` (VIC3:29), `QEMU Virtio Mouse` → `event1`
+- transports are modern virtio-mmio (`force-legacy=false`); legacy mode breaks Linux `virtio_input` (`-ENODEV`).
 
-- [Issue #1 — Graphical target reached on A4 but no desktop UI](https://github.com/Rocketkid300/omarchy-a4-vm/issues/1)
-- [Issue #2 — No A4 input devices exposed to Linux](https://github.com/Rocketkid300/omarchy-a4-vm/issues/2)
-- [Issue #5 — udev coldplug / `/dev/ttySAC0` start jobs stall](https://github.com/Rocketkid300/omarchy-a4-vm/issues/5)
+Probe evidence: `logs/a4-input-devices-probe.log`, `logs/a4-input-events-probe.log`.
+
+## Known gaps
+
+- Persistence across a fresh second A4 boot is still pending (same-image proof exists).
+- Native S5L8930 display/NAND/USB/touch/input drivers are not wired; virtio/simplefb are transitional.
+- No network in the A4 guest yet.
+- No M10 performance numbers claimed; TCG is slow (lock screen ~9 min, desktop ~11 min wall clock).

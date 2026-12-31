@@ -5,7 +5,7 @@
   <span><strong>Binary:</strong> <code>kernel/dts/s5l8930-apple-n90.qemu-ios-min.dtb</code></span>
 </div>
 
-Upstream `archeYR/linux` assumes DRAM starts at `0x00000000`. Our minimal DTS rebases DRAM and the framebuffer by `+0x40000000` to match `qemu-ios`, strips peripherals Linux doesn't use yet, and adds one explicit transitional node for `virtio-mmio`.
+Upstream `archeYR/linux` assumes DRAM starts at `0x00000000`. Our minimal DTS rebases DRAM and the framebuffer by `+0x40000000` to match `qemu-ios`, strips peripherals Linux doesn't use yet, and adds transitional virtio-mmio nodes for bring-up (block + keyboard + mouse).
 
 ## Node-by-node map
 
@@ -19,7 +19,9 @@ Upstream `archeYR/linux` assumes DRAM starts at `0x00000000`. Our minimal DTS re
 | `/soc/vic0..3` | `"arm,pl192-vic"` | `0xbf200000` .. `0xbf230000` (`0x1000` ea.) | — | Stride `0x10000`. |
 | `/soc/timer0` | `"apple,s5l8930-timer"` | `0xbf102000 0x4000` | `vic0 <0x6>` | Driven by `osc24M` (24 MHz). |
 | `/soc/uart0` | `"apple,s5l-uart"` | `0x82500000 0x1000` | `vic0 <0x16>` | `reg-io-width = <4>`, `id = <0>`. |
-| `/soc/virtio_blk_mmio@bf500000` | `"virtio,mmio"` | `0xbf500000 0x200` | `vic1 <0x10>` | **Transitional.** Overlaps `s->chipid` and shares IRQ `0x30` with VXD. |
+| `/soc/virtio_blk_mmio@90000000` | `"virtio,mmio"` | `0x90000000 0x200` | `vic3 <0x1f>` (IRQ `0x7f`) | **Transitional.** Block transport (`/dev/vda`). Modern virtio-mmio (`force-legacy=false`). |
+| `/soc/virtio_input_mmio@90001000` | `"virtio,mmio"` | `0x90001000 0x200` | `vic3 <0x1e>` (IRQ `0x7e`) | **Transitional.** Keyboard input (`virtio-keyboard-device`). |
+| `/soc/virtio_pointer_mmio@90002000` | `"virtio,mmio"` | `0x90002000 0x200` | `vic3 <0x1d>` (IRQ `0x7d`) | **Transitional.** Pointer input (`virtio-mouse-device`). |
 | `/clocks/osc24M` | `"fixed-clock"` | — | — | `clock-frequency = <24000000>`. |
 
 Note that `chosen/bootargs` inside the DTS is overridden at runtime by `ipad1_linux_reset()` whenever QEMU receives `-append`.

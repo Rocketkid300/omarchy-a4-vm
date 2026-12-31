@@ -1,6 +1,9 @@
 # Changelog
 
 ## [Unreleased]
+- M9 verified on genuine `-M iPhone-4`: modern virtio-mmio keyboard/mouse (`force-legacy=false`) enumerated as guest evdev devices; QMP key/pointer events observed; Quickshell lock screen rendered, PIN unlock reached 640×960 desktop, foot terminal ran `uname -r`/proof file, clean `systemctl poweroff` (A4 halt). Evidence: `logs/a4-omarchy-graphical-8.log`, `logs/a4-omarchy-graphical-8-journal.txt`, `logs/a4-input-{devices,events}-probe.log`, `docs/screenshots/a4-*.png`.
+- Regenerated `patches/qemu/ipad1-linux-loader.patch` from the actual qemu-ios source to include modern virtio-mmio (`force-legacy=false`) for all three transports.
+- Docs/site sync: README/CURRENT_STATE/ROADMAP/TODO/gallery/milestones/errata/hardware/QEMU/kernel docs updated to match verified M8/M9 state; homepage milestone cards updated (hero identity unchanged).
 - Repo professionalization: docs structure, CI, issue/PR templates, Dependabot, bootstrap/dependency lock, privacy audit notes.
 - A4 graphical boot experiment: reached `Graphical Interface` target on `-M iPhone-4` with service masks; login prompt on ttySAC0 (no desktop proof).
 

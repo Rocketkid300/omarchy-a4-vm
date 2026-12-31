@@ -2,10 +2,64 @@
 
 <div class="a4-meta-bar">
   <span><strong>Scope:</strong> verified captures only</span>
-  <span><strong>Updated:</strong> 2026-12-30</span>
+  <span><strong>Updated:</strong> 2026-12-31</span>
 </div>
 
-Every capture on this page comes from a real run saved in this repository. Because the <code>-M iPhone-4</code> QEMU build currently compiles without a graphical backend (`--disable-sdl --disable-gtk --disable-vnc`), **A4 evidence is serial console output**, while **graphical PNG screenshots are from the generic ARM `virt` control VM (`-M virt`)** showing the target 640×960 Omarchy A UI. They are never mixed up.
+Every capture on this page comes from a real run saved in this repository. A4 graphical frames are captured from the genuine `-M iPhone-4` guest via QMP `pmemsave` of guest physical `0x4F700000` (640×960, `a8r8g8b8`, stride 2560) because the A4 QEMU build is headless (`--disable-sdl --disable-gtk --disable-vnc`). The generic ARM `virt` control VM screenshots are a separate baseline and are labeled as such.
+
+## A4 Target (`-M iPhone-4`) — Interactive Desktop (M8/M9)
+
+Boot 8 (`logs/a4-omarchy-graphical-8.log`, `logs/a4-omarchy-graphical-8-journal.txt`): `simpledrm` 640×960 fb0 at `0x4F700000`, greetd autologin, labwc + Quickshell, virtio keyboard/mouse input, clean `systemctl poweroff`.
+
+<div class="a4-gallery">
+  <figure class="a4-shot">
+    <img src="../screenshots/a4-lock-screen.png" alt="A4 Quickshell lock screen on -M iPhone-4" />
+    <figcaption class="a4-shot__cap">
+      <strong>-M iPhone-4 · Quickshell lock screen</strong>
+      640×960 portrait lock screen (clock, date, 6 PIN boxes, keypad) rendered on <code>simpledrmdrmfb</code>.
+    </figcaption>
+  </figure>
+
+  <figure class="a4-shot">
+    <img src="../screenshots/a4-lock-pin-filled.png" alt="A4 lock screen with PIN boxes filled" />
+    <figcaption class="a4-shot__cap">
+      <strong>-M iPhone-4 · PIN entered</strong>
+      PIN <code>123456</code> delivered via QMP <code>input-send-event</code> to the virtio keyboard (<code>/dev/input/event0</code>).
+    </figcaption>
+  </figure>
+
+  <figure class="a4-shot">
+    <img src="../screenshots/a4-desktop.png" alt="A4 unlocked Omarchy desktop" />
+    <figcaption class="a4-shot__cap">
+      <strong>-M iPhone-4 · Unlocked desktop</strong>
+      Omarchy A desktop after PAM unlock (top panel, desktop icons, dock) on genuine A4 emulation.
+    </figcaption>
+  </figure>
+
+  <figure class="a4-shot">
+    <img src="../screenshots/a4-terminal-uname.png" alt="A4 foot terminal showing uname -r" />
+    <figcaption class="a4-shot__cap">
+      <strong>-M iPhone-4 · foot terminal (<code>uname -r</code>)</strong>
+      <code>Super+Return</code> opened foot; <code>uname -r</code> reports <code>6.17.0-rc1+</code>.
+    </figcaption>
+  </figure>
+
+  <figure class="a4-shot">
+    <img src="../screenshots/a4-terminal-proof.png" alt="A4 terminal showing on-disk proof file" />
+    <figcaption class="a4-shot__cap">
+      <strong>-M iPhone-4 · On-disk proof</strong>
+      <code>touch a4-desktop-proof.txt</code> + <code>ls -l</code> in guest; file confirmed host-side via read-only <code>debugfs</code> after clean shutdown.
+    </figcaption>
+  </figure>
+
+  <figure class="a4-shot">
+    <img src="../screenshots/a4-shutdown-labwc-log.png" alt="A4 shutdown showing labwc log on VT1" />
+    <figcaption class="a4-shot__cap">
+      <strong>-M iPhone-4 · Clean shutdown</strong>
+      After <code>systemctl poweroff</code>, labwc exits and its log is visible on VT1 before QEMU halt (<code>Power off not available: System halted instead</code>).
+    </figcaption>
+  </figure>
+</div>
 
 ## A4 Target (`-M iPhone-4`) — Serial Captures
 
@@ -55,13 +109,13 @@ Omarchy 6.17.0-rc1+ (ttySAC0)
 <span class="t-hi">omarchy-a login:</span></pre>
 </div>
 
-### Graphical target experiment (M8 partial)
+### Graphical target (M8)
 
-With 17 blocking units masked on the kernel command line, systemd started `seatd`, `greetd`, and reached `graphical.target`. Note the 1m 51s D-Bus start delay under single-core TCG and the absence of any visual capture so far.
+With blocking units masked on the kernel command line, systemd started `seatd`, `greetd`, and reached `graphical.target`. The visible desktop proof is in the M8/M9 section above.
 
 <div class="a4-tty">
   <div class="a4-tty__bar">
-    <span>M8 PARTIAL · -M iPhone-4 · graphical.target (no UI screenshot)</span>
+    <span>M8 VERIFIED · -M iPhone-4 · graphical.target</span>
     <span class="a4-tty__src">logs/a4-omarchy-graphical-3.log</span>
   </div>
 <pre>[<span class="t-ok">  OK  </span>] Started D-Bus System Message Bus.   <span class="t-dim">(after 1min 51s under TCG)</span>

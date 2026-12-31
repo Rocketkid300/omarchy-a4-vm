@@ -31,14 +31,9 @@ artifact: `0x8bf506000` is 36 bits (> 32-bit). Verified in source:
 
 - `qemu-ios/include/hw/arm/s5l8930.h:55` → `#define S5L8930_CHIPID_BASE 0xbf500000`
 - `qemu-ios/hw/arm/ipad1.c:1578` → `memory_region_add_subregion(sysmem, S5L8930_CHIPID_BASE, &s->chipid);`
-- `qemu-ios/hw/arm/ipad1.c:2110` → `hwaddr vbase = 0xBF500000ULL;` (32-bit address `0xBF500000`)
 - `qemu-ios/hw/arm/ipad1.c:1986-1987` → VXD created at `0x85000000` with `ipad1_irq(s, 0x30)`
-- `qemu-ios/hw/arm/ipad1.c:2111` → `int virq = 0x30;`
 
-So the real overlap is **`0xBF500000`** (chipid 0x1000 region vs transitional virtio-mmio 0x200),
-and IRQ `0x30` is shared with `s5l8920.vxd`. No 64-bit address is involved; `hwaddr` is 64-bit
-on 64-bit hosts but the constant is a 32-bit value. Source is left unchanged (documenting
-only). Diagram/docs text that says `0xBF500000` is correct.
+The real overlap was **`0xBF500000`** (CHIPID 0x1000 region vs an early transitional virtio-mmio 0x200 mapping) and IRQ `0x30` sharing with `s5l8920.vxd`. M6 hardening resolved both in source/patch: virtio-mmio now uses `0x90000000` / IRQ `0x7f` (block) plus `0x90001000`/`0x7e` and `0x90002000`/`0x7d` (keyboard/mouse), all modern (`force-legacy=false`). Diagram/docs now describe the resolved layout.
 
 ## Truthfulness constraints
 

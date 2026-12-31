@@ -30,9 +30,9 @@ Getting a real SoC model to boot modern Linux userspace is much easier if you ke
 | Interrupts | 4× ARM PL192 VICs, daisy-chained | **Native S5L8930** | `ipad1.c:1587–1602` |
 | Timer | PMGR event timer 0 (24 MHz, IRQ `0x06`) | **Native S5L8930** | `s5l8930_pmgr.c` |
 | Console | UART0 at `0x82500000` (IRQ `0x16` / Linux `38`) | **Native address** (`exynos4210_uart` model) | `ipad1.c:2079` |
-| Block storage | `virtio-mmio` at `0xBF500000` (`/dev/vda`) | **Transitional aid** (overlaps CHIPID) | `ipad1.c:2110` |
-| Display scanout | `simple-framebuffer` at `0x4F700000` (640×960) | **Transitional DT binding** over QEMU FB | `ipad1.c:1669`, DTS |
-| Input | None exposed to Linux | **Missing** (M9 open) | Issue #2 |
+| Block storage | `virtio-mmio` at `0x90000000` (`/dev/vda`) | **Transitional aid** (modern, `force-legacy=false`) | `ipad1.c`, DTS |
+| Display scanout | `simple-framebuffer` / `simpledrm` at `0x4F700000` (640×960) | **Transitional DT binding** over QEMU FB | `ipad1.c:1669`, DTS |
+| Input | virtio keyboard `0x90001000`, mouse `0x90002000` | **Transitional aid** (modern virtio-input) | `ipad1.c`, DTS, `logs/a4-input-*-probe.log` |
 
 This distinction matters. Whenever a milestone claims "verified on A4," we mean verified on `-M iPhone-4` with the exact transitional aids listed above — never pretending `virtio-blk` is Apple NAND/H2FMI.
 

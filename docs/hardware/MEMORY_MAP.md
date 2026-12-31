@@ -42,10 +42,12 @@ Upstream `archeYR/linux` (`s5l8930-apple-n90.dts`) declares RAM starting at phys
 | `0xBF220000` | `0x1000` | **VIC2** (ARM PL192, hwirq `0x40–0x5F`) | → VIC1 daisy | **Yes** |
 | `0xBF230000` | `0x1000` | **VIC3** (ARM PL192, hwirq `0x60–0x7F`) | → VIC2 daisy | **Yes** |
 | `0xBF500000` | `0x1000` | CHIPID ROM (`s->chipid`) — no longer overlapped | — | Indirect |
-| `0x90000000` | `0x200` | transitional `virtio-mmio` (moved in M6 hardening) | `0x7f` (VIC3:31) | Yes |
+| `0x90000000` | `0x200` | transitional `virtio-mmio` block (`/dev/vda`) | `0x7f` (VIC3:31) | Yes |
+| `0x90001000` | `0x200` | transitional `virtio-mmio` keyboard | `0x7e` (VIC3:30) | Yes |
+| `0x90002000` | `0x200` | transitional `virtio-mmio` mouse | `0x7d` (VIC3:29) | Yes |
 | `0xBFA00000` | `0x1000` | GPIO interrupt controller | `0x74` | No |
 
 Earlier notes listed the VIC range as `0xBF200000..0xBF203000` — that was wrong. Each PL192 occupies a full `0x10000` stride slot (`S5L8930_VIC_BASE(n) = 0xbf200000 + n * 0x10000`).
 
 !!! note "Resolved overlap (M6 hardening)"
-    `s->chipid` is mapped at `S5L8930_CHIPID_BASE` (`0xBF500000`, `ipad1.c:1578`). The transitional `virtio-mmio` was moved to `0x90000000` with IRQ `0x7f` (VIC3 line 31), freeing both the CHIPID address and IRQ `0x30` (VXD). Boot re-verified: `virtio_blk virtio0: [vda]` still enumerates. See `docs/errata/index.md`.
+    `s->chipid` is mapped at `S5L8930_CHIPID_BASE` (`0xBF500000`, `ipad1.c:1578`). The transitional `virtio-mmio` block transport was moved to `0x90000000` with IRQ `0x7f` (VIC3 line 31), freeing both the CHIPID address and IRQ `0x30` (VXD). Keyboard/mouse transports were later added at `0x90001000`/`0x90002000` (IRQs `0x7e`/`0x7d`) with `force-legacy=false` (modern virtio-mmio, required by Linux `virtio_input`). See `docs/errata/index.md`.

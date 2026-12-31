@@ -1,5 +1,5 @@
 diff --git a/hw/arm/ipad1.c b/hw/arm/ipad1.c
-index 1a0bf2d..7fd62a8 100644
+index 1a0bf2d..99ad1dd 100644
 --- a/hw/arm/ipad1.c
 +++ b/hw/arm/ipad1.c
 @@ -52,6 +52,8 @@
@@ -192,44 +192,47 @@ index 1a0bf2d..7fd62a8 100644
          exit(1);
      }
  
-@@ -1956,6 +2100,42 @@ static void ipad1_init(MachineState *machine)
+@@ -1956,6 +2100,45 @@ static void ipad1_init(MachineState *machine)
  
      s->pwroff_timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, ipad1_pwroff_tick, s);
      s->ap_off_timer = timer_new_ms(QEMU_CLOCK_VIRTUAL, ipad1_ap_cut, s);
 +    /*
-+     * Transitional virtio-mmio block transport for bring-up (NOT Apple A4
-+     * hardware). Gives Linux a persistent rootfs disk on this A4 machine while
-+     * NAND/FMSS/USB storage paths are not wired to the kernel.
++     * Transitional virtio-mmio transports for bring-up (NOT Apple A4
++     * hardware): block storage, keyboard and pointer. Gives Linux a
++     * persistent rootfs disk while NAND/FMSS/USB storage paths are not wired
++     * to the kernel, and provides User input on this A4 machine.
 +     *
 +     * Chosen to avoid the documented S5L8930 conflicts:
-+     *  - 0x90000000 is above the highest modeled peripheral (DART2 window
-+     *    ends ~0x89d02000) and unused in s5l8930.h / ipad1.c.
-+     *  - IRQ 0x7f (VIC3 line 31) is not assigned by any S5L8930 model or
-+     *    board code (previously virtio shared 0x30 with s5l8920.vxd and
-+     *    its MMIO overlapped s->chipid at 0xBF500000).
++     *  - 0x90000000..0x90003000 is above the highest modeled peripheral
++     *    (DART2 window ends ~0x89d02000) and unused in s5l8930.h / ipad1.c.
++     *  - IRQs 0x7f/0x7e/0x7d (VIC3 lines 31/30/29) are not assigned by any
++     *    S5L8930 model or board code (previously virtio shared 0x30 with
++     *    s5l8920.vxd and its MMIO overlapped s->chipid at 0xBF500000).
++     *
++     * force-legacy=false makes the transports modern virtio-mmio (version 2,
++     * VIRTIO_F_VERSION_1). The default legacy transports are rejected by
++     * virtio_input_probe() with -ENODEV; virtio-blk supports modern too.
 +     */
 +    {
-+        hwaddr vbase = 0x90000000ULL;
-+        int virq = 0x7f; /* VIC3 line 31, unused by S5L8930 model */
-+        sysbus_create_simple("virtio-mmio", vbase, ipad1_irq(s, virq));
-+    }
-+    /*
-+     * Second transitional virtio-mmio transport for input (virtio-keyboard /
-+     * virtio-mouse). 0x90001000 sits in the same free 0x90000000 hole
-+     * (first transport uses 0x90000000+0x200); IRQ 0x7e = VIC3 line 30,
-+     * unused by the S5L8930 model.
-+     */
-+    {
-+        hwaddr vbase = 0x90001000ULL;
-+        int virq = 0x7e; /* VIC3 line 30, unused */
-+        sysbus_create_simple("virtio-mmio", vbase, ipad1_irq(s, virq));
-+    }
-+    /* Third transitional virtio-mmio transport for pointer (virtio-mouse).
-+     * 0x90002000 / IRQ 0x7d (VIC3 line 29), unused. */
-+    {
-+        hwaddr vbase = 0x90002000ULL;
-+        int virq = 0x7d; /* VIC3 line 29, unused */
-+        sysbus_create_simple("virtio-mmio", vbase, ipad1_irq(s, virq));
++        static const struct {
++            hwaddr base;
++            int virq;
++        } virtio_mmio[] = {
++            { 0x90000000ULL, 0x7f }, /* block */
++            { 0x90001000ULL, 0x7e }, /* keyboard */
++            { 0x90002000ULL, 0x7d }, /* pointer */
++        };
++        size_t i;
++
++        for (i = 0; i < ARRAY_SIZE(virtio_mmio); i++) {
++            DeviceState *vdev = qdev_new("virtio-mmio");
++
++            qdev_prop_set_bit(vdev, "force-legacy", false);
++            sysbus_realize_and_unref(SYS_BUS_DEVICE(vdev), &error_fatal);
++            sysbus_mmio_map(SYS_BUS_DEVICE(vdev), 0, virtio_mmio[i].base);
++            sysbus_connect_irq(SYS_BUS_DEVICE(vdev), 0,
++                               ipad1_irq(s, virtio_mmio[i].virq));
++        }
 +    }
 +
      qemu_register_powerdown_notifier(&ipad1_powerdown_notifier);

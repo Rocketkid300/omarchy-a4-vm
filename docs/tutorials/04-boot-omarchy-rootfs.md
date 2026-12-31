@@ -2,8 +2,8 @@
 
 <div class="a4-meta-bar">
   <span><strong>Previous:</strong> <a href="../03-boot-a4-linux-shell/">03 · First A4 Linux Shell</a></span>
-  <span><strong>Status:</strong> <span class="a4-st a4-st--warn">Partial (M8 login verified)</span></span>
-  <span><strong>Next:</strong> <a href="../05-graphical-bringup/">05 · Towards 640×960 Desktop</a></span>
+  <span><strong>Status:</strong> <span class="a4-st a4-st--ok">Verified (M8/M9 desktop reached)</span></span>
+  <span><strong>Next:</strong> <a href="../05-graphical-bringup/">05 · Interactive 640×960 Desktop</a></span>
 </div>
 
 Once the kernel reaches BusyBox, swap the initramfs for `scripts/build-initramfs-a4-rootfs.sh` and attach a **separate copy** of the Omarchy A ext4 disk over transitional `virtio-mmio`.

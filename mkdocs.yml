@@ -107,7 +107,7 @@ nav:
       - 02 · Build QEMU & Kernel: tutorials/02-build-qemu-and-kernel.md
       - 03 · First A4 Linux Shell: tutorials/03-boot-a4-linux-shell.md
       - 04 · Boot Omarchy Rootfs: tutorials/04-boot-omarchy-rootfs.md
-      - 05 · Towards 640×960 Desktop: tutorials/05-graphical-bringup.md
+      - 05 · Interactive 640×960 Desktop: tutorials/05-graphical-bringup.md
   - Architecture:
       - System Overview: architecture/OVERVIEW.md
       - Boot Flow & Handoff: architecture/BOOT_FLOW.md

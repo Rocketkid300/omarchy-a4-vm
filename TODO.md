@@ -14,22 +14,26 @@
 - [x] Verify persistence: change something on disk, reboot, confirm retained. Disk is rw ext4; old-boot coredumps/shell state files survived reboot.
 - [x] Document exact run command in `scripts/run-vm.sh`; write `docs/02-vm-architecture.md`, `docs/03-limitations.md`. DECISIONS.md updated with D8–D12.
 
-## A4 fidelity track (M6)
-- [ ] Evaluate QEMU `realview-pb-a8` (exact cortex-a8 CPU) boot: needs kernel with ARCH_REALVIEW; graphics via PL111; document.
-- [ ] Evaluate patched QEMU `virt` allowing `-cpu cortex-a8` (subagent diff) — only if feasible without huge build.
-- [ ] Evaluate Chestnut/qemu-ios S5L8930 device models for a minimal A4 machine in QEMU (UART, timer, LCD, USB, NAND/SD, touch).
-- [ ] **D10**: For performance/resolution, `scripts/run-vm.sh` now defaults to `-accel tcg,thread=multi,tb-size=512 -cpu max -smp 2 -m 768`, `-device virtio-gpu-pci,edid=off,xres=640,yres=960`, `-display gtk,gl=off,show-cursor=on,zoom-to-fit=on`, `aio=threads`, kernel cmdline `video=Virtual-1:640x960@60 mitigations=off nowatchdog nmi_watchdog=0 systemd.mask=serial-getty@ttyGS0.service systemd.mask=orchard-usb-network.service`. Backup: `scripts/run-vm.sh.bak-preopt`.
-- [ ] **D11**: `omarchy-powerd` holds `EVIOCGRAB` on all evdev devices and blocked all input; stopping/ masking it is the current candidate fix, since input works immediately after `systemctl stop omarchy-powerd`.
-- [ ] **D12**: Prefer delegating independent investigations (powerd grab mechanism, labwc output-mode pinning/QML render cost) to Iceman subagents; main agent does live VM experiments.
+## A4 fidelity track (M6/M7)
+- [x] Patch qemu-ios `ipad1.c` for Linux loader (`-kernel/-dtb/-initrd/-append`); boot A4 Linux shell.
+- [x] Move transitional virtio-mmio off CHIPID `0xBF500000` / IRQ `0x30` to `0x90000000` / IRQ `0x7f`; regenerate patch.
+- [x] Add virtio keyboard/mouse transports (`0x90001000`/`0x7e`, `0x90002000`/`0x7d`) with `force-legacy=false`.
+- [ ] Replace transitional virtio-mmio/simplefb with A4-native devices where feasible (display/LCD, NAND, USB/touch).
 
-## Real iPhone 4 roadmap (M7)
+## M8/M9 (A4 desktop + input)
+- [x] Boot Omarchy A rootfs on `-M iPhone-4` to multi-user/login/graphical target.
+- [x] Verify guest evdev input (`/dev/input/event*`) and QMP key/pointer delivery.
+- [x] Unlock Quickshell lock screen via virtio keyboard (PIN 123456) and capture desktop proof.
+- [x] Write on-disk proof file, clean shutdown, confirm file via host-side read-only `debugfs`.
+- [x] Verify proof file on a fresh second A4 boot (persistence across boot). Boot9 reached graphical target then clean guest reboot (`logs/a4-m9-persist-boot9-20261231-112549.log`); boot10 mounted disk ro inside guest and confirmed `/home/tablet/a4-desktop-proof.txt` exists (size 0, uid 1000, Dec 30 2026) (`logs/a4-m9-persist-boot10-proof-20261231-112549.log`).
+- [ ] Network inside A4 guest (if feasible).
+
+## Real iPhone 4 roadmap (later)
 - [ ] Integrate boot-chain research (limera1n + openiBoot + archeYR apple-n90) into `docs/04-iphone4-roadmap.md` with risks and step-by-step safe procedure (no device touched now).
 - [ ] Keep issue OrchardLinux/orchard#927 status updated in docs.
 
 ## Housekeeping
 - [x] Keep PROGRESS.md / TODO.md / DECISIONS.md updated at each milestone; build logs in `build-logs/`, logs in `logs/`.
-- [x] Log to AI-OS vault daily note at milestones (`~/AI-OS/bin/aios log opencode ...`).
-- [x] Send chat progress report at each meaningful milestone.
-- [ ] Update DECISIONS.md with D8–D12 status and honest A4 caveat.
-- [ ] Perform deliberate persistent-storage reboot test (write marker, poweroff, boot, verify retention).
-- [ ] Move toward genuine Apple A4/S5L8930 emulation: patch QEMU hw/arm/ipad1.c, apply DTB, build linux-loader per `docs/research/qemu-ios-a4-linux-plan.md`.
+- [x] Update README / CURRENT_STATE / ROADMAP / gallery / errata to match verified M8/M9 A4 desktop evidence.
+- [ ] M10 measured A4 benchmarks (boot/CPU/RAM/graphics), raw runs recorded.
+- [ ] M11 fresh-clone end-to-end boot verified; release notes/tag for verified milestones.

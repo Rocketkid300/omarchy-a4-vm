@@ -27,10 +27,10 @@
       <h2 class="lp-h2">Bring-up milestones</h2>
       <ol class="lp-timeline">
         <li class="lp-tl-row">
-          <div class="lp-tl-when"><span class="lp-tl-id">M6</span><span class="lp-tl-state lp-tl-state--partial">Partial</span></div>
+          <div class="lp-tl-when"><span class="lp-tl-id">M6</span><span class="lp-tl-state lp-tl-state--ok">Verified</span></div>
           <div class="lp-tl-body">
             <h3><a href="qemu/IPHONE4_MACHINE/">Genuine A4 QEMU machine + Linux loader</a></h3>
-            <p>qemu-ios <code>-M iPhone-4</code> loads zImage/DTB/initrd; transitional virtio-mmio + simplefb. MMIO/IRQ collisions documented and the virtio transport relocated to <code>0x90000000</code> / IRQ <code>0x7f</code>.</p>
+            <p>qemu-ios <code>-M iPhone-4</code> loads zImage/DTB/initrd with three modern virtio-mmio transports (block <code>0x90000000</code> IRQ <code>0x7f</code>, keyboard <code>0x90001000</code> IRQ <code>0x7e</code>, mouse <code>0x90002000</code> IRQ <code>0x7d</code>) and simplefb.</p>
           </div>
         </li>
         <li class="lp-tl-row">
@@ -41,17 +41,17 @@
           </div>
         </li>
         <li class="lp-tl-row">
-          <div class="lp-tl-when"><span class="lp-tl-id">M8</span><span class="lp-tl-state lp-tl-state--partial">Login reached</span></div>
+          <div class="lp-tl-when"><span class="lp-tl-id">M8</span><span class="lp-tl-state lp-tl-state--ok">Verified</span></div>
           <div class="lp-tl-body">
-            <h3><a href="omarchy/OMARCHY_A4_PORT/">Omarchy A userspace on A4</a></h3>
-            <p>Official ARMv7 rootfs reaches <code>multi-user.target</code>, <code>graphical.target</code> and <code>omarchy-a login:</code> on <code>-M iPhone-4</code>; no interactive desktop proven yet.</p>
+            <h3><a href="omarchy/OMARCHY_A4_PORT/">Omarchy A desktop on A4</a></h3>
+            <p>Official ARMv7 rootfs reaches graphical target on <code>-M iPhone-4</code>: Quickshell lock screen, PIN unlock, 640×960 desktop, foot terminal, and clean shutdown. Evidence: <code>logs/a4-omarchy-graphical-8.log</code>.</p>
           </div>
         </li>
         <li class="lp-tl-row">
-          <div class="lp-tl-when"><span class="lp-tl-id">M9</span><span class="lp-tl-state lp-tl-state--open">Open</span></div>
+          <div class="lp-tl-when"><span class="lp-tl-id">M9</span><span class="lp-tl-state lp-tl-state--ok">Verified</span></div>
           <div class="lp-tl-body">
             <h3><a href="tutorials/05-graphical-bringup/">Interactive 640×960 desktop &amp; input</a></h3>
-            <p>simplefb/DRM present and virtio-input transports added (keyboard <code>0x90001000</code>, mouse <code>0x90002000</code>); guest <code>/dev/input</code> and a visible Wayland session remain unverified.</p>
+            <p>Virtio keyboard/mouse enumerated as guest evdev devices; QMP key/pointer events verified; on-disk proof file written in guest and confirmed host-side after clean shutdown. Fresh second-boot persistence check pending.</p>
           </div>
         </li>
         <li class="lp-tl-row">
@@ -93,6 +93,8 @@
 [    5.420000] Run /init as init process
 [a4-initramfs] Linux 6.17.0-rc1+ armv7l on Apple iPhone 4 (qemu-ios minimal)
 [a4-initramfs] cmdline: earlycon=s5l,0x82500000 console=ttySAC0,115200 rdinit=/init panic=-1 loglevel=8 keep_bootcon</pre>
+          <div class="a4-plate__top" style="margin-top:1rem;"><span>-M iPhone-4 · desktop proof (boot 8)</span><span>640×960 · pmemsave</span></div>
+          <img src="screenshots/a4-desktop.png" alt="Unlocked Omarchy A desktop on genuine -M iPhone-4 (640x960, simpledrm framebuffer capture)" />
         </div>
         <div class="a4-dual__panel" data-panel="virt" role="tabpanel" hidden>
           <div class="a4-plate__top"><span>-M virt reference</span><span>640×960 · not A4</span></div>
@@ -109,12 +111,12 @@
       <div class="a4-audit">
         <div class="a4-audit__item">
           <h3>S5L8930 MMIO mapping</h3>
-          <p>Reported <code>0x8bf506000</code> overlap requires source revalidation — the verified address is <code>0xBF500000</code> (CHIPID vs transitional virtio-mmio), resolved in M6 hardening by moving virtio-mmio to <code>0x90000000</code>.</p>
+          <p>Verified source address is <code>0xBF500000</code> (CHIPID). The M6 transitional virtio-mmio overlap was resolved by moving virtio-mmio to <code>0x90000000</code>; three modern transports now live in that hole.</p>
           <a href="errata/">Errata &amp; memory map →</a>
         </div>
         <div class="a4-audit__item">
-          <h3>VIC1 IRQ sharing</h3>
-          <p>Reported <code>VIC1:0x30</code> sharing between <code>virtio-mmio</code> and <code>s5l8920.vxd</code> requires source revalidation. Transitional virtio now uses <code>0x7f</code> (VIC3 line 31); VXD keeps <code>0x30</code>.</p>
+          <h3>VIC IRQ routing</h3>
+          <p>VXD keeps IRQ <code>0x30</code> (VIC1:16). Transitional virtio-mmio uses <code>0x7f</code>/<code>0x7e</code>/<code>0x7d</code> (VIC3 lines 31–29) for block/keyboard/mouse.</p>
           <a href="hardware/INTERRUPTS_AND_UART/">Interrupts &amp; UART →</a>
         </div>
         <div class="a4-audit__item">
@@ -124,8 +126,8 @@
         </div>
         <div class="a4-audit__item">
           <h3>Patches, kernel &amp; boot logs</h3>
-          <p><code>patches/qemu/ipad1-linux-loader.patch</code>, <code>kernel/config/s5l8930-a4-build.config</code>, <code>logs/a4-serial-1.log</code>.</p>
-          <a href="architecture/BOOT_TIMELINE/">Boot timeline →</a>
+          <p><code>patches/qemu/ipad1-linux-loader.patch</code>, <code>kernel/config/s5l8930-a4-build.config</code>, <code>logs/a4-omarchy-graphical-8.log</code>.</p>
+          <a href="gallery/">Evidence gallery →</a>
         </div>
       </div>
     </div>

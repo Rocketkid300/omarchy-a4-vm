@@ -57,6 +57,22 @@
       "sha256": "89f4a296e5223ebd3b6273fb36ec826f4994732c06e28edc18b9d8c7de794888"
     },
     {
+      "bytes": 13382,
+      "first_boot_ts_s": 0.0,
+      "last_boot_ts_s": 6.57,
+      "lines": 208,
+      "path": "logs/a4-m9-persist-boot10-proof-20261231-112549.log",
+      "sha256": "ea0d74f353f071306becdd8ec84a7bd54a5146a8298c5524f60786158a99ae2b"
+    },
+    {
+      "bytes": 102438,
+      "first_boot_ts_s": 0.0,
+      "last_boot_ts_s": 38.74,
+      "lines": 2150,
+      "path": "logs/a4-m9-persist-boot9-20261231-112549.log",
+      "sha256": "e78a8b5d463f018149ccfbcb590b56b4d8745bcd671fd48c3ca830d8ed418880"
+    },
+    {
       "bytes": 47631,
       "first_boot_ts_s": 0.0,
       "last_boot_ts_s": 96.53,
@@ -515,12 +531,12 @@
   ],
   "patches": [
     {
-      "bytes": 10812,
+      "bytes": 10954,
       "first_boot_ts_s": null,
       "last_boot_ts_s": null,
-      "lines": 254,
+      "lines": 257,
       "path": "patches/qemu/ipad1-linux-loader.patch",
-      "sha256": "b22efbcec113df553be278e5bfe2260347353251cb86e9b38dba39bba6aeb3d2"
+      "sha256": "3e4b31fcebf171c48fd870f2b9cd20a29574c548f6e203961f26206fef21660c"
     }
   ],
   "schema": 1

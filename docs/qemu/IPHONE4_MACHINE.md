@@ -6,19 +6,19 @@
   <span><strong>Files touched:</strong> 2 (<code>hw/arm/ipad1.c</code>, <code>hw/arm/meson.build</code>)</span>
 </div>
 
-Our entire diff against upstream `qemu-ios` is 230 lines across two files (`patches/qemu/ipad1-linux-loader.patch`, SHA-256 `e505a975b617a7526820a4fea1671642c59826281cc8b3ea61390cc509c9f697`). It applies cleanly against pinned commit `caccc2bd009c066718695ef20ac83e3541c45fcb` and matches the active working tree byte for byte.
+Our entire diff against upstream `qemu-ios` is 257 lines across two files (`patches/qemu/ipad1-linux-loader.patch`). It applies cleanly against pinned commit `caccc2bd009c066718695ef20ac83e3541c45fcb`.
 
 ## What `hw/arm/ipad1.c` changes
 
-| Lines | Symbol / change | Purpose |
-|---|---|---|
-| `:55–56` | `#include "system/device_tree.h"`, `<libfdt.h>` | Enables FDT loading and `/chosen` patching. |
-| `:366` | `bool linux_boot;` | Tracks whether `-kernel` direct boot is active. |
-| `:435–437` | `A4_LINUX_KERNEL_LOAD`, `A4_LINUX_DTB_LOAD`, `A4_LINUX_DTB_RESERVE` | `0x42000000`, `0x48000000`, `0x00200000`. |
-| `:727–838` | `ipad1_linux_reset(s, cs)` | Reads zImage/DTB/initrd, checks bounds, patches `/chosen`, sets `r0=0`, `r1=0xffffffff`, `r2=dtb_load`, `PC=kernel_load`. |
-| `:854–857` | `ipad1_cpu_reset()` | Calls `ipad1_linux_reset()` after `cpu_reset(cs)` and returns early, skipping iBoot/kboot edits. |
-| `:1476–1484` | `ipad1_init()` | Mutual-exclusion guard across `-kernel`, `iboot=`, `bootrom=`, `kboot=`; enforces `-dtb` with `-kernel`. |
-| `:2103–2113` | `sysbus_create_simple("virtio-mmio", 0xBF500000ULL, ipad1_irq(s, 0x30))` | Transitional block transport for `/dev/vda`. **Note:** overlaps `s->chipid` (`:1578`) and shares IRQ `0x30` with `s5l8920.vxd` (`:1987`). |
+| Symbol / change | Purpose |
+|---|---|
+| `#include "system/device_tree.h"`, `<libfdt.h>` | Enables FDT loading and `/chosen` patching. |
+| `bool linux_boot;` | Tracks whether `-kernel` direct boot is active. |
+| `A4_LINUX_KERNEL_LOAD`, `A4_LINUX_DTB_LOAD`, `A4_LINUX_DTB_RESERVE` | `0x42000000`, `0x48000000`, `0x00200000`. |
+| `ipad1_linux_reset(s, cs)` | Reads zImage/DTB/initrd, checks bounds, patches `/chosen`, sets `r0=0`, `r1=0xffffffff`, `r2=dtb_load`, `PC=kernel_load`. |
+| `ipad1_cpu_reset()` | Calls `ipad1_linux_reset()` after `cpu_reset(cs)` and returns early, skipping iBoot/kboot edits. |
+| `ipad1_init()` | Mutual-exclusion guard across `-kernel`, `iboot=`, `bootrom=`, `kboot=`; enforces `-dtb` with `-kernel`. |
+| 3× transitional `virtio-mmio` transports (`force-legacy=false`) | Block `0x90000000` / IRQ `0x7f` (VIC3:31), keyboard `0x90001000` / IRQ `0x7e` (VIC3:30), mouse `0x90002000` / IRQ `0x7d` (VIC3:29). Modern virtio-mmio is required by Linux `virtio_input` (`VIRTIO_F_VERSION_1`). |
 
 ## Why `hw/arm/meson.build` was patched
 
@@ -43,4 +43,4 @@ Upstream only linked `libcrypto` when `host_os == 'windows'`, even though the iO
 Two practical consequences:
 
 1. Because `--disable-download` is set, Meson expects `keycodemapdb`, `berkeley-softfloat-3`, and `berkeley-testfloat-3` under `qemu-ios/subprojects/`. `scripts/bootstrap.sh` clones `keycodemapdb`; the softfloat/testfloat wraps may need one networked fetch on a brand-new host.
-2. Because SDL, GTK, and VNC are all disabled, the resulting binary is **headless** (serial output only). Enabling a display backend or QMP screendump is required before visually verifying M8/M9 desktop rendering on `-M iPhone-4`.
+2. Because SDL, GTK, and VNC are all disabled, the resulting binary is **headless** (serial output only). Framebuffer proof is captured via QMP `pmemsave` of guest physical `0x4F700000` (see `docs/gallery.md`); enabling a display backend is optional for local interactive debugging.

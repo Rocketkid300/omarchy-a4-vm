@@ -1,6 +1,6 @@
 # Omarchy A on Apple A4 — PROGRESS
 
-Updated: 2026-12-30 (project start 07:05 local)
+Updated: 2026-12-31 (project start 2026-12-30 07:05 local)
 
 Objective: build & verify a local graphical VM capable of running OrchardLinux Omarchy A
 (Arch Linux ARM armv7h + Labwc/Omarchy desktop) on the original Apple A4 class hardware
@@ -207,9 +207,13 @@ All results below are from the genuine qemu-ios `-M iPhone-4` machine (no `-M vi
 - Wall-clock, single-core TCG: launch → lock screen ≈ 9 min, → unlocked desktop
   ≈ 11 min. No benchmark numbers claimed (M10 still open).
 
+### M9 persistence verified (fresh second boot, inside guest)
+- Fresh boot (boot 9) used the existing A4 launcher/config: `./scripts/run-a4-rootfs.sh --serial logs/a4-m9-persist-boot9-20261231-112549.log` plus `-qmp unix:/tmp/a4-persist-boot9.qmp,server,nowait` (same QEMU `build-qemu-ios/qemu-system-arm`, same kernel/DTB/initrd, same `disks/omarchy-a4-root-a4.raw` rw virtio-blk, same append/masks/devices).
+- Boot 9 reached `Graphical Interface` / `omarchy-a login:` on serial (`logs/a4-m9-persist-boot9-20261231-112549.log`). A controlled guest reboot (Ctrl+Alt+Del via QMP input) produced clean shutdown evidence before restart: `Reached target System Reboot` / `All filesystems unmounted` / `EXT4-fs (vda): re-mounted ... ro` / `All filesystems, swaps, loop devices, MD devices and DM devices detached` / `systemd-shutdown[1]: Rebooting.` / `reboot: Restarting system` (`s5l8930_restart`).
+- Fresh inside-guest proof (boot 10): same `-M iPhone-4` machine/QEMU/kernel/DTB/disk, busybox initramfs (`/tmp/a4-proof-initramfs.cpio.gz`, not in repo) mounted `/dev/vda` read-only and read the file from inside guest. Evidence: `logs/a4-m9-persist-boot10-proof-20261231-112549.log` — `MOUNT_OK`, `PROOF_FILE_EXISTS=yes`, `ls -la /mnt/home/tablet/a4-desktop-proof.txt` → `-rw-r--r-- 1 1000 1000 0 Dec 30 2026 /mnt/home/tablet/a4-desktop-proof.txt`, `PROOF_SIZE_BYTES=0`, `UMOUNT_DONE`, `Power off not available: System halted instead`.
+- No backup files touched; root disk not deleted/recreated/resized/manually modified.
+
 ### Still open
-- Persistence across a fresh boot on A4 (file written + clean poweroff verified
-  on disk; second-boot check pending).
 - Native S5L8930 display/NAND/USB/touch drivers; network inside A4 guest.
 - M10 measured performance; M11 fresh-clone E2E automation.
 

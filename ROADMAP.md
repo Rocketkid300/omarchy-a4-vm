@@ -1,11 +1,12 @@
 # Roadmap
 
 ## M5 — Stabilise generic VM (fallback/control)
-- [ ] Revalidate clean boot/input/PIN/persistence on `omarchy-a4-root-work.raw` (`virt`)
+- [x] Revalidate clean boot/input/PIN/persistence on `omarchy-a4-root-work.raw` (`virt`)
 - [x] Keep generic fallback script (`scripts/run-vm.sh`)
 
 ## M6 — Genuine A4 QEMU
 - [x] qemu-ios base pinned and patched for Linux loader on `-M iPhone-4`
+- [x] Transitional virtio-mmio moved off CHIPID/IRQ `0x30` collision to `0x90000000` / IRQ `0x7f`
 - [ ] Replace transitional virtio-mmio/simplefb with A4-native devices where feasible
 
 ## M7 — Linux on A4
@@ -15,15 +16,16 @@
 ## M8 — Omarchy on A4
 - [x] Rootfs reaches multi-user login (proven)
 - [x] Graphical target reached (serial evidence)
-- [ ] Interactive desktop (greetd/labwc/quickshell visible on 640x960)
+- [x] Interactive desktop visible on 640×960 (lock screen, PIN unlock, desktop, foot terminal)
 
 ## M9 — Experience
-- [ ] A4 input (keyboard/touch) working in userspace
-- [ ] Persistent storage behavior verified
+- [x] A4 input (virtio keyboard/mouse) working in userspace; QMP events observed in guest evdev
+- [x] Persistent storage proof (file written + clean shutdown; host-side `debugfs` confirms on disk)
+- [ ] Persistence verified across a fresh second A4 boot
 - [ ] Network (if feasible)
 
 ## M10 — Optimisation
-- [ ] Measured boot/CPU/RAM/graphics benchmarks
+- [ ] Measured boot/CPU/RAM/graphics benchmarks (no numbers claimed yet)
 
 ## M11 — Delivery
 - [ ] Reproducible fresh-clone build+boot guide verified end-to-end
