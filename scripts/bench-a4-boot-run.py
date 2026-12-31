@@ -313,13 +313,17 @@ def main():
                         serial_tee.send(b'\r')
                         time.sleep(2)
                         serial_tee.send(b'tablet\r')
-                        time.sleep(4)
+                        time.sleep(5)
                         serial_tee.send(b'omarchy\r')
-                        time.sleep(6)
-                        serial_tee.send(b'sudo systemctl poweroff\r')
-                        time.sleep(3)
-                        serial_tee.send(b'omarchy\r')
-                        time.sleep(2)
+                        time.sleep(8)
+                        # clear any partial line / prompt noise, then poweroff
+                        for _ in range(2):
+                            serial_tee.send(b'\x03')
+                            time.sleep(0.5)
+                            serial_tee.send(b'\x15')
+                            time.sleep(0.5)
+                            serial_tee.send(b'echo omarchy | sudo -S systemctl poweroff --no-wall\r')
+                            time.sleep(10)
                     import threading as _th
                     _th.Thread(target=_serial_poweroff, daemon=True).start()
                     markers["shutdown_serial_sent"] = {"host_seconds": time.time() - t_start}
