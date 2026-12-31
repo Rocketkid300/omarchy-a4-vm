@@ -109,6 +109,8 @@ def sample_proc(pid):
         pass
     return out
 
+ANSI_RE = re.compile(r'\x1b\[[0-9;]*[A-Za-z]')
+
 def tail_new(path, pos):
     with open(path, "rb") as f:
         f.seek(pos)
@@ -121,6 +123,9 @@ def tail_new(path, pos):
         return pos, ""
     chunk = data[:nl+1]
     return pos + len(chunk), chunk.decode(errors="replace")
+
+def clean_line(s: str) -> str:
+    return ANSI_RE.sub('', s).replace('\r', '')
 
 def main():
     ap = argparse.ArgumentParser()
@@ -196,7 +201,8 @@ def main():
             except FileNotFoundError:
                 chunk = ""
             if chunk:
-                for line in chunk.splitlines():
+                for raw_line in chunk.splitlines():
+                    line = clean_line(raw_line)
                     m = KERN_TS.match(line)
                     kts = float(m.group(1)) if m else None
                     for name, rx in MARKERS.items():
@@ -261,7 +267,8 @@ def main():
     # final log scan
     try:
         _, chunk = tail_new(log, log_pos)
-        for line in chunk.splitlines():
+        for raw_line in chunk.splitlines():
+            line = clean_line(raw_line)
             m = KERN_TS.match(line)
             kts = float(m.group(1)) if m else None
             for name, rx in MARKERS.items():
