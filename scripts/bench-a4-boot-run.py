@@ -309,21 +309,37 @@ def main():
                 # Try clean guest shutdown via serial console login (tablet/omarchy).
                 try:
                     def _serial_poweroff():
-                        time.sleep(2)
+                        def wait_for(pattern, timeout=60):
+                            deadline = time.time() + timeout
+                            while time.time() < deadline:
+                                txt = serial_tee.tail_text()
+                                if pattern in txt.lower():
+                                    return True
+                                time.sleep(1)
+                            return False
+                        # nudge getty
                         serial_tee.send(b'\r')
                         time.sleep(2)
+                        # wait for login prompt
+                        if not wait_for('login:', timeout=120):
+                            serial_tee.send(b'\r')
+                            time.sleep(2)
                         serial_tee.send(b'tablet\r')
-                        time.sleep(5)
+                        # wait for password prompt
+                        if not wait_for('password:', timeout=30):
+                            time.sleep(3)
                         serial_tee.send(b'omarchy\r')
-                        time.sleep(8)
-                        # clear any partial line / prompt noise, then poweroff
-                        for _ in range(2):
+                        # wait for shell prompt
+                        if not wait_for('~', timeout=30):
+                            time.sleep(5)
+                        time.sleep(2)
+                        for _ in range(3):
                             serial_tee.send(b'\x03')
-                            time.sleep(0.5)
+                            time.sleep(0.3)
                             serial_tee.send(b'\x15')
-                            time.sleep(0.5)
+                            time.sleep(0.3)
                             serial_tee.send(b'echo omarchy | sudo -S systemctl poweroff --no-wall\r')
-                            time.sleep(10)
+                            time.sleep(8)
                     import threading as _th
                     _th.Thread(target=_serial_poweroff, daemon=True).start()
                     markers["shutdown_serial_sent"] = {"host_seconds": time.time() - t_start}
