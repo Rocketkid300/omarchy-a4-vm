@@ -144,3 +144,77 @@ Cancelled by harness earlier (replaced by fresh sessions): kernel-a4, omarchy-ro
 - Paper `#F4F1EA`/olive `#3F6212` light; obsidian `#0E100F`/lime `#A3E635` dark.
 - `mkdocs build --strict` clean; internal-link checker 0 broken refs;
   manifest generator + tests pass.
+
+---
+
+## 2026-12-31 — M9 verified: input + visible, unlocked, interactive desktop on `-M iPhone-4`
+
+All results below are from the genuine qemu-ios `-M iPhone-4` machine (no `-M virt`).
+
+### Modern virtio-mmio transports (QEMU)
+- Linux `virtio_input_probe()` rejects legacy virtio-mmio with `-ENODEV`
+  (`VIRTIO_F_VERSION_1` required). `qemu-ios/hw/arm/ipad1.c` now creates all
+  three transports (`0x90000000`/IRQ `0x7f` block, `0x90001000`/IRQ `0x7e`
+  keyboard, `0x90002000`/IRQ `0x7d` pointer) with `force-legacy=false`.
+- Rebuilt `qemu-system-arm`; `virtio-blk` still enumerates
+  `virtio_blk virtio0: [vda] 25165824 512-byte logical blocks (12.9 GB/12.0 GiB)`.
+- Patch `patches/qemu/ipad1-linux-loader.patch` regenerated from `qemu-ios`
+  (`git apply --check` passes on pinned `caccc2bd`).
+
+### Input verified (probe initramfs)
+- `logs/a4-input-devices-probe.log`: `QEMU Virtio Keyboard` →
+  `/dev/input/event0`, `QEMU Virtio Mouse` → `/dev/input/event1`;
+  `/proc/bus/input/devices` lists handlers `kbd leds event0` / `event1`
+  (in a block-less probe they enumerate as virtio0/virtio1; with the rootfs
+  disk attached they are virtio1/virtio2 behind virtio0).
+- `logs/a4-input-events-probe.log`: QMP `input-send-event` → guest evdev:
+  - `event0`: KEY_A (type 1, code 30) press/release, KEY_B (code 48) press/release
+  - `event1`: REL_X +15 (0x0f), REL_Y -7 (0xfffffff9), BTN_LEFT (0x110) press/release
+
+### Full Omarchy A session on A4 (boot 8)
+- Serial: `logs/a4-omarchy-graphical-8.log`; guest journal:
+  `logs/a4-omarchy-graphical-8-journal.txt`.
+- `simpledrm` 640×960 fb0 at `0x4f700000`; rootfs cleanly mounted r/w.
+- Journal timeline (serial monotonic): `seatd` started 161.7 s; `greetd`
+  autologin `pam_unix(greetd-autologin:session): session opened for user
+  tablet(uid=1000)` 182.8 s; `Started Session c1 of User tablet` 203.7 s;
+  `seatd`: `New client connected (pid: 282, uid: 1000)` / `Added client 1 to
+  seat0` / `Opened client 1 on seat0` 251.4–253.2 s (labwc).
+- Framebuffer captured with QMP `pmemsave` of guest phys `0x4F700000`
+  (2,457,600 bytes, `a8r8g8b8`, stride 2560) and converted 1:1 to PNG:
+  - labwc startup cover (Omarchy mark) at wall +4:48 after launch
+  - Quickshell lock screen at wall +9:06 (`docs/screenshots/a4-lock-screen.png`):
+    clock, date, lock icon, 6 PIN boxes, numeric keypad
+  - PIN `123456` sent via QMP `input-send-event` (virtio keyboard): boxes fill
+    (`docs/screenshots/a4-lock-pin-filled.png`); PAM check takes ~60–70 s
+    under TCG; unlocked desktop at wall +11:23 (`docs/screenshots/a4-desktop.png`):
+    top panel (clock, status icons), five desktop icons (Camera, Firefox,
+    Omacalc, Omactivity, Omaweb), three-icon dock.
+  - `Super+Return` → `uwsm-app -- foot` (journal `Started app-foot-…scope` at
+    875.9 s): maximized foot terminal. Typed `uname -r` → `6.17.0-rc1+`
+    (`docs/screenshots/a4-terminal-uname.png`); `touch a4-desktop-proof.txt`,
+    `sync`, `ls -l a4-desktop-proof.txt` → `-rw-r--r-- 1 tablet tablet 0 Dec 30
+    08:59 a4-desktop-proof.txt` (`docs/screenshots/a4-terminal-proof.png`).
+    Host-side read-only `debugfs` confirms `/home/tablet/a4-desktop-proof.txt`.
+  - Clean shutdown from the terminal: `systemctl poweroff` → journal
+    `poweroff requested from client PID 2079 ('systemctl')` at 1055.5 s, greetd
+    and seatd stopped, sessions closed, `systemd-shutdown[1]: All filesystems …
+    detached`, `Powering off.` → `reboot: Power off not available: System
+    halted instead` (A4 machine has no poweroff device; QEMU closed via QMP
+    `quit`). After labwc exits its stderr shows on VT1 (Xwayland binary absent,
+    blur unsupported, non-immediate buffer release warning):
+    `docs/screenshots/a4-shutdown-labwc-log.png`.
+- Wall-clock, single-core TCG: launch → lock screen ≈ 9 min, → unlocked desktop
+  ≈ 11 min. No benchmark numbers claimed (M10 still open).
+
+### Still open
+- Persistence across a fresh boot on A4 (file written + clean poweroff verified
+  on disk; second-boot check pending).
+- Native S5L8930 display/NAND/USB/touch drivers; network inside A4 guest.
+- M10 measured performance; M11 fresh-clone E2E automation.
+
+### Website
+- Deployed commit `3533512` (Pages + CI green): hero is the centered `A4 LAB`
+  lockup (`ch-*`), header carries Bring-up Guide, GitHub, search (220 px with
+  magnifier at `left: 10px`), and the working theme toggle; mobile shows the
+  dedicated magnifier opening the full-screen Material search dialog.

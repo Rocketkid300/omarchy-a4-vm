@@ -1,0 +1,231 @@
+[    0.000000] Booting Linux on physical CPU 0x0
+[    0.000000] Linux version 6.17.0-rc1+ (archlinux@archlinux) (clang version 23.1.4, LLD 23.1.7) #3 SMP PREEMPT Wed Dec 30 22:35:22 IST 2026
+[    0.000000] CPU: ARMv7 Processor [410fc080] revision 0 (ARMv7), cr=10c5387d
+[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, VIPT nonaliasing instruction cache
+[    0.000000] OF: fdt: Machine model: Apple iPhone 4 (qemu-ios minimal)
+[    0.000000] earlycon: s5l0 at MMIO32 0x82500000 (options '')
+[    0.000000] printk: legacy bootconsole [s5l0] enabled
+[    0.000000] Memory policy: Data cache writeback
+[    0.000000] cma: Reserved 96 MiB at 0x59c00000
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000000040000000-0x000000005fffffff]
+[    0.000000]   HighMem  empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x000000004f6fffff]
+[    0.000000]   node   0: [mem 0x000000004f700000-0x000000004f957fff]
+[    0.000000]   node   0: [mem 0x000000004f958000-0x000000005fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000005fffffff]
+[    0.000000] OF: reserved mem: 0x4f700000..0x4f957fff (2400 KiB) nomap non-reusable framebuffer@4f700000
+[    0.000000] CPU: All CPU(s) started in SVC mode.
+[    0.000000] percpu: Embedded 20 pages/cpu s49772 r8192 d23956 u81920
+[    0.000000] pcpu-alloc: s49772 r8192 d23956 u81920 alloc=20*4096
+[    0.000000] pcpu-alloc: [0] 0 
+[    0.000000] Kernel command line: earlycon=s5l,0x82500000 console=ttySAC0,115200 rdinit=/init panic=0 loglevel=8
+[    0.000000] printk: log buffer data + meta data: 131072 + 409600 = 540672 bytes
+[    0.000000] Dentry cache hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 32768 (order: 5, 131072 bytes, linear)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 131072
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=16, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] ftrace: allocating 40906 entries in 121 pages
+[    0.000000] ftrace: allocated 120 pages with 4 groups
+[    0.000000] Running RCU self tests
+[    0.000000] Running RCU synchronous self tests
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU lockdep checking is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=1.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.000000] Running RCU synchronous self tests
+[    0.000000] RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.000000] RCU Tasks Rude: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.000000] RCU Tasks Trace: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.000000] NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 16
+[    0.000000] VIC @(ptrval): id 0x00041192, vendor 0x41
+[    0.000000] VIC @(ptrval): id 0x00041192, vendor 0x41
+[    0.000000] VIC @(ptrval): id 0x00041192, vendor 0x41
+[    0.000000] VIC @(ptrval): id 0x00041192, vendor 0x41
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: timer: mask: 0xffffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[    0.000000] Console: colour dummy device 80x30
+[    0.000000] Lock dependency validator: Copyright (c) 2006 Red Hat, Inc., Ingo Molnar
+[    0.000000] ... MAX_LOCKDEP_SUBCLASSES:  8
+[    0.000000] ... MAX_LOCK_DEPTH:          48
+[    0.000000] ... MAX_LOCKDEP_KEYS:        8192
+[    0.000000] ... CLASSHASH_SIZE:          4096
+[    0.000000] ... MAX_LOCKDEP_ENTRIES:     32768
+[    0.000000] ... MAX_LOCKDEP_CHAINS:      65536
+[    0.000000] ... CHAINHASH_SIZE:          32768
+[    0.000000]  memory used by lock dependency info: 4125 kB
+[    0.000000]  memory used for stack traces: 2112 kB
+[    0.000000]  per task-struct memory footprint: 1536 bytes
+[    0.000000] sched_clock: 32 bits at 100 Hz, resolution 10000000ns, wraps every 21474836475000000ns
+[    0.000000] Calibrating delay loop... 743.83 BogoMIPS (lpj=3719168)
+[    0.180000] CPU: Testing write buffer coherency: ok
+[    0.190000] CPU0: Spectre v2: firmware did not set auxiliary control register IBE bit, system vulnerable
+[    0.190000] pid_max: default: 32768 minimum: 301
+[    0.210000] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.210000] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.300000] Running RCU synchronous self tests
+[    0.300000] Running RCU synchronous self tests
+[    0.350000] CPU0: thread -1, cpu 0, socket -1, mpidr 0
+[    0.350000] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.390000] Setting up static identity map for 0x40100000 - 0x40100060
+[    0.400000] rcu: Hierarchical SRCU implementation.
+[    0.400000] rcu: 	Max phase no-delay instances is 1000.
+[    0.460000] smp: Bringing up secondary CPUs ...
+[    0.470000] smp: Brought up 1 node, 1 CPU
+[    0.470000] SMP: Total of 1 processors activated (743.83 BogoMIPS).
+[    0.470000] CPU: All CPU(s) started in SVC mode.
+[    0.480000] Memory: 385996K/524288K available (14336K kernel code, 1686K rwdata, 4688K rodata, 1024K init, 6608K bss, 37640K reserved, 98304K cma-reserved, 0K highmem)
+[    0.520000] devtmpfs: initialized
+[    0.670000] VFP support v0.3: implementor 41 architecture 3 part 30 variant c rev 0
+[    0.720000] Running RCU synchronous self tests
+[    0.720000] Running RCU synchronous self tests
+[    0.790000] Running RCU Tasks wait API self tests
+[    0.800000] Running RCU Tasks Rude wait API self tests
+[    0.820000] Running RCU Tasks Trace wait API self tests
+[    0.830000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.830000] posixtimers hash table entries: 512 (order: 2, 20480 bytes, linear)
+[    0.830000] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+[    0.850000] pinctrl core: initialized pinctrl subsystem
+[    0.860000] Callback from call_rcu_tasks_trace() invoked.
+[    0.910000] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.940000] DMA: preallocated 256 KiB pool for atomic coherent allocations
+[    1.050000] thermal_sys: Registered thermal governor 'step_wise'
+[    1.050000] cpuidle: using governor menu
+[    1.060000] hw-breakpoint: debug architecture 0x4 unsupported.
+[    1.170000] Callback from call_rcu_tasks() invoked.
+[    1.240000] iommu: Default domain type: Translated
+[    1.240000] iommu: DMA domain TLB invalidation policy: strict mode
+[    1.300000] SCSI subsystem initialized
+[    1.320000] libata version 3.00 loaded.
+[    1.320000] usbcore: registered new interface driver usbfs
+[    1.340000] usbcore: registered new interface driver hub
+[    1.340000] usbcore: registered new device driver usb
+[    1.360000] pps_core: LinuxPPS API ver. 1 registered
+[    1.360000] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    1.360000] PTP clock support registered
+[    1.400000] Advanced Linux Sound Architecture Driver Initialized.
+[    1.540000] nfc: nfc_init: NFC Core ver 0.1
+[    1.560000] NET: Registered PF_NFC protocol family
+[    1.570000] clocksource: Switched to clocksource timer
+[    1.900000] NET: Registered PF_INET protocol family
+[    1.900000] IP idents hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    1.950000] tcp_listen_portaddr_hash hash table entries: 256 (order: 1, 10240 bytes, linear)
+[    1.950000] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    1.950000] TCP established hash table entries: 4096 (order: 2, 16384 bytes, linear)
+[    1.950000] TCP bind hash table entries: 4096 (order: 6, 327680 bytes, linear)
+[    1.950000] TCP: Hash tables configured (established 4096 bind 4096)
+[    1.970000] UDP hash table entries: 256 (order: 3, 38912 bytes, linear)
+[    1.970000] UDP-Lite hash table entries: 256 (order: 3, 38912 bytes, linear)
+[    1.970000] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    1.980000] RPC: Registered named UNIX socket transport module.
+[    1.980000] RPC: Registered udp transport module.
+[    1.980000] RPC: Registered tcp transport module.
+[    1.980000] RPC: Registered tcp-with-tls transport module.
+[    1.980000] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    2.020000] Initialise system trusted keyrings
+[    2.030000] workingset: timestamp_bits=30 max_order=17 bucket_order=0
+[    2.040000] Trying to unpack rootfs image as initramfs...
+[    2.090000] NFS: Registering the id_resolver key type
+[    2.090000] Key type id_resolver registered
+[    2.090000] Key type id_legacy registered
+[    2.090000] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    2.090000] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    2.090000] romfs: ROMFS MTD (C) 2007 Red Hat, Inc.
+[    2.130000] Key type asymmetric registered
+[    2.130000] Asymmetric key parser 'x509' registered
+[    2.130000] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 245)
+[    2.160000] io scheduler mq-deadline registered
+[    2.160000] io scheduler kyber registered
+[    2.160000] io scheduler bfq registered
+[    2.300000] Freeing initrd memory: 620K
+[    2.320000] input: QEMU Virtio Keyboard as /devices/platform/soc/90001000.virtio_input_mmio/virtio0/input/input0
+[    2.360000] input: QEMU Virtio Mouse as /devices/platform/soc/90002000.virtio_pointer_mmio/virtio1/input/input1
+[    3.700000] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[    3.800000] uart: failed to enable baudclk
+[    3.800000] 82500000.serial: ttySAC0 at MMIO 0x82500000 (irq = 38, base_baud = 0) is a APPLE S5L
+[    3.820000] printk: legacy console [ttySAC0] enabled
+[    3.820000] printk: legacy console [ttySAC0] enabled
+[    3.820000] printk: legacy bootconsole [s5l0] disabled
+[    3.820000] printk: legacy bootconsole [s5l0] disabled
+[    3.930000] [drm] Initialized simpledrm 1.0.0 for 4f700000.framebuffer on minor 0
+[    4.220000] Console: switching to colour frame buffer device 91x68
+[    4.280000] simple-framebuffer 4f700000.framebuffer: [drm] fb0: simpledrmdrmfb frame buffer device
+[    4.780000] brd: module loaded
+[    5.030000] loop: module loaded
+[    5.110000] mdio_bus fixed-0: using lookup tables for GPIO lookup
+[    5.110000] mdio_bus fixed-0: No GPIO consumer reset found
+[    5.130000] usbcore: registered new interface driver uas
+[    5.150000] usbcore: registered new interface driver usb-storage
+[    5.150000] UDC core: g_ether: couldn't find an available UDC
+[    5.200000] i2c_dev: i2c /dev entries driver
+[    5.220000] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    5.240000] sdhci: Secure Digital Host Controller Interface driver
+[    5.240000] sdhci: Copyright(c) Pierre Ossman
+[    5.260000] Synopsys Designware Multimedia Card Interface Driver
+[    5.260000] hid: raw HID events driver (C) Jiri Kosina
+[    5.300000] usbcore: registered new interface driver usbhid
+[    5.300000] usbhid: USB HID core driver
+[    5.340000] NET: Registered PF_INET6 protocol family
+[    5.380000] Segment Routing with IPv6
+[    5.380000] In-situ OAM (IOAM) with IPv6
+[    5.380000] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    5.400000] NET: Registered PF_PACKET protocol family
+[    5.400000] NET: Registered PF_KEY protocol family
+[    5.400000] Key type dns_resolver registered
+[    5.400000] Registering SWP/SWPB emulation handler
+[    5.710000] Loading compiled-in X.509 certificates
+[    6.000000] clk: Disabling unused clocks
+[    6.010000] ALSA device list:
+[    6.010000]   No soundcards found.
+[    6.270000] Freeing unused kernel image (initmem) memory: 1024K
+[    6.280000] Run /init as init process
+[    6.280000]   with arguments:
+[    6.280000]     /init
+[    6.280000]   with environment:
+[    6.280000]     HOME=/
+[    6.280000]     TERM=linux
+[   11.910000] sched: DL replenish lagged too much
+===EVENTS_READY===
+===EVENTS_START===
+-- event0 first --
+00000000  0c 00 00 00 a8 2c 09 00  01 00 1e 00 01 00 00 00  |.....,..........|
+00000010
+-- event0 x4 --
+00000000  0c 00 00 00 a8 2c 09 00  01 00 1e 00 01 00 00 00  |.....,..........|
+00000010  0c 00 00 00 a8 2c 09 00  01 00 1e 00 00 00 00 00  |.....,..........|
+00000020  0c 00 00 00 a8 2c 09 00  01 00 30 00 01 00 00 00  |.....,....0.....|
+00000030  0c 00 00 00 a8 2c 09 00  01 00 30 00 00 00 00 00  |.....,....0.....|
+00000040
+-- event1 first --
+00000000  0c 00 00 00 df 90 0d 00  02 00 00 00 0f 00 00 00  |................|
+00000010
+-- event1 x4 --
+00000000  0c 00 00 00 df 90 0d 00  02 00 00 00 0f 00 00 00  |................|
+00000010  0c 00 00 00 df 90 0d 00  02 00 01 00 f9 ff ff ff  |................|
+00000020  0c 00 00 00 df 90 0d 00  01 00 10 01 01 00 00 00  |................|
+00000030  0c 00 00 00 df 90 0d 00  01 00 10 01 00 00 00 00  |................|
+00000040
+-- /proc/interrupts --
+           CPU0       
+ 22:        947      VIC   6 Edge      timer@bf102000
+ 38:          0      VIC  22 Edge      82500000.serial
+141:          2      VIC  29 Edge      virtio1
+142:          2      VIC  30 Edge      virtio0
+Err:          0
+===EVENTS_END===
+[   24.520000] Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000000
+[   24.520000] CPU: 0 UID: 0 PID: 1 Comm: init Not tainted 6.17.0-rc1+ #3 PREEMPT 
+[   24.520000] Hardware name: Samsung S5L8930
+[   24.520000] Call trace: 
+[   24.520000]  unwind_backtrace from show_stack+0x28/0x2c
+[   24.520000]  show_stack from vpanic+0x128/0x324
+[   24.520000]  vpanic from vpanic+0x0/0x324
+[   24.520000] ---[ end Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000000 ]---

@@ -1,0 +1,796 @@
+[   39.051082] omarchy-a kernel: Booting Linux on physical CPU 0x0
+[   39.099730] omarchy-a kernel: Linux version 6.17.0-rc1+ (archlinux@archlinux) (clang version 23.1.4, LLD 23.1.7) #3 SMP PREEMPT Wed Dec 30 22:35:22 IST 2026
+[   39.136002] omarchy-a kernel: CPU: ARMv7 Processor [410fc080] revision 0 (ARMv7), cr=10c5387d
+[   39.137234] omarchy-a kernel: CPU: PIPT / VIPT nonaliasing data cache, VIPT nonaliasing instruction cache
+[   39.138277] omarchy-a kernel: OF: fdt: Machine model: Apple iPhone 4 (qemu-ios minimal)
+[   39.139721] omarchy-a kernel: earlycon: s5l0 at MMIO32 0x82500000 (options '')
+[   39.172897] omarchy-a kernel: printk: legacy bootconsole [s5l0] enabled
+[   39.174587] omarchy-a kernel: Memory policy: Data cache writeback
+[   39.175705] omarchy-a kernel: cma: Reserved 96 MiB at 0x59c00000
+[   39.177247] omarchy-a kernel: Zone ranges:
+[   39.178297] omarchy-a kernel:   Normal   [mem 0x0000000040000000-0x000000005fffffff]
+[   39.179374] omarchy-a kernel:   HighMem  empty
+[   39.211803] omarchy-a kernel: Movable zone start for each node
+[   39.213068] omarchy-a kernel: Early memory node ranges
+[   39.214931] omarchy-a kernel:   node   0: [mem 0x0000000040000000-0x000000004f6fffff]
+[   39.216178] omarchy-a kernel:   node   0: [mem 0x000000004f700000-0x000000004f957fff]
+[   39.217454] omarchy-a kernel:   node   0: [mem 0x000000004f958000-0x000000005fffffff]
+[   39.218492] omarchy-a kernel: Initmem setup node 0 [mem 0x0000000040000000-0x000000005fffffff]
+[   39.219635] omarchy-a kernel: OF: reserved mem: 0x4f700000..0x4f957fff (2400 KiB) nomap non-reusable framebuffer@4f700000
+[   39.251590] omarchy-a kernel: CPU: All CPU(s) started in SVC mode.
+[   39.252692] omarchy-a kernel: percpu: Embedded 20 pages/cpu s49772 r8192 d23956 u81920
+[   39.253717] omarchy-a kernel: pcpu-alloc: s49772 r8192 d23956 u81920 alloc=20*4096
+[   39.254886] omarchy-a kernel: pcpu-alloc: [0] 0 
+[   39.256138] omarchy-a kernel: Kernel command line: earlycon=s5l,0x82500000 console=ttySAC0,115200 rdinit=/init root=/dev/vda rw rootwait panic=-1 loglevel=7 systemd.mask=omarchy-powerd.service systemd.mask=serial-getty@ttyGS0.service systemd.mask=serial-getty@ttyAMA0.service systemd.mask=dev-zram0.swap systemd.mask=systemd-zram-setup@zram0.service systemd.mask=orchard-usb-network.service systemd.mask=dev-ttyAMA0.device systemd.mask=sys-subsystem-net-devices-usb0.device
+[   39.257435] omarchy-a kernel: printk: log buffer data + meta data: 131072 + 409600 = 540672 bytes
+[   39.291805] omarchy-a kernel: Dentry cache hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[   39.294902] omarchy-a kernel: Inode-cache hash table entries: 32768 (order: 5, 131072 bytes, linear)
+[   39.296300] omarchy-a kernel: Built 1 zonelists, mobility grouping on.  Total pages: 131072
+[   39.299426] omarchy-a kernel: mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[   39.342471] omarchy-a kernel: SLUB: HWalign=16, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[   39.344055] omarchy-a kernel: ftrace: allocating 40906 entries in 121 pages
+[   39.345131] omarchy-a kernel: ftrace: allocated 120 pages with 4 groups
+[   39.346178] omarchy-a kernel: Running RCU self tests
+[   39.347200] omarchy-a kernel: Running RCU synchronous self tests
+[   39.348217] omarchy-a kernel: rcu: Preemptible hierarchical RCU implementation.
+[   39.349489] omarchy-a kernel: rcu:         RCU event tracing is enabled.
+[   39.381850] omarchy-a kernel: rcu:         RCU lockdep checking is enabled.
+[   39.382976] omarchy-a kernel: rcu:         RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=1.
+[   39.384103] omarchy-a kernel:         Trampoline variant of Tasks RCU enabled.
+[   39.385463] omarchy-a kernel:         Rude variant of Tasks RCU enabled.
+[   39.387560] omarchy-a kernel:         Tracing variant of Tasks RCU enabled.
+[   39.388712] omarchy-a kernel: rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[   39.389880] omarchy-a kernel: rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[   39.422849] omarchy-a kernel: Running RCU synchronous self tests
+[   39.428864] omarchy-a kernel: RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[   39.462361] omarchy-a kernel: RCU Tasks Rude: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[   39.463773] omarchy-a kernel: RCU Tasks Trace: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[   39.465019] omarchy-a kernel: NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 16
+[   39.466593] omarchy-a kernel: VIC @(ptrval): id 0x00041192, vendor 0x41
+[   39.468169] omarchy-a kernel: VIC @(ptrval): id 0x00041192, vendor 0x41
+[   39.469945] omarchy-a kernel: VIC @(ptrval): id 0x00041192, vendor 0x41
+[   39.503638] omarchy-a kernel: VIC @(ptrval): id 0x00041192, vendor 0x41
+[   39.504839] omarchy-a kernel: rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[   39.506105] omarchy-a kernel: clocksource: timer: mask: 0xffffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[   39.507489] omarchy-a kernel: Console: colour dummy device 80x30
+[   39.508829] omarchy-a kernel: Lock dependency validator: Copyright (c) 2006 Red Hat, Inc., Ingo Molnar
+[   39.544506] omarchy-a kernel: ... MAX_LOCKDEP_SUBCLASSES:  8
+[   39.546736] omarchy-a kernel: ... MAX_LOCK_DEPTH:          48
+[   39.548851] omarchy-a kernel: ... MAX_LOCKDEP_KEYS:        8192
+[   39.581702] omarchy-a kernel: ... CLASSHASH_SIZE:          4096
+[   39.583085] omarchy-a kernel: ... MAX_LOCKDEP_ENTRIES:     32768
+[   39.584350] omarchy-a kernel: ... MAX_LOCKDEP_CHAINS:      65536
+[   39.585675] omarchy-a kernel: ... CHAINHASH_SIZE:          32768
+[   39.586985] omarchy-a kernel:  memory used by lock dependency info: 4125 kB
+[   39.588260] omarchy-a kernel:  memory used for stack traces: 2112 kB
+[   39.589491] omarchy-a kernel:  per task-struct memory footprint: 1536 bytes
+[   39.622686] omarchy-a kernel: sched_clock: 32 bits at 100 Hz, resolution 10000000ns, wraps every 21474836475000000ns
+[   39.625057] omarchy-a kernel: Calibrating delay loop... 749.56 BogoMIPS (lpj=3747840)
+[   39.627274] omarchy-a kernel: CPU: Testing write buffer coherency: ok
+[   39.661496] omarchy-a kernel: CPU0: Spectre v2: firmware did not set auxiliary control register IBE bit, system vulnerable
+[   39.667570] omarchy-a kernel: pid_max: default: 32768 minimum: 301
+[   39.669045] omarchy-a kernel: Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[   39.711410] omarchy-a kernel: Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[   39.712735] omarchy-a kernel: Running RCU synchronous self tests
+[   39.713839] omarchy-a kernel: Running RCU synchronous self tests
+[   39.714996] omarchy-a kernel: CPU0: thread -1, cpu 0, socket -1, mpidr 0
+[   39.716285] omarchy-a kernel: cacheinfo: Unable to detect cache hierarchy for CPU 0
+[   39.717571] omarchy-a kernel: Setting up static identity map for 0x40100000 - 0x40100060
+[   39.718935] omarchy-a kernel: rcu: Hierarchical SRCU implementation.
+[   39.751297] omarchy-a kernel: rcu:         Max phase no-delay instances is 1000.
+[   39.752653] omarchy-a kernel: smp: Bringing up secondary CPUs ...
+[   39.753867] omarchy-a kernel: smp: Brought up 1 node, 1 CPU
+[   39.755110] omarchy-a kernel: SMP: Total of 1 processors activated (749.56 BogoMIPS).
+[   39.756203] omarchy-a kernel: CPU: All CPU(s) started in SVC mode.
+[   39.757275] omarchy-a kernel: Memory: 385996K/524288K available (14336K kernel code, 1686K rwdata, 4688K rodata, 1024K init, 6608K bss, 37640K reserved, 98304K cma-reserved, 0K highmem)
+[   39.759726] omarchy-a kernel: devtmpfs: initialized
+[   39.795576] omarchy-a kernel: VFP support v0.3: implementor 41 architecture 3 part 30 variant c rev 0
+[   39.798074] omarchy-a kernel: Running RCU synchronous self tests
+[   39.831470] omarchy-a kernel: Running RCU synchronous self tests
+[   39.835154] omarchy-a kernel: Running RCU Tasks wait API self tests
+[   39.836742] omarchy-a kernel: Running RCU Tasks Rude wait API self tests
+[   39.838137] omarchy-a kernel: Running RCU Tasks Trace wait API self tests
+[   39.839579] omarchy-a kernel: clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[   39.872007] omarchy-a kernel: posixtimers hash table entries: 512 (order: 2, 20480 bytes, linear)
+[   39.873382] omarchy-a kernel: futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+[   39.874543] omarchy-a kernel: pinctrl core: initialized pinctrl subsystem
+[   39.875862] omarchy-a kernel: Callback from call_rcu_tasks_trace() invoked.
+[   39.877286] omarchy-a kernel: NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[   39.878487] omarchy-a kernel: DMA: preallocated 256 KiB pool for atomic coherent allocations
+[   39.879859] omarchy-a kernel: thermal_sys: Registered thermal governor 'step_wise'
+[   39.912125] omarchy-a kernel: cpuidle: using governor menu
+[   39.913542] omarchy-a kernel: hw-breakpoint: debug architecture 0x4 unsupported.
+[   39.914605] omarchy-a kernel: iommu: Default domain type: Translated
+[   39.915942] omarchy-a kernel: iommu: DMA domain TLB invalidation policy: strict mode
+[   39.917112] omarchy-a kernel: SCSI subsystem initialized
+[   39.918500] omarchy-a kernel: libata version 3.00 loaded.
+[   39.919773] omarchy-a kernel: usbcore: registered new interface driver usbfs
+[   39.951918] omarchy-a kernel: usbcore: registered new interface driver hub
+[   39.953218] omarchy-a kernel: usbcore: registered new device driver usb
+[   39.954679] omarchy-a kernel: pps_core: LinuxPPS API ver. 1 registered
+[   39.955795] omarchy-a kernel: pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[   39.956854] omarchy-a kernel: PTP clock support registered
+[   39.958425] omarchy-a kernel: Advanced Linux Sound Architecture Driver Initialized.
+[   39.992521] omarchy-a kernel: Callback from call_rcu_tasks() invoked.
+[   39.994995] omarchy-a kernel: nfc: nfc_init: NFC Core ver 0.1
+[   39.996601] omarchy-a kernel: NET: Registered PF_NFC protocol family
+[   39.999830] omarchy-a kernel: clocksource: Switched to clocksource timer
+[   40.034208] omarchy-a kernel: NET: Registered PF_INET protocol family
+[   40.036505] omarchy-a kernel: IP idents hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[   40.037755] omarchy-a kernel: tcp_listen_portaddr_hash hash table entries: 256 (order: 1, 10240 bytes, linear)
+[   40.039048] omarchy-a kernel: Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[   40.081473] omarchy-a kernel: TCP established hash table entries: 4096 (order: 2, 16384 bytes, linear)
+[   40.082938] omarchy-a kernel: TCP bind hash table entries: 4096 (order: 6, 327680 bytes, linear)
+[   40.084084] omarchy-a kernel: TCP: Hash tables configured (established 4096 bind 4096)
+[   40.085317] omarchy-a kernel: UDP hash table entries: 256 (order: 3, 38912 bytes, linear)
+[   40.086572] omarchy-a kernel: UDP-Lite hash table entries: 256 (order: 3, 38912 bytes, linear)
+[   40.087729] omarchy-a kernel: NET: Registered PF_UNIX/PF_LOCAL protocol family
+[   40.088838] omarchy-a kernel: RPC: Registered named UNIX socket transport module.
+[   40.116614] omarchy-a kernel: RPC: Registered udp transport module.
+[   40.118305] omarchy-a kernel: RPC: Registered tcp transport module.
+[   40.119444] omarchy-a kernel: RPC: Registered tcp-with-tls transport module.
+[   40.152316] omarchy-a kernel: RPC: Registered tcp NFSv4.1 backchannel transport module.
+[   40.153727] omarchy-a kernel: Trying to unpack rootfs image as initramfs...
+[   40.155025] omarchy-a kernel: Initialise system trusted keyrings
+[   40.156317] omarchy-a kernel: workingset: timestamp_bits=30 max_order=17 bucket_order=0
+[   40.157736] omarchy-a kernel: NFS: Registering the id_resolver key type
+[   40.191444] omarchy-a kernel: Key type id_resolver registered
+[   40.194549] omarchy-a kernel: Key type id_legacy registered
+[   40.196161] omarchy-a kernel: nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[   40.197337] omarchy-a kernel: nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[   40.198483] omarchy-a kernel: romfs: ROMFS MTD (C) 2007 Red Hat, Inc.
+[   40.231393] omarchy-a kernel: Key type asymmetric registered
+[   40.232841] omarchy-a kernel: Asymmetric key parser 'x509' registered
+[   40.234586] omarchy-a kernel: Block layer SCSI generic (bsg) driver version 0.4 loaded (major 245)
+[   40.236007] omarchy-a kernel: io scheduler mq-deadline registered
+[   40.238013] omarchy-a kernel: io scheduler kyber registered
+[   40.239466] omarchy-a kernel: io scheduler bfq registered
+[   40.272055] omarchy-a kernel: input: QEMU Virtio Keyboard as /devices/platform/soc/90001000.virtio_input_mmio/virtio1/input/input0
+[   40.273394] omarchy-a kernel: input: QEMU Virtio Mouse as /devices/platform/soc/90002000.virtio_pointer_mmio/virtio2/input/input1
+[   40.274837] omarchy-a kernel: Freeing initrd memory: 620K
+[   40.276099] omarchy-a kernel: Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[   40.277486] omarchy-a kernel: uart: failed to enable baudclk
+[   40.278775] omarchy-a kernel: 82500000.serial: ttySAC0 at MMIO 0x82500000 (irq = 38, base_baud = 0) is a APPLE S5L
+[   40.311090] omarchy-a kernel: printk: legacy console [ttySAC0] enabled
+[   40.312540] omarchy-a kernel: printk: legacy bootconsole [s5l0] disabled
+[   40.313775] omarchy-a kernel: [drm] Initialized simpledrm 1.0.0 for 4f700000.framebuffer on minor 0
+[   40.314981] omarchy-a kernel: Console: switching to colour frame buffer device 91x68
+[   40.467696] omarchy-a kernel: simple-framebuffer 4f700000.framebuffer: [drm] fb0: simpledrmdrmfb frame buffer device
+[   40.469942] omarchy-a kernel: brd: module loaded
+[   40.512141] omarchy-a kernel: loop: module loaded
+[   40.614605] omarchy-a kernel: virtio_blk virtio0: 1/0/0 default/read/poll queues
+[   40.764486] omarchy-a kernel: virtio_blk virtio0: [vda] 25165824 512-byte logical blocks (12.9 GB/12.0 GiB)
+[   40.889871] omarchy-a kernel: mdio_bus fixed-0: using lookup tables for GPIO lookup
+[   41.037370] omarchy-a kernel: mdio_bus fixed-0: No GPIO consumer reset found
+[   41.039016] omarchy-a kernel: usbcore: registered new interface driver uas
+[   41.081351] omarchy-a kernel: usbcore: registered new interface driver usb-storage
+[   41.082695] omarchy-a kernel: UDC core: g_ether: couldn't find an available UDC
+[   41.083910] omarchy-a kernel: i2c_dev: i2c /dev entries driver
+[   41.085094] omarchy-a kernel: device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[   41.086625] omarchy-a kernel: sdhci: Secure Digital Host Controller Interface driver
+[   41.087850] omarchy-a kernel: sdhci: Copyright(c) Pierre Ossman
+[   41.088963] omarchy-a kernel: Synopsys Designware Multimedia Card Interface Driver
+[   41.131533] omarchy-a kernel: hid: raw HID events driver (C) Jiri Kosina
+[   41.136151] omarchy-a kernel: usbcore: registered new interface driver usbhid
+[   41.137696] omarchy-a kernel: usbhid: USB HID core driver
+[   41.139067] omarchy-a kernel: NET: Registered PF_INET6 protocol family
+[   41.182089] omarchy-a kernel: Segment Routing with IPv6
+[   41.183444] omarchy-a kernel: In-situ OAM (IOAM) with IPv6
+[   41.184697] omarchy-a kernel: sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[   41.185896] omarchy-a kernel: NET: Registered PF_PACKET protocol family
+[   41.187523] omarchy-a kernel: NET: Registered PF_KEY protocol family
+[   41.188835] omarchy-a kernel: Key type dns_resolver registered
+[   41.241355] omarchy-a kernel: Registering SWP/SWPB emulation handler
+[   41.242789] omarchy-a kernel: Loading compiled-in X.509 certificates
+[   41.244253] omarchy-a kernel: clk: Disabling unused clocks
+[   41.245514] omarchy-a kernel: ALSA device list:
+[   41.246709] omarchy-a kernel:   No soundcards found.
+[   41.247715] omarchy-a kernel: Freeing unused kernel image (initmem) memory: 1024K
+[   41.248915] omarchy-a kernel: Run /init as init process
+[   41.300794] omarchy-a kernel:   with arguments:
+[   41.302529] omarchy-a kernel:     /init
+[   41.303921] omarchy-a kernel:   with environment:
+[   41.305204] omarchy-a kernel:     HOME=/
+[   41.306452] omarchy-a kernel:     TERM=linux
+[   41.307590] omarchy-a kernel: EXT4-fs (vda): recovery complete
+[   41.308858] omarchy-a kernel: EXT4-fs (vda): mounted filesystem 34e9ddbd-b886-48ac-ae7f-eba653f4a0e8 r/w with ordered data mode. Quota mode: disabled.
+[   41.352103] omarchy-a systemd[1]: System time advanced to timestamp on /var/lib/systemd/timesync/clock: Wed 2026-12-30 08:42:54 UTC
+[   41.353938] omarchy-a systemd[1]: systemd 263-1-arch running in system mode (+PAM +AUDIT -SELINUX +APPARMOR -IMA +IPE +SMACK +SECCOMP +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK -BTF +XKBCOMMON +UTMP +LIBARCHIVE +EXPERIMENTAL-ENVVAR)
+[   41.355596] omarchy-a systemd[1]: Detected architecture arm.
+[   41.356930] omarchy-a systemd[1]: Hostname set to <omarchy-a>.
+[   41.359248] omarchy-a systemd[1]: bpf-restrict-fs: BPF LSM hook not enabled in the kernel, BPF LSM not supported.
+[   41.403474] omarchy-a zram_generator::generator[79]: modprobe "zram" failed, ignoring: code exit status: 1
+[   41.405108] omarchy-a (generato[58]: '/usr/lib/systemd/system-generators/zram-generator' failed with exit status 1.
+[   41.406788] omarchy-a systemd[1]: Queued start job for default target Graphical Interface.
+[   41.408486] omarchy-a systemd[1]: Created slice Slice /system/dirmngr.
+[   41.451393] omarchy-a systemd[1]: Created slice Slice /system/getty.
+[   41.452847] omarchy-a systemd[1]: Created slice Slice /system/gpg-agent.
+[   41.454404] omarchy-a systemd[1]: Created slice Slice /system/gpg-agent-browser.
+[   41.455768] omarchy-a systemd[1]: Created slice Slice /system/gpg-agent-extra.
+[   41.457316] omarchy-a systemd[1]: Created slice Slice /system/gpg-agent-ssh.
+[   41.459307] omarchy-a systemd[1]: Created slice Slice /system/keyboxd.
+[   41.501983] omarchy-a systemd[1]: Created slice Slice /system/modprobe.
+[   41.503676] omarchy-a systemd[1]: Created slice Slice /system/serial-getty.
+[   41.505233] omarchy-a systemd[1]: Created slice User and Session Slice.
+[   41.507098] omarchy-a systemd[1]: Started Dispatch Password Requests to Console Directory Watch.
+[   41.508956] omarchy-a systemd[1]: Started Forward Password Requests to Wall Directory Watch.
+[   41.551668] omarchy-a systemd[1]: Set up automount Arbitrary Executable File Formats File System Automount Point.
+[   41.553042] omarchy-a systemd[1]: Expecting device /dev/ttySAC0...
+[   41.554519] omarchy-a systemd[1]: Reached target Local dm-clone Devices.
+[   41.556119] omarchy-a systemd[1]: Reached target Image Downloads.
+[   41.557658] omarchy-a systemd[1]: Reached target Local Integrity Protected Volumes.
+[   41.601078] omarchy-a systemd[1]: Reached target Path Units.
+[   41.602525] omarchy-a systemd[1]: Reached target Remote File Systems.
+[   41.603860] omarchy-a systemd[1]: Reached target Slice Units.
+[   41.605319] omarchy-a systemd[1]: Reached target Swaps.
+[   41.606619] omarchy-a systemd[1]: Reached target Local Verity Protected Volumes.
+[   41.607988] omarchy-a systemd[1]: Listening on Device-mapper event daemon FIFOs.
+[   41.609275] omarchy-a systemd[1]: Listening on Query the User Interactively for a Password.
+[   41.652350] omarchy-a systemd[1]: Listening on Process Core Dump Socket.
+[   41.653675] omarchy-a systemd[1]: Listening on Credential Encryption/Decryption.
+[   41.655122] omarchy-a systemd[1]: Listening on Disk Encryption Enrollment Service Socket.
+[   41.656539] omarchy-a systemd[1]: Listening on Factory Reset Management.
+[   41.659838] omarchy-a systemd[1]: Listening on First Boot Settings Service Socket.
+[   41.703375] omarchy-a systemd[1]: Listening on Hostname Service Socket.
+[   41.704831] omarchy-a systemd[1]: Listening on Journal Socket (/dev/log).
+[   41.706183] omarchy-a systemd[1]: Listening on Journal Sockets.
+[   41.707668] omarchy-a systemd[1]: Listening on Console Output Muting Service Socket.
+[   41.709119] omarchy-a systemd[1]: Userspace Out-Of-Memory (OOM) Killer Socket skipped, unmet condition check ConditionControlGroupController=memory
+[   41.752108] omarchy-a systemd[1]: TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-os
+[   41.753431] omarchy-a systemd[1]: Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[   41.754871] omarchy-a systemd[1]: Listening on Disk Repartitioning Service Socket.
+[   41.756153] omarchy-a systemd[1]: Listening on Simple Block Device Backed Storage Provider.
+[   41.759160] omarchy-a systemd[1]: Listening on Simple File System Backed Storage Provider.
+[   41.802182] omarchy-a systemd[1]: Listening on System Install Tool.
+[   41.803870] omarchy-a systemd[1]: Listening on System Updates.
+[   41.805765] omarchy-a systemd[1]: Listening on Time & Date Service Socket.
+[   41.807392] omarchy-a systemd[1]: Listening on udev Kernel Socket.
+[   41.808735] omarchy-a systemd[1]: Listening on udev Varlink Socket.
+[   41.851344] omarchy-a systemd[1]: Listening on User Database Manager Socket.
+[   41.852911] omarchy-a systemd[1]: Huge Pages File System skipped, unmet condition check ConditionPathExists=/sys/kernel/mm/hugepages
+[   41.854264] omarchy-a systemd[1]: Mounting POSIX Message Queue File System...
+[   41.855585] omarchy-a systemd[1]: Mounting Kernel Debug File System...
+[   41.857002] omarchy-a systemd[1]: Mounting Kernel Trace File System...
+[   41.859468] omarchy-a systemd[1]: tmp.mount: x-systemd.graceful-option=usrquota specified, but option is not available, suppressing.
+[   41.902417] omarchy-a systemd[1]: Mounting Temporary Directory /tmp...
+[   41.903720] omarchy-a systemd[1]: Create List of Static Device Nodes skipped, unmet condition check ConditionFileNotEmpty=/lib/modules/6.17.0-rc1+/modules.devname
+[   41.904950] omarchy-a systemd[1]: Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+[   41.906257] omarchy-a systemd[1]: Mounting Kernel Configuration File System...
+[   41.907815] omarchy-a systemd[1]: Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+[   41.909098] omarchy-a systemd[1]: Starting Load Kernel Module fuse...
+[   41.951859] omarchy-a systemd[1]: Keep the last second's working set in RAM skipped, unmet condition check ConditionPathExists=/sys/kernel/mm/lru_gen/min_ttl_ms
+[   41.953187] omarchy-a systemd[1]: File System Check on Root Device skipped, unmet condition check ConditionPathIsReadWrite=!/
+[   41.954289] omarchy-a systemd[1]: Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[   41.956342] omarchy-a systemd[1]: Starting Journal Service...
+[   41.958250] omarchy-a systemd[1]: Starting Load Kernel Modules...
+[   42.001299] omarchy-a systemd[1]: TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+[   42.003005] omarchy-a systemd[1]: TPM PCR OS Separator skipped, unmet condition check ConditionSecurity=measured-os
+[   42.004315] omarchy-a systemd[1]: Starting Remount Root and Kernel File Systems...
+[   42.005537] omarchy-a systemd[1]: Starting Create Static Device Nodes in /dev gracefully...
+[   42.006853] omarchy-a systemd[1]: Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-os
+[   42.008217] omarchy-a systemd[1]: TPM PCR NvPCR Initialization Separator skipped, unmet condition check ConditionPathExists=/etc/initrd-release
+[   42.009547] omarchy-a systemd[1]: Reached target Local Encrypted Volumes.
+[   42.051913] omarchy-a systemd[1]: TPM NvPCR Product ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+[   42.053085] omarchy-a systemd[1]: Starting Load udev Rules from Credentials...
+[   42.054309] omarchy-a systemd[1]: Starting Coldplug All udev Devices...
+[   42.055650] omarchy-a systemd[1]: Mounted POSIX Message Queue File System.
+[   42.057599] omarchy-a systemd[1]: Mounted Kernel Debug File System.
+[   42.101251] omarchy-a systemd[1]: Mounted Kernel Trace File System.
+[   42.102764] omarchy-a systemd[1]: Mounted Temporary Directory /tmp.
+[   42.107699] omarchy-a systemd-journald[99]: Collecting audit messages is disabled.
+[   42.152481] omarchy-a systemd[1]: Mounted Kernel Configuration File System.
+[   42.153978] omarchy-a systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[   42.155270] omarchy-a systemd[1]: Finished Load Kernel Module fuse.
+[   42.156527] omarchy-a systemd[1]: Finished Load Kernel Modules.
+[   42.158164] omarchy-a systemd[1]: Finished Load udev Rules from Credentials.
+[   42.192184] omarchy-a systemd[1]: FUSE Control File System skipped, unmet condition check ConditionPathExists=/sys/fs/fuse/connections
+[   42.195417] omarchy-a systemd[1]: Starting Apply Kernel Variables...
+[   42.197150] omarchy-a systemd[1]: Starting User Database Manager...
+[   42.199362] omarchy-a systemd-journald[99]: Journal started
+[   42.293728] omarchy-a systemd-journald[99]: Runtime Journal (/run/log/journal/77f7e97c10634522bd018bc08fe085b3) is 1M, max 8M, 7M free.
+[   36.614590] omarchy-a systemd-modules-load[100]: Failed to find module 'crypto_user'
+[   42.578029] omarchy-a systemd[1]: Started Journal Service.
+[   43.609104] omarchy-a systemd[1]: Finished Apply Kernel Variables.
+[   46.115418] omarchy-a systemd[1]: Started User Database Manager.
+[   46.841437] omarchy-a kernel: EXT4-fs (vda): re-mounted 34e9ddbd-b886-48ac-ae7f-eba653f4a0e8.
+[   47.034499] omarchy-a systemd[1]: Finished Remount Root and Kernel File Systems.
+[   47.475721] omarchy-a systemd[1]: Rebuild Hardware Database skipped, unmet condition check ConditionNeedsUpdate=/etc
+[   47.778658] omarchy-a systemd[1]: Starting Flush Journal to Persistent Storage...
+[   48.051124] omarchy-a systemd[1]: Starting Load/Save OS Random Seed...
+[   48.101942] omarchy-a systemd[1]: TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-os
+[   49.709386] omarchy-a systemd-journald[99]: Time spent on flushing to /var/log/journal/77f7e97c10634522bd018bc08fe085b3 is 2.693205s for 300 entries.
+[   49.709386] omarchy-a systemd-journald[99]: System Journal (/var/log/journal/77f7e97c10634522bd018bc08fe085b3) is 56M, max 64M, 7.9M free.
+[   53.952865] omarchy-a systemd-journald[99]: Received client request to flush runtime journal.
+[   50.144621] omarchy-a systemd-random-seed[127]: Kernel entropy pool is not initialized yet, waiting until it is.
+[   54.073418] omarchy-a systemd[1]: Finished Flush Journal to Persistent Storage.
+[   55.429206] omarchy-a systemd[1]: Finished Create Static Device Nodes in /dev gracefully.
+[   55.683609] omarchy-a systemd[1]: Create System Users skipped, no trigger condition checks were met.
+[   55.935149] omarchy-a systemd[1]: Starting Journal Log Access Socket...
+[   55.989708] omarchy-a systemd[1]: Userspace Out-Of-Memory (OOM) Killer skipped, unmet condition check ConditionControlGroupController=memory
+[   56.516230] omarchy-a systemd[1]: Starting Network Time Synchronization...
+[   56.828841] omarchy-a systemd[1]: Starting Create Static Device Nodes in /dev...
+[   57.602383] omarchy-a systemd[1]: Listening on Journal Log Access Socket.
+[   57.955665] omarchy-a kernel: random: crng init done
+[   59.663664] omarchy-a systemd[1]: Finished Load/Save OS Random Seed.
+[   64.745445] omarchy-a systemd[1]: Started Network Time Synchronization.
+[   64.934997] omarchy-a systemd[1]: Reached target System Time Set.
+[   66.962258] omarchy-a systemd[1]: Finished Create Static Device Nodes in /dev.
+[   67.114344] omarchy-a systemd[1]: Reached target Preparation for Local File Systems.
+[   67.128782] omarchy-a systemd[1]: Virtual Machine and Container Storage (Compatibility) skipped, unmet condition check ConditionPathExists=/var/lib/machines.raw
+[   67.163137] omarchy-a systemd[1]: Reached target Local File Systems.
+[   67.247033] omarchy-a systemd-timesyncd[132]: Network configuration changed, trying to establish connection.
+[   67.275181] omarchy-a systemd[1]: Listening on Boot Loader Control Service Socket.
+[   67.313584] omarchy-a systemd-timesyncd[132]: Network configuration changed, trying to establish connection.
+[   67.332764] omarchy-a systemd[1]: Listening on Disk Image Download Service Socket.
+[   67.449101] omarchy-a systemd[1]: Listening on System Extension Image Management.
+[   67.454991] omarchy-a systemd-timesyncd[132]: Network configuration changed, trying to establish connection.
+[   67.542667] omarchy-a systemd[1]: Set Up Additional Binary Formats skipped, no trigger condition checks were met.
+[   67.548270] omarchy-a systemd[1]: Update Boot Loader Random Seed skipped, no trigger condition checks were met.
+[   67.598801] omarchy-a systemd[1]: Repartition Root Disk skipped, no trigger condition checks were met.
+[   67.887955] omarchy-a systemd[1]: Starting Create System Files and Directories...
+[   68.378303] omarchy-a systemd[1]: Starting Rule-based Manager for Device Events and Files...
+[   68.716266] omarchy-a systemd[1]: Starting Load JSON user/group Records from Credentials...
+[   72.239487] omarchy-a systemd[1]: Finished Load JSON user/group Records from Credentials.
+[   73.962069] omarchy-a systemd-udevd[140]: Using default interface naming scheme 'v261'.
+[   85.476790] omarchy-a systemd[1]: Started Rule-based Manager for Device Events and Files.
+[   89.419966] omarchy-a systemd-timesyncd[132]: Network configuration changed, trying to establish connection.
+[   95.259419] omarchy-a systemd[1]: Finished Create System Files and Directories.
+[   95.443050] omarchy-a systemd[1]: Rebuild Dynamic Linker Cache skipped, no trigger condition checks were met.
+[   95.457323] omarchy-a systemd[1]: Initial Setup skipped, unmet condition check ConditionFirstBoot=yes
+[   95.476781] omarchy-a systemd[1]: First Boot Complete skipped, unmet condition check ConditionFirstBoot=yes
+[   95.487200] omarchy-a systemd[1]: Rebuild Journal Catalog skipped, unmet condition check ConditionNeedsUpdate=/var
+[   95.506693] omarchy-a systemd[1]: Save Transient machine-id to Disk skipped, unmet condition check ConditionPathIsMountPoint=/etc/machine-id
+[   95.529311] omarchy-a systemd[1]: Apply Machine Tags Configuration skipped, no trigger condition checks were met.
+[   95.557763] omarchy-a systemd[1]: Update is Completed skipped, no trigger condition checks were met.
+[   95.696134] omarchy-a systemd[1]: Starting Record System Boot/Shutdown in UTMP...
+[   97.004028] omarchy-a systemd[1]: Finished Record System Boot/Shutdown in UTMP.
+[  139.155824] omarchy-a systemd[1]: Found device /dev/ttySAC0.
+[  142.552112] omarchy-a systemd[1]: Finished Coldplug All udev Devices.
+[  142.619052] omarchy-a systemd[1]: Reached target System Initialization.
+[  142.679621] omarchy-a systemd[1]: Started Discard unused filesystem blocks once a week.
+[  142.703212] omarchy-a systemd[1]: Started Daily verification of password and group files.
+[  142.716992] omarchy-a systemd[1]: Started Daily Cleanup of Temporary Directories.
+[  142.753867] omarchy-a systemd[1]: Reached target Timer Units.
+[  142.818607] omarchy-a systemd[1]: Listening on D-Bus System Message Bus Socket.
+[  142.953065] omarchy-a systemd[1]: Listening on GnuPG network certificate management daemon for /etc/pacman.d/gnupg.
+[  143.012849] omarchy-a systemd[1]: Listening on GnuPG cryptographic agent and passphrase cache (access for web browsers) for /etc/pacman.d/gnupg.
+[  143.071336] omarchy-a systemd[1]: Listening on GnuPG cryptographic agent and passphrase cache (restricted) for /etc/pacman.d/gnupg.
+[  143.147694] omarchy-a systemd[1]: Listening on GnuPG cryptographic agent (ssh-agent emulation) for /etc/pacman.d/gnupg.
+[  143.202556] omarchy-a systemd[1]: Listening on GnuPG cryptographic agent and passphrase cache for /etc/pacman.d/gnupg.
+[  143.267716] omarchy-a systemd[1]: Listening on GnuPG public key management service for /etc/pacman.d/gnupg.
+[  143.515394] omarchy-a systemd[1]: Listening on Authorization Manager Agent Helper.
+[  143.565310] omarchy-a systemd[1]: Listening on User Login Management Varlink Socket.
+[  143.633311] omarchy-a systemd[1]: Listening on Virtual Machine and Container Registration Service Socket.
+[  143.664336] omarchy-a systemd[1]: Reached target Socket Units.
+[  144.379202] omarchy-a systemd[1]: Starting D-Bus System Message Bus...
+[  144.480881] omarchy-a systemd[1]: TPM PCR Barrier (Initialization) skipped, unmet condition check ConditionSecurity=measured-os
+[  144.526411] omarchy-a systemd[1]: Initialize the pacman keyring skipped, unmet condition check ConditionPathExists=!/etc/pacman.d/gnupg/.omarchy-populated
+[  148.334095] omarchy-a systemd[1]: Started D-Bus System Message Bus.
+[  148.440785] omarchy-a systemd[1]: Reached target Basic System.
+[  148.768323] omarchy-a systemd[1]: Starting Run the kernel's unbound work, the display's frame copy among it, on the big cores...
+[  149.065980] omarchy-a systemd[1]: Starting Omarchy A power profiles daemon...
+[  149.113742] omarchy-a systemd[1]: Start Wi-Fi in the country it was last used in skipped, unmet condition check ConditionPathExists=/var/lib/omarchy-a/wifi-country
+[  149.449771] omarchy-a systemd[1]: Starting Network Manager...
+[  150.106933] omarchy-a systemd[1]: Starting SSH on every interface; keys only (the installer imports the computer's)...
+[  151.208073] omarchy-a systemd[1]: Started Seat management daemon.
+[  153.756260] omarchy-a systemd[1]: Starting User Login Management...
+[  153.875674] omarchy-a systemd[1]: TPM PCR Barrier (User) skipped, unmet condition check ConditionSecurity=measured-os
+[  155.288263] omarchy-a dbus-broker-launch[165]: Ready
+[  155.898524] omarchy-a systemd[1]: omarchy-big-cores.service: Deactivated successfully.
+[  156.111940] omarchy-a systemd[1]: Finished Run the kernel's unbound work, the display's frame copy among it, on the big cores.
+[  156.418164] omarchy-a systemd[1]: Started SSH on every interface; keys only (the installer imports the computer's).
+[  157.717436] omarchy-a systemd[1]: Started Omarchy A power profiles daemon.
+[  158.342942] omarchy-a dropbear[180]: [180] Dec 30 08:45:24 Not backgrounding
+[  159.362037] omarchy-a NetworkManager[170]: <info>  [1798620325.2960] NetworkManager (version 1.58.1-3) is starting... (boot:d121beb3-a980-4ac9-9407-b14fd41a28fb)
+[  159.365976] omarchy-a NetworkManager[170]: <info>  [1798620325.3700] Read config: /etc/NetworkManager/NetworkManager.conf, /usr/lib/NetworkManager/conf.d/20-connectivity.conf, /etc/NetworkManager/conf.d/60-orchard-usb.conf
+[  161.717026] omarchy-a seatd[174]: 00:00:00.023 [INFO] [seatd/seat.c:48] Created VT-bound seat seat0
+[  161.717026] omarchy-a seatd[174]: 00:00:00.026 [INFO] [seatd/seatd.c:194] seatd started
+[  161.735035] omarchy-a NetworkManager[170]: <info>  [1798620327.7391] manager[0x88b308]: monitoring kernel firmware directory '/lib/firmware'.
+[  162.379230] omarchy-a systemd[1]: Starting Hostname Service...
+[  162.708840] omarchy-a systemd-logind[178]: New seat seat0.
+[  162.906243] omarchy-a systemd[1]: Started User Login Management.
+[  170.155305] omarchy-a systemd[1]: Started Hostname Service.
+[  170.406136] omarchy-a NetworkManager[170]: <info>  [1798620336.4102] hostname: hostname: using hostnamed
+[  170.416417] omarchy-a NetworkManager[170]: <info>  [1798620336.4188] hostname: static hostname changed from (none) to "omarchy-a"
+[  170.514933] omarchy-a NetworkManager[170]: <info>  [1798620336.4946] dns-mgr: init: dns=default,systemd-resolved rc-manager=symlink
+[  170.642217] omarchy-a NetworkManager[170]: <info>  [1798620336.6351] manager[0x88b308]: rfkill: Wi-Fi hardware radio set enabled
+[  170.660727] omarchy-a NetworkManager[170]: <info>  [1798620336.6543] manager[0x88b308]: rfkill: WWAN hardware radio set enabled
+[  171.432372] omarchy-a NetworkManager[170]: <info>  [1798620337.3957] Loaded device plugin: NMBluezManager (/usr/lib/NetworkManager/1.58.1-3/libnm-device-plugin-bluetooth.so)
+[  171.558702] omarchy-a NetworkManager[170]: <info>  [1798620337.5630] Loaded device plugin: NMOvsFactory (/usr/lib/NetworkManager/1.58.1-3/libnm-device-plugin-ovs.so)
+[  171.655762] omarchy-a NetworkManager[170]: <info>  [1798620337.6597] Loaded device plugin: NMAtmManager (/usr/lib/NetworkManager/1.58.1-3/libnm-device-plugin-adsl.so)
+[  171.677892] omarchy-a NetworkManager[170]: <info>  [1798620337.6817] Loaded device plugin: NMWifiFactory (/usr/lib/NetworkManager/1.58.1-3/libnm-device-plugin-wifi.so)
+[  171.690796] omarchy-a NetworkManager[170]: <info>  [1798620337.6944] Loaded device plugin: NMWwanFactory (/usr/lib/NetworkManager/1.58.1-3/libnm-device-plugin-wwan.so)
+[  173.303399] omarchy-a NetworkManager[170]: <info>  [1798620339.3075] Loaded device plugin: NMTeamFactory (/usr/lib/NetworkManager/1.58.1-3/libnm-device-plugin-team.so)
+[  173.376057] omarchy-a NetworkManager[170]: <info>  [1798620339.3802] manager: rfkill: Wi-Fi enabled by radio killswitch; enabled by state file
+[  173.411864] omarchy-a NetworkManager[170]: <info>  [1798620339.3837] manager: rfkill: WWAN enabled by radio killswitch; enabled by state file
+[  173.417796] omarchy-a NetworkManager[170]: <info>  [1798620339.4210] manager: Networking is enabled by state file
+[  173.478812] omarchy-a NetworkManager[170]: <info>  [1798620339.4830] settings: Loaded settings plugin: keyfile (internal)
+[  173.865004] omarchy-a NetworkManager[170]: <info>  [1798620339.8689] dhcp: init: Using DHCP client 'internal'
+[  173.937691] omarchy-a NetworkManager[170]: <info>  [1798620339.9415] manager: (lo): new Loopback device (/org/freedesktop/NetworkManager/Devices/1)
+[  174.117340] omarchy-a systemd[1]: Starting Network Manager Script Dispatcher Service...
+[  174.336197] omarchy-a NetworkManager[170]: <info>  [1798620340.3402] device (lo): state change: unmanaged -> unavailable (reason 'connection-assumed', managed-type: 'external')
+[  174.454448] omarchy-a NetworkManager[170]: <info>  [1798620340.4583] device (lo): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+[  174.552389] omarchy-a NetworkManager[170]: <info>  [1798620340.5356] device (lo): Activation: starting connection 'lo' (354fbe02-3784-44f4-ad18-a4dbeac3192a)
+[  174.653809] omarchy-a NetworkManager[170]: <info>  [1798620340.6577] manager: (sit0): new IPTunnel device (/org/freedesktop/NetworkManager/Devices/2)
+[  174.778292] omarchy-a systemd[1]: Started Network Manager.
+[  174.923001] omarchy-a NetworkManager[170]: <info>  [1798620340.8557] bus-manager: acquired D-Bus service "org.freedesktop.NetworkManager"
+[  175.066854] omarchy-a systemd[1]: Reached target Network.
+[  175.287694] omarchy-a NetworkManager[170]: <info>  [1798620341.2918] ovsdb: disconnected from ovsdb
+[  175.375723] omarchy-a NetworkManager[170]: <info>  [1798620341.3797] device (lo): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+[  175.477298] omarchy-a NetworkManager[170]: <info>  [1798620341.4813] device (lo): state change: prepare -> config (reason 'none', managed-type: 'external')
+[  175.558396] omarchy-a systemd[1]: Starting Permit User Sessions...
+[  175.790995] omarchy-a NetworkManager[170]: <info>  [1798620341.5841] device (lo): state change: config -> ip-config (reason 'none', managed-type: 'external')
+[  175.976587] omarchy-a NetworkManager[170]: <info>  [1798620341.9805] device (lo): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+[  176.491512] omarchy-a systemd[1]: Started Network Manager Script Dispatcher Service.
+[  177.050649] omarchy-a systemd[1]: Finished Permit User Sessions.
+[  177.127346] omarchy-a NetworkManager[170]: <info>  [1798620343.1310] device (lo): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+[  177.167404] omarchy-a NetworkManager[170]: <info>  [1798620343.1713] device (lo): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+[  177.255879] omarchy-a NetworkManager[170]: <info>  [1798620343.2597] device (lo): Activation: successful, device activated.
+[  177.298245] omarchy-a NetworkManager[170]: <info>  [1798620343.3023] manager: startup complete
+[  177.358649] omarchy-a systemd[1]: Started Greeter daemon.
+[  177.903374] omarchy-a systemd[1]: Started Serial Getty on ttySAC0.
+[  177.966741] omarchy-a systemd[1]: Reached target Login Prompts.
+[  178.026764] omarchy-a systemd[1]: Reached target Multi-User System.
+[  178.096959] omarchy-a systemd[1]: Reached target Graphical Interface.
+[  178.164055] omarchy-a systemd[1]: Startup finished in 7.731s (kernel) + 2min 50.430s (userspace) = 2min 58.161s.
+[  179.331525] omarchy-a greetd[201]: config: Config { file: ConfigFile { terminal: ConfigTerminal { vt: Specific(1), switch: true }, general: ConfigGeneral { source_profile: true, runfile: "/run/greetd.run", service: "greetd-autologin" }, default_session: ConfigSession { command: "/usr/libexec/omarchy-session-failed", user: "greeter", service: "greetd-greeter" }, initial_session: Some(ConfigSession { command: "/usr/libexec/arch-ipad-login-session", user: "tablet", service: "greetd-autologin" }) }, internal: ConfigInternal { session_worker: 0 } }
+[  179.701231] omarchy-a greetd[209]: config: Config { file: ConfigFile { terminal: ConfigTerminal { vt: None, switch: false }, general: ConfigGeneral { source_profile: true, runfile: "/run/greetd.run", service: "greetd" }, default_session: ConfigSession { command: "", user: "", service: "" }, initial_session: None }, internal: ConfigInternal { session_worker: 11 } }
+[  181.952696] omarchy-a dbus-broker-launch[165]: Activation request for 'org.freedesktop.home1' failed: The systemd unit 'dbus-org.freedesktop.home1.service' could not be found.
+[  182.793667] omarchy-a greetd[209]: pam_unix(greetd-autologin:session): session opened for user tablet(uid=1000) by (uid=0)
+[  186.541155] omarchy-a systemd[1]: Created slice User Slice of UID 1000.
+[  186.657427] omarchy-a systemd[1]: Starting User Runtime Directory /run/user/1000...
+[  187.493224] omarchy-a systemd-logind[178]: New session 'c1' of user 'tablet' with class 'user' and type 'tty'.
+[  188.646908] omarchy-a systemd[1]: Finished User Runtime Directory /run/user/1000.
+[  188.875366] omarchy-a systemd[1]: Starting User Manager for UID 1000...
+[  189.802867] omarchy-a systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+[  189.864656] omarchy-a systemd[1]: NetworkManager-dispatcher.service: Consumed 1.090s CPU time over 15.708s wall clock time.
+[  190.483699] omarchy-a (systemd)[216]: pam_unix(systemd-user:session): session opened for user tablet(uid=1000) by (uid=0)
+[  190.980465] omarchy-a systemd-logind[178]: New session 'c2' of user 'tablet' with class 'manager' and type 'unspecified'.
+[  200.481579] omarchy-a systemd[216]: Queued start job for default target Main User Target.
+[  203.472722] omarchy-a systemd-journald[99]: File /var/log/journal/77f7e97c10634522bd018bc08fe085b3/user-1000.journal corrupted or uncleanly shut down, renaming and replacing: Device or resource busy
+[  200.907739] omarchy-a systemd[216]: Created slice User Application Slice.
+[  200.922000] omarchy-a systemd[216]: Reached target Paths.
+[  200.958793] omarchy-a systemd[216]: Reached target Timers.
+[  201.465850] omarchy-a systemd[216]: Starting D-Bus User Message Bus Socket...
+[  201.533346] omarchy-a systemd[1]: systemd-hostnamed.service: Deactivated successfully.
+[  201.548130] omarchy-a systemd[216]: Listening on GnuPG network certificate management daemon.
+[  201.668446] omarchy-a systemd[216]: Listening on GnuPG cryptographic agent and passphrase cache (access for web browsers).
+[  201.711179] omarchy-a systemd[1]: systemd-hostnamed.service: Consumed 2.680s CPU time over 39.205s wall clock time.
+[  201.729481] omarchy-a systemd[216]: Listening on GnuPG cryptographic agent and passphrase cache (restricted).
+[  201.788957] omarchy-a systemd[216]: Listening on GnuPG cryptographic agent (ssh-agent emulation).
+[  201.868526] omarchy-a systemd[216]: Listening on GnuPG cryptographic agent and passphrase cache.
+[  201.928077] omarchy-a systemd[216]: Listening on GnuPG public key management service.
+[  201.998171] omarchy-a systemd[216]: Listening on p11-kit server.
+[  202.145771] omarchy-a systemd[216]: Listening on PipeWire PulseAudio.
+[  202.196923] omarchy-a systemd[216]: Listening on PipeWire Multimedia System Sockets.
+[  202.396294] omarchy-a systemd[216]: Listening on Query the User Interactively for a Password.
+[  202.457555] omarchy-a systemd[216]: Listening on Disk Image Download Service Socket.
+[  202.575140] omarchy-a systemd[216]: Listening on Journal Log Access Socket.
+[  202.651625] omarchy-a systemd[216]: Listening on Virtual Machine and Container Registration Service Socket.
+[  202.674510] omarchy-a systemd[216]: Listening on PTY Broker Socket.
+[  202.832912] omarchy-a systemd[216]: Listening on Simple File System Backed Storage Provider.
+[  203.316787] omarchy-a systemd[216]: Listening on D-Bus User Message Bus Socket.
+[  203.414847] omarchy-a systemd[216]: Reached target Sockets.
+[  203.438674] omarchy-a systemd[216]: Reached target Basic System.
+[  203.466024] omarchy-a systemd[216]: Reached target Main User Target.
+[  203.469473] omarchy-a systemd[216]: Startup finished in 11.580s.
+[  203.507060] omarchy-a systemd[1]: Started User Manager for UID 1000.
+[  203.669901] omarchy-a systemd[1]: Started Session c1 of User tablet.
+[  251.431412] omarchy-a seatd[174]: 00:01:29.728 [INFO] [seatd/server.c:145] New client connected (pid: 282, uid: 1000, gid: 1000)
+[  253.223403] omarchy-a seatd[174]: 00:01:29.883 [INFO] [seatd/seat.c:248] Added client 1 to seat0
+[  253.223403] omarchy-a seatd[174]: 00:01:29.889 [INFO] [seatd/seat.c:584] Opened client 1 on seat0
+[  252.932744] omarchy-a systemd[216]: Created slice User Core Session Slice.
+[  253.696478] omarchy-a systemd[216]: Starting D-Bus User Message Bus...
+[  258.282324] omarchy-a dbus-broker-launch[291]: Policy to allow eavesdropping in /usr/share/dbus-1/session.conf +31: Eavesdropping is deprecated and ignored
+[  258.282324] omarchy-a dbus-broker-launch[291]: Policy to allow eavesdropping in /usr/share/dbus-1/session.conf +33: Eavesdropping is deprecated and ignored
+[  258.378821] omarchy-a systemd[216]: Started D-Bus User Message Bus.
+[  259.738708] omarchy-a dbus-broker-launch[291]: Ready
+[  267.626306] omarchy-a systemd[216]: Starting User preferences database...
+[  272.134617] omarchy-a systemd[216]: Started User preferences database.
+[  292.163900] omarchy-a systemd-logind[178]: Watching system buttons on /dev/input/event0 (QEMU Virtio Keyboard)
+[  324.878193] omarchy-a systemd[216]: Starting Portal service...
+[  331.667812] omarchy-a systemd[216]: Starting sandboxed app permission store...
+[  334.708070] omarchy-a systemd[216]: Started sandboxed app permission store.
+[  337.207693] omarchy-a systemd[216]: Starting flatpak document portal service...
+[  340.749300] omarchy-a systemd[216]: Started flatpak document portal service.
+[  341.288543] omarchy-a xdg-document-portal[398]: fuse: device /dev/fuse not found. Kernel module not loaded?
+[  341.288543] omarchy-a xdg-document-portal[398]: error: fuse init failed: Can't mount path /run/user/1000/doc
+[  341.949555] omarchy-a systemd[216]: xdg-document-portal.service: Main process exited, code=exited, status=6/NOTCONFIGURED
+[  342.085441] omarchy-a /usr/lib/xdg-desktop-portal[379]: Document portal fuse mount point unknown: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+[  342.125699] omarchy-a systemd[216]: xdg-document-portal.service: Failed with result 'exit-code'.
+[  346.328073] omarchy-a /usr/lib/xdg-desktop-portal[379]: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+[  346.643649] omarchy-a /usr/lib/xdg-desktop-portal[379]: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+[  346.908302] omarchy-a /usr/lib/xdg-desktop-portal[379]: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+[  347.021356] omarchy-a /usr/lib/xdg-desktop-portal[379]: The location portal requires an access impl
+[  347.024845] omarchy-a /usr/lib/xdg-desktop-portal[379]: The camera portal requires an access impl
+[  347.027773] omarchy-a /usr/lib/xdg-desktop-portal[379]: The screenshot portal requires an access impl
+[  349.104581] omarchy-a systemd[216]: Starting Portal service (wlroots implementation)...
+[  352.416323] omarchy-a systemd[216]: Watch for J120 display rotation changes skipped, unmet condition check ConditionPathExists=/sys/firmware/devicetree/base/sound-speaker-transport
+[  353.536853] omarchy-a systemd[216]: Started PipeWire Multimedia Service.
+[  353.595386] omarchy-a systemd[216]: J120 screen-relative speaker routing skipped, unmet condition check ConditionPathExists=/sys/firmware/devicetree/base/sound-speaker-transport
+[  354.413533] omarchy-a systemd[216]: Starting Multimedia Service Session Manager...
+[  354.695563] omarchy-a systemd[216]: Started Portal service (wlroots implementation).
+[  354.932617] omarchy-a systemd[216]: Started Portal service.
+[  364.492120] omarchy-a pipewire[422]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[  364.495185] omarchy-a pipewire[422]: mod.rt: RTKit does not give us MaxRealtimePriority, using 1
+[  364.518665] omarchy-a pipewire[422]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[  364.555750] omarchy-a pipewire[422]: mod.rt: RTKit does not give us MinNiceLevel, using 0
+[  364.575137] omarchy-a pipewire[422]: mod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown
+[  364.577857] omarchy-a pipewire[422]: mod.rt: RTKit does not give us RTTimeUSecMax, using -1
+[  380.184147] omarchy-a systemd[1]: Listening on Load/Save RF Kill Switch Status /dev/rfkill Watch.
+[  383.987399] omarchy-a systemd[1]: Starting Virtual Console Setup...
+[  391.261084] omarchy-a systemd[1]: systemd-vconsole-setup.service: Deactivated successfully.
+[  391.354512] omarchy-a systemd[1]: Stopped Virtual Console Setup.
+[  391.357057] omarchy-a systemd[1]: systemd-vconsole-setup.service: Consumed 1.080s CPU time over 7.284s wall clock time.
+[  392.031439] omarchy-a systemd[1]: Starting Virtual Console Setup...
+[  397.499962] omarchy-a systemd[216]: Started Multimedia Service Session Manager.
+[  397.734980] omarchy-a systemd[216]: Internal Microphone from the two AOP microphones skipped, unmet condition check ConditionPathExists=/proc/asound/iPad8Mic
+[  397.814708] omarchy-a systemd[216]: Internal Microphone from the AOP microphones skipped, unmet condition check ConditionPathExists=/proc/asound/AOPMic
+[  398.359926] omarchy-a systemd[216]: Starting Taptic Engine force-feedback device...
+[  402.212849] omarchy-a systemd-vconsole-setup[476]: Configuration of first virtual console was skipped, ignoring remaining ones.
+[  402.426699] omarchy-a systemd[1]: Finished Virtual Console Setup.
+[  403.547230] omarchy-a systemd[216]: xr-hapticsd.service: Skipped due to 'exec-condition'.
+[  403.808898] omarchy-a systemd[216]: Condition check resulted in Taptic Engine force-feedback device being skipped.
+[  420.977371] omarchy-a wireplumber[490]: default: Failed to get percentage from UPower: org.freedesktop.DBus.Error.NameHasNoOwner
+[  421.189704] omarchy-a wireplumber[490]: spa.bluez5: BlueZ system service is not available
+[  422.546322] omarchy-a wireplumber[490]: wp-device: SPA handle 'api.libcamera.enum.manager' could not be loaded: No such file or directory
+[  422.576236] omarchy-a wireplumber[490]: s-monitors-libcamera: PipeWire's libcamera SPA plugin is missing or broken. Some camera types may not be supported.
+[  500.138380] omarchy-a systemd[1]: Starting Daemon for power management...
+[  503.307369] omarchy-a systemd[1]: Starting Authorization Manager...
+[  509.391628] omarchy-a polkitd[635]: Started polkitd version 128
+[  510.434306] omarchy-a systemd[1]: Started Authorization Manager.
+[  511.076582] omarchy-a upowerd[626]: The "Suspend" CriticalPowerAction setting is considered risky: abrupt power loss due to battery exhaustion may lead to data corruption. Use AllowRiskyCriticalPowerAction=false to disable support for risky settings.
+[  515.734107] omarchy-a systemd[1]: Started Daemon for power management.
+[  598.583787] omarchy-a systemd[1]: Starting Time & Date Service...
+[  603.498152] omarchy-a systemd[1]: Started Time & Date Service.
+[  635.517929] omarchy-a systemd[1]: systemd-timedated.service: Deactivated successfully.
+[  635.804957] omarchy-a systemd[1]: systemd-timedated.service: Consumed 2.160s CPU time over 37.058s wall clock time.
+[  875.850018] omarchy-a systemd[216]: Started app-foot-0cfd3d3e.scope.
+[  928.249330] omarchy-a systemd[1]: Starting Cleanup of Temporary Directories...
+[  936.163416] omarchy-a systemd[1]: systemd-tmpfiles-clean.service: Deactivated successfully.
+[  936.212726] omarchy-a systemd[1]: Finished Cleanup of Temporary Directories.
+[  936.237512] omarchy-a systemd[1]: systemd-tmpfiles-clean.service: Consumed 3.410s CPU time over 7.930s wall clock time.
+[ 1055.483889] omarchy-a systemd-logind[178]: poweroff requested from client PID 2079 ('systemctl') (unit user@1000.service)...
+[ 1055.662193] omarchy-a systemd-logind[178]: System is powering down.
+[ 1056.194728] omarchy-a systemd-logind[178]: The system will power off now!
+[ 1057.073845] omarchy-a systemd[1]: Stopping Session c1 of User tablet...
+[ 1057.137970] omarchy-a systemd[1]: Removed slice Slice /system/getty.
+[ 1057.203013] omarchy-a systemd[1]: Removed slice Slice /system/modprobe.
+[ 1057.231972] omarchy-a systemd[1]: Stopped target Graphical Interface.
+[ 1057.239102] omarchy-a systemd[1]: Stopped target Multi-User System.
+[ 1057.267504] omarchy-a systemd[1]: Stopped target Login Prompts.
+[ 1057.297578] omarchy-a systemd[1]: Stopped target Timer Units.
+[ 1057.706144] omarchy-a dropbear[180]: [180] Dec 30 09:00:23 Early exit: Terminated by signal
+[ 1057.324023] omarchy-a systemd[1]: fstrim.timer: Deactivated successfully.
+[ 1057.327581] omarchy-a systemd[1]: Stopped Discard unused filesystem blocks once a week.
+[ 1057.356219] omarchy-a systemd[1]: shadow.timer: Deactivated successfully.
+[ 1057.359944] omarchy-a systemd[1]: Stopped Daily verification of password and group files.
+[ 1057.386805] omarchy-a systemd[1]: systemd-tmpfiles-clean.timer: Deactivated successfully.
+[ 1057.414335] omarchy-a systemd[1]: Stopped Daily Cleanup of Temporary Directories.
+[ 1057.446228] omarchy-a systemd[1]: Stopped target System Time Set.
+[ 1057.615254] omarchy-a systemd[1]: systemd-rfkill.socket: Deactivated successfully.
+[ 1057.503179] omarchy-a systemd[1]: Closed Load/Save RF Kill Switch Status /dev/rfkill Watch.
+[ 1057.565972] omarchy-a systemd[1]: Stopping Greeter daemon...
+[ 1057.625492] omarchy-a systemd[1]: Stopping Omarchy A power profiles daemon...
+[ 1057.713299] omarchy-a systemd[1]: Stopping SSH on every interface; keys only (the installer imports the computer's)...
+[ 1057.749020] omarchy-a systemd[1]: Stopping Authorization Manager...
+[ 1057.809606] omarchy-a systemd[1]: Stopping Serial Getty on ttySAC0...
+[ 1057.997932] omarchy-a systemd[1]: Stopping Load/Save OS Random Seed...
+[ 1058.023407] omarchy-a systemd[1]: systemd-udev-load-credentials.service: Deactivated successfully.
+[ 1058.052296] omarchy-a systemd[1]: Stopped Load udev Rules from Credentials.
+[ 1058.118293] omarchy-a systemd[1]: Stopping Daemon for power management...
+[ 1058.445130] omarchy-a systemd[1]: omarchy-powerprofilesd.service: Deactivated successfully.
+[ 1058.509117] omarchy-a systemd[1]: Stopped Omarchy A power profiles daemon.
+[ 1058.705880] omarchy-a systemd[1]: orchard-ssh.service: Deactivated successfully.
+[ 1058.857868] omarchy-a systemd[1]: Stopped SSH on every interface; keys only (the installer imports the computer's).
+[ 1059.357141] omarchy-a systemd[1]: greetd.service: Deactivated successfully.
+[ 1059.505555] omarchy-a systemd[1]: Stopped Greeter daemon.
+[ 1059.557154] omarchy-a systemd[1]: greetd.service: Consumed 1.520s CPU time over 14min 42.050s wall clock time.
+[ 1059.825348] omarchy-a systemd[1]: serial-getty@ttySAC0.service: Deactivated successfully.
+[ 1059.965339] omarchy-a systemd[1]: Stopped Serial Getty on ttySAC0.
+[ 1060.934543] omarchy-a systemd[1]: upower.service: Deactivated successfully.
+[ 1061.070822] omarchy-a systemd[1]: Stopped Daemon for power management.
+[ 1061.120990] omarchy-a systemd[1]: upower.service: Consumed 3.560s CPU time over 9min 20.835s wall clock time.
+[ 1061.935679] omarchy-a systemd[1]: polkit.service: Deactivated successfully.
+[ 1062.053156] omarchy-a systemd[1]: Stopped Authorization Manager.
+[ 1062.093127] omarchy-a systemd[1]: polkit.service: Consumed 5.180s CPU time over 9min 18.668s wall clock time.
+[ 1064.613628] omarchy-a systemd-logind[178]: Session c1 logged out. Waiting for processes to exit.
+[ 1064.683539] omarchy-a systemd[1]: Removed slice Slice /system/serial-getty.
+[ 1065.156098] omarchy-a seatd[174]: 00:15:03.145 [INFO] [seatd/seat.c:158] No clients on seat0 to activate
+[ 1064.758081] omarchy-a systemd[1]: Stopping Seat management daemon...
+[ 1065.731942] omarchy-a seatd[174]: 00:15:03.515 [INFO] [seatd/seat.c:297] Removed client 1 from seat0
+[ 1065.731942] omarchy-a seatd[174]: 00:15:03.516 [INFO] [seatd/seatd.c:218] seatd stopped
+[ 1065.308959] omarchy-a systemd[1]: seatd.service: Deactivated successfully.
+[ 1065.427756] omarchy-a systemd[1]: Stopped Seat management daemon.
+[ 1065.468569] omarchy-a systemd[1]: seatd.service: Consumed 1.780s CPU time over 15min 14.142s wall clock time.
+[ 1066.156638] omarchy-a systemd[1]: systemd-random-seed.service: Deactivated successfully.
+[ 1066.271734] omarchy-a systemd[1]: Stopped Load/Save OS Random Seed.
+[ 1070.430920] omarchy-a systemd[1]: session-c1.scope: Deactivated successfully.
+[ 1070.495870] omarchy-a systemd[1]: Stopped Session c1 of User tablet.
+[ 1070.529439] omarchy-a systemd[1]: session-c1.scope: Consumed 7min 46.890s CPU time over 14min 26.763s wall clock time.
+[ 1070.647130] omarchy-a systemd[1]: Stopping User Manager for UID 1000...
+[ 1070.826604] omarchy-a systemd-logind[178]: Removed session c1.
+[ 1071.089360] omarchy-a systemd[216]: Activating special unit Exit the Session...
+[ 1071.573854] omarchy-a systemd[216]: Stopped app-foot-0cfd3d3e.scope.
+[ 1071.593998] omarchy-a systemd[216]: app-foot-0cfd3d3e.scope: Consumed 8.740s CPU time over 3min 15.693s wall clock time.
+[ 1071.658464] omarchy-a systemd[216]: Stopped target Main User Target.
+[ 1071.745260] omarchy-a systemd[216]: Stopping User preferences database...
+[ 1071.829908] omarchy-a systemd[216]: Stopping Multimedia Service Session Manager...
+[ 1071.943751] omarchy-a systemd[216]: Stopping Portal service...
+[ 1072.029149] omarchy-a systemd[216]: Stopping sandboxed app permission store...
+[ 1072.534384] omarchy-a systemd[216]: Stopped User preferences database.
+[ 1072.988878] omarchy-a systemd[216]: Stopped Portal service.
+[ 1073.024022] omarchy-a systemd[216]: xdg-desktop-portal.service: Consumed 4.740s CPU time over 12min 28.033s wall clock time.
+[ 1073.258824] omarchy-a systemd[1]: Requested transaction contradicts existing jobs: Transaction for systemd-rfkill.socket/start is destructive (systemd-poweroff.service has 'start' job queued, but 'stop' is included in transaction).
+[ 1073.280759] omarchy-a systemd[1]: sys-devices-virtual-misc-rfkill.device: Failed to enqueue SYSTEMD_WANTS job, ignoring: Transaction for systemd-rfkill.socket/start is destructive (systemd-poweroff.service has 'start' job queued, but 'stop' is included in transaction).
+[ 1073.337979] omarchy-a systemd[216]: Stopped sandboxed app permission store.
+[ 1073.776997] omarchy-a systemd[216]: Stopped Multimedia Service Session Manager.
+[ 1073.794467] omarchy-a systemd[216]: wireplumber.service: Consumed 15.220s CPU time over 11min 59.365s wall clock time.
+[ 1073.896830] omarchy-a systemd[216]: Stopping PipeWire Multimedia Service...
+[ 1074.162413] omarchy-a systemd[216]: Stopped PipeWire Multimedia Service.
+[ 1074.184441] omarchy-a systemd[216]: pipewire.service: Consumed 1.600s CPU time over 12min 586ms wall clock time.
+[ 1074.227609] omarchy-a systemd[216]: Stopped target Basic System.
+[ 1074.285116] omarchy-a systemd[216]: Stopped target Paths.
+[ 1074.309610] omarchy-a systemd[216]: Stopped target Sockets.
+[ 1074.363465] omarchy-a systemd[216]: Stopped target Timers.
+[ 1074.406161] omarchy-a systemd[216]: Closed GnuPG network certificate management daemon.
+[ 1074.482360] omarchy-a systemd[216]: Closed GnuPG cryptographic agent and passphrase cache (access for web browsers).
+[ 1074.524021] omarchy-a systemd[216]: Closed GnuPG cryptographic agent and passphrase cache (restricted).
+[ 1074.566193] omarchy-a systemd[216]: Closed GnuPG cryptographic agent (ssh-agent emulation).
+[ 1074.621157] omarchy-a systemd[216]: Closed GnuPG cryptographic agent and passphrase cache.
+[ 1074.666214] omarchy-a systemd[216]: Closed GnuPG public key management service.
+[ 1074.722855] omarchy-a systemd[216]: Closed p11-kit server.
+[ 1074.783562] omarchy-a systemd[216]: Closed PipeWire PulseAudio.
+[ 1074.825477] omarchy-a systemd[216]: Closed PipeWire Multimedia System Sockets.
+[ 1074.882793] omarchy-a systemd[216]: Closed Query the User Interactively for a Password.
+[ 1074.925660] omarchy-a systemd[216]: Closed Disk Image Download Service Socket.
+[ 1074.983155] omarchy-a systemd[216]: Closed Journal Log Access Socket.
+[ 1075.023285] omarchy-a systemd[216]: Closed Virtual Machine and Container Registration Service Socket.
+[ 1075.066497] omarchy-a systemd[216]: Closed PTY Broker Socket.
+[ 1075.107485] omarchy-a systemd[216]: Closed Simple File System Backed Storage Provider.
+[ 1075.185216] omarchy-a dbus-broker[292]: Dispatched 1080 messages @ 222(±1536)μs / message.
+[ 1075.301694] omarchy-a systemd[216]: Stopping D-Bus User Message Bus...
+[ 1075.456591] omarchy-a systemd[216]: Stopped D-Bus User Message Bus.
+[ 1075.458884] omarchy-a systemd[216]: dbus-broker.service: Consumed 3.290s CPU time over 13min 41.719s wall clock time.
+[ 1075.508938] omarchy-a systemd[216]: Removed slice User Core Session Slice.
+[ 1075.513695] omarchy-a systemd[216]: session.slice: Consumed 26.420s CPU time over 13min 42.599s wall clock time.
+[ 1075.573215] omarchy-a systemd[216]: Closed D-Bus User Message Bus Socket.
+[ 1075.604585] omarchy-a systemd[216]: Removed slice User Application Slice.
+[ 1075.613454] omarchy-a systemd[216]: app.slice: Consumed 11.080s CPU time over 14min 34.678s wall clock time.
+[ 1075.616982] omarchy-a systemd[216]: Reached target Shutdown.
+[ 1075.643755] omarchy-a systemd[216]: Finished Exit the Session.
+[ 1075.662240] omarchy-a systemd[216]: Reached target Exit the Session.
+[ 1075.909378] omarchy-a (sd-pam)[222]: pam_unix(systemd-user:session): session closed for user tablet
+[ 1075.958826] omarchy-a systemd-logind[178]: Removed session c2.
+[ 1076.083443] omarchy-a systemd[1]: user@1000.service: Deactivated successfully.
+[ 1076.191978] omarchy-a systemd[1]: Stopped User Manager for UID 1000.
+[ 1076.216583] omarchy-a systemd[1]: user@1000.service: Consumed 56.910s CPU time over 14min 47.251s wall clock time.
+[ 1076.652736] omarchy-a systemd[1]: Stopping Permit User Sessions...
+[ 1076.769917] omarchy-a systemd[1]: Stopping User Runtime Directory /run/user/1000...
+[ 1077.575289] omarchy-a systemd[1]: systemd-user-sessions.service: Deactivated successfully.
+[ 1077.643488] omarchy-a systemd[1]: Stopped Permit User Sessions.
+[ 1077.753646] omarchy-a systemd[1]: run-user-1000.mount: Deactivated successfully.
+[ 1077.762689] omarchy-a systemd[1]: Unmounted /run/user/1000.
+[ 1077.865992] omarchy-a systemd[1]: user-runtime-dir@1000.service: Deactivated successfully.
+[ 1077.898834] omarchy-a systemd[1]: Stopped User Runtime Directory /run/user/1000.
+[ 1078.047361] omarchy-a systemd[1]: Removed slice User Slice of UID 1000.
+[ 1078.072953] omarchy-a systemd[1]: user-1000.slice: Consumed 8min 44.580s CPU time over 14min 51.501s wall clock time.
+[ 1078.077635] omarchy-a systemd[1]: Stopped target Network.
+[ 1078.118494] omarchy-a systemd[1]: Stopped target Remote File Systems.
+[ 1078.163091] omarchy-a NetworkManager[170]: <info>  [1798621244.1547] caught SIGTERM, shutting down normally.
+[ 1078.197912] omarchy-a systemd[1]: Stopping Network Manager...
+[ 1078.283392] omarchy-a systemd[1]: Stopping User Login Management...
+[ 1078.292711] omarchy-a systemd[1]: systemd-userdb-load-credentials.service: Deactivated successfully.
+[ 1078.325735] omarchy-a systemd[1]: Stopped Load JSON user/group Records from Credentials.
+[ 1078.741249] omarchy-a systemd[1]: systemd-logind.service: Deactivated successfully.
+[ 1078.808160] omarchy-a systemd[1]: Stopped User Login Management.
+[ 1078.851192] omarchy-a systemd[1]: systemd-logind.service: Consumed 4.820s CPU time over 15min 25.003s wall clock time.
+[ 1079.294183] omarchy-a NetworkManager[170]: <info>  [1798621245.2980] exiting (success)
+[ 1079.696358] omarchy-a systemd[1]: NetworkManager.service: Deactivated successfully.
+[ 1079.730058] omarchy-a systemd[1]: Stopped Network Manager.
+[ 1079.775517] omarchy-a systemd[1]: NetworkManager.service: Consumed 5.070s CPU time over 15min 30.261s wall clock time.
+[ 1079.990959] omarchy-a systemd[1]: Stopped target Basic System.
+[ 1080.014828] omarchy-a systemd[1]: Stopped target Path Units.
+[ 1080.035204] omarchy-a systemd[1]: Stopped target Slice Units.
+[ 1080.071575] omarchy-a systemd[1]: Removed slice User and Session Slice.
+[ 1080.088696] omarchy-a systemd[1]: user.slice: Consumed 8min 44.580s CPU time over 17min 29.557s wall clock time.
+[ 1080.097950] omarchy-a systemd[1]: Stopped target Socket Units.
+[ 1080.115240] omarchy-a systemd[1]: dirmngr@etc-pacman.d-gnupg.socket: Deactivated successfully.
+[ 1080.132914] omarchy-a systemd[1]: Closed GnuPG network certificate management daemon for /etc/pacman.d/gnupg.
+[ 1080.182516] omarchy-a systemd[1]: Removed slice Slice /system/dirmngr.
+[ 1080.200021] omarchy-a systemd[1]: gpg-agent-browser@etc-pacman.d-gnupg.socket: Deactivated successfully.
+[ 1080.215369] omarchy-a systemd[1]: Closed GnuPG cryptographic agent and passphrase cache (access for web browsers) for /etc/pacman.d/gnupg.
+[ 1080.263137] omarchy-a systemd[1]: Removed slice Slice /system/gpg-agent-browser.
+[ 1080.283718] omarchy-a systemd[1]: gpg-agent-extra@etc-pacman.d-gnupg.socket: Deactivated successfully.
+[ 1080.302815] omarchy-a systemd[1]: Closed GnuPG cryptographic agent and passphrase cache (restricted) for /etc/pacman.d/gnupg.
+[ 1080.347114] omarchy-a systemd[1]: Removed slice Slice /system/gpg-agent-extra.
+[ 1080.364483] omarchy-a systemd[1]: gpg-agent-ssh@etc-pacman.d-gnupg.socket: Deactivated successfully.
+[ 1080.388676] omarchy-a systemd[1]: Closed GnuPG cryptographic agent (ssh-agent emulation) for /etc/pacman.d/gnupg.
+[ 1080.442553] omarchy-a systemd[1]: Removed slice Slice /system/gpg-agent-ssh.
+[ 1080.461455] omarchy-a systemd[1]: gpg-agent@etc-pacman.d-gnupg.socket: Deactivated successfully.
+[ 1080.474253] omarchy-a systemd[1]: Closed GnuPG cryptographic agent and passphrase cache for /etc/pacman.d/gnupg.
+[ 1080.520911] omarchy-a systemd[1]: Removed slice Slice /system/gpg-agent.
+[ 1080.539769] omarchy-a systemd[1]: keyboxd@etc-pacman.d-gnupg.socket: Deactivated successfully.
+[ 1080.553175] omarchy-a systemd[1]: Closed GnuPG public key management service for /etc/pacman.d/gnupg.
+[ 1080.595946] omarchy-a systemd[1]: Removed slice Slice /system/keyboxd.
+[ 1080.614328] omarchy-a systemd[1]: polkit-agent-helper.socket: Deactivated successfully.
+[ 1080.631595] omarchy-a systemd[1]: Closed Authorization Manager Agent Helper.
+[ 1080.655609] omarchy-a systemd[1]: systemd-firstboot.socket: Deactivated successfully.
+[ 1080.672588] omarchy-a systemd[1]: Closed First Boot Settings Service Socket.
+[ 1080.696056] omarchy-a systemd[1]: systemd-hostnamed.socket: Deactivated successfully.
+[ 1080.711444] omarchy-a systemd[1]: Closed Hostname Service Socket.
+[ 1080.734889] omarchy-a systemd[1]: systemd-importd.socket: Deactivated successfully.
+[ 1080.752442] omarchy-a systemd[1]: Closed Disk Image Download Service Socket.
+[ 1080.775133] omarchy-a systemd[1]: systemd-logind-varlink.socket: Deactivated successfully.
+[ 1080.786880] omarchy-a systemd[1]: Closed User Login Management Varlink Socket.
+[ 1080.808977] omarchy-a systemd[1]: systemd-machined.socket: Deactivated successfully.
+[ 1080.841107] omarchy-a systemd[1]: Closed Virtual Machine and Container Registration Service Socket.
+[ 1080.865205] omarchy-a systemd[1]: systemd-mute-console.socket: Deactivated successfully.
+[ 1080.881709] omarchy-a systemd[1]: Closed Console Output Muting Service Socket.
+[ 1080.908656] omarchy-a systemd[1]: systemd-repart.socket: Deactivated successfully.
+[ 1080.917293] omarchy-a systemd[1]: Closed Disk Repartitioning Service Socket.
+[ 1080.945831] omarchy-a systemd[1]: systemd-sysinstall.socket: Deactivated successfully.
+[ 1080.963633] omarchy-a systemd[1]: Closed System Install Tool.
+[ 1080.996825] omarchy-a systemd[1]: systemd-timedated.socket: Deactivated successfully.
+[ 1081.010206] omarchy-a systemd[1]: Closed Time & Date Service Socket.
+[ 1081.073770] omarchy-a dbus-broker[166]: Dispatched 2430 messages @ 193(±1436)μs / message.
+[ 1081.248912] omarchy-a systemd[1]: Stopping D-Bus System Message Bus...
+[ 1081.464374] omarchy-a systemd[1]: dbus-broker.service: Deactivated successfully.
+[ 1081.494529] omarchy-a systemd[1]: Stopped D-Bus System Message Bus.
+[ 1081.506499] omarchy-a systemd[1]: dbus-broker.service: Consumed 6.750s CPU time over 15min 37.101s wall clock time.
+[ 1081.621172] omarchy-a systemd[1]: dbus.socket: Deactivated successfully.
+[ 1081.651443] omarchy-a systemd[1]: Closed D-Bus System Message Bus Socket.
+[ 1081.671696] omarchy-a systemd[1]: Stopped target System Initialization.
+[ 1081.684365] omarchy-a systemd[1]: proc-sys-fs-binfmt_misc.automount: Deactivated successfully.
+[ 1081.696275] omarchy-a systemd[1]: Unset automount Arbitrary Executable File Formats File System Automount Point.
+[ 1081.707371] omarchy-a systemd[1]: Stopped target Local dm-clone Devices.
+[ 1081.719484] omarchy-a systemd[1]: Stopped target Local Encrypted Volumes.
+[ 1081.726146] omarchy-a systemd[1]: systemd-ask-password-console.path: Deactivated successfully.
+[ 1081.753448] omarchy-a systemd[1]: Stopped Dispatch Password Requests to Console Directory Watch.
+[ 1081.766571] omarchy-a systemd[1]: systemd-ask-password-wall.path: Deactivated successfully.
+[ 1081.779825] omarchy-a systemd[1]: Stopped Forward Password Requests to Wall Directory Watch.
+[ 1081.799942] omarchy-a systemd[1]: Stopped target Image Downloads.
+[ 1081.817523] omarchy-a systemd[1]: Stopped target Local Integrity Protected Volumes.
+[ 1081.834500] omarchy-a systemd[1]: Stopped target Local Verity Protected Volumes.
+[ 1081.840727] omarchy-a systemd[1]: systemd-sysctl.service: Deactivated successfully.
+[ 1081.855292] omarchy-a systemd[1]: Stopped Apply Kernel Variables.
+[ 1081.874120] omarchy-a systemd[1]: systemd-coredump.socket: Deactivated successfully.
+[ 1081.884431] omarchy-a systemd[1]: Closed Process Core Dump Socket.
+[ 1081.899280] omarchy-a systemd[1]: systemd-modules-load.service: Deactivated successfully.
+[ 1081.905369] omarchy-a systemd[1]: Stopped Load Kernel Modules.
+[ 1081.954313] omarchy-a systemd[1]: Stopping Network Time Synchronization...
+[ 1082.105284] omarchy-a systemd[1]: Stopping Record System Boot/Shutdown in UTMP...
+[ 1082.360569] omarchy-a systemd[1]: systemd-timesyncd.service: Deactivated successfully.
+[ 1082.465928] omarchy-a systemd[1]: Stopped Network Time Synchronization.
+[ 1082.492561] omarchy-a systemd[1]: systemd-timesyncd.service: Consumed 10.680s CPU time over 17min 5.853s wall clock time.
+[ 1083.007233] omarchy-a systemd[1]: systemd-update-utmp.service: Deactivated successfully.
+[ 1083.054755] omarchy-a systemd[1]: Stopped Record System Boot/Shutdown in UTMP.
+[ 1083.089003] omarchy-a systemd[1]: systemd-tmpfiles-setup.service: Deactivated successfully.
+[ 1083.096253] omarchy-a systemd[1]: Stopped Create System Files and Directories.
+[ 1083.108373] omarchy-a systemd[1]: systemd-tmpfiles-setup.service: Consumed 6.660s CPU time over 16min 55.211s wall clock time.
+[ 1083.117371] omarchy-a systemd[1]: Stopped target Local File Systems.
+[ 1083.132399] omarchy-a systemd[1]: Stopped target Preparation for Local File Systems.
+[ 1083.165765] omarchy-a systemd[1]: Unmounting Temporary Directory /tmp...
+[ 1083.170406] omarchy-a systemd[1]: systemd-remount-fs.service: Deactivated successfully.
+[ 1083.185379] omarchy-a systemd[1]: Stopped Remount Root and Kernel File Systems.
+[ 1083.192489] omarchy-a systemd[1]: systemd-remount-fs.service: Consumed 2.630s CPU time over 17min 28.315s wall clock time.
+[ 1083.198065] omarchy-a systemd[1]: systemd-tmpfiles-setup-dev.service: Deactivated successfully.
+[ 1083.222681] omarchy-a systemd[1]: Stopped Create Static Device Nodes in /dev.
+[ 1083.236249] omarchy-a systemd[1]: systemd-tmpfiles-setup-dev.service: Consumed 2.090s CPU time over 17min 6.383s wall clock time.
+[ 1083.253255] omarchy-a systemd[1]: systemd-tmpfiles-setup-dev-early.service: Deactivated successfully.
+[ 1083.257725] omarchy-a systemd[1]: Stopped Create Static Device Nodes in /dev gracefully.
+[ 1083.292808] omarchy-a systemd[1]: systemd-tmpfiles-setup-dev-early.service: Consumed 1.820s CPU time over 17min 28.111s wall clock time.
+[ 1083.673972] omarchy-a systemd[1]: tmp.mount: Deactivated successfully.
+[ 1083.704644] omarchy-a systemd[1]: Unmounted Temporary Directory /tmp.
+[ 1083.741248] omarchy-a systemd[1]: Stopped target Swaps.
+[ 1083.754320] omarchy-a systemd[1]: Reached target System Shutdown.
+[ 1083.767459] omarchy-a systemd[1]: Reached target Unmount All Filesystems.
+[ 1083.779496] omarchy-a systemd[1]: Reached target Late Shutdown Services.
+[ 1083.792998] omarchy-a systemd[1]: systemd-poweroff.service: Deactivated successfully.
+[ 1083.801622] omarchy-a systemd[1]: Finished System Power Off.
+[ 1083.816392] omarchy-a systemd[1]: Reached target System Power Off.
+[ 1083.828356] omarchy-a systemd[1]: Shutting down.
+[ 1084.841092] omarchy-a systemd-shutdown[1]: Syncing filesystems and block devices.
+[ 1085.298682] omarchy-a systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+[ 1085.329884] omarchy-a systemd-journald[99]: Received SIGTERM from PID 1 (systemd-shutdow).
+[ 1085.358583] omarchy-a systemd-journald[99]: Journal stopped
