@@ -4,21 +4,20 @@
 
 {% block container %}
 <main class="lp-home">
-  <!-- HERO -->
-  <section class="lp-hero">
-    <div class="lp-container lp-hero__inner">
-      <p class="lp-eyebrow"><span class="lp-eyebrow__rule" aria-hidden="true"></span>APPLE S5L8930 · N90AP · QEMU</p>
-      <h1 class="lp-title">Mainline Linux on Apple A4</h1>
-      <p class="lp-desc">A reproducible QEMU (<code>-M iPhone-4</code>) research lab bringing Linux 6.17 and the Omarchy ARMv7 userspace to the Apple A4 / S5L8930 — with every boot log, register map and patch kept as evidence.</p>
-      <div class="lp-cta">
-        <a class="lp-btn lp-btn--primary" href="tutorials/01-project-and-goal/">Read the Bring-Up Guide →</a>
-        <a class="lp-btn lp-btn--ghost" href="https://github.com/Rocketkid300/omarchy-a4-vm">View on GitHub ↗</a>
+  <!-- HERO (locked identity: A4 mark + LAB) -->
+  <section class="ch-hero" id="top">
+    <div class="ch-inner">
+      <p class="ch-eyebrow"><span class="ch-rule" aria-hidden="true"></span>APPLE A4 · S5L8930 · N90AP</p>
+      <h1 class="ch-lockup" aria-label="A4 LAB">
+        <img class="ch-mark a4-monogram" src="assets/brand/a4-monogram-light.svg" alt="A4" width="150" height="111" />
+        <span class="ch-lab">LAB</span>
+      </h1>
+      <p class="ch-sub">Running Linux 6.17 on the Apple A4 with QEMU.</p>
+      <div class="ch-actions">
+        <a class="ch-btn ch-btn--primary" href="tutorials/01-project-and-goal/">Read the bring-up guide →</a>
+        <a class="ch-btn ch-btn--ghost" href="https://github.com/Rocketkid300/omarchy-a4-vm">GitHub ↗</a>
       </div>
-      <div class="lp-facts" role="list" aria-label="Project facts">
-        <div class="lp-fact" role="listitem"><span class="lp-fact__k">TARGET</span><span class="lp-fact__v">Apple S5L8930 / N90AP</span></div>
-        <div class="lp-fact" role="listitem"><span class="lp-fact__k">EMULATOR</span><span class="lp-fact__v">QEMU 11.0.5 · qemu-ios</span></div>
-        <div class="lp-fact" role="listitem"><span class="lp-fact__k">KERNEL</span><span class="lp-fact__v">Linux 6.17.0-rc1+</span></div>
-      </div>
+      <a class="ch-cue" href="#milestones">01 / MILESTONES &amp; ERRATA ↓</a>
     </div>
   </section>
 
