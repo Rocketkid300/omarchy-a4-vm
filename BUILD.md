@@ -34,6 +34,10 @@ ninja -j2 -C . qemu-system-arm
 
 Expected binary: `build-qemu-ios/qemu-system-arm`
 
+If the built binary was linked against `libsndio.so.7` (older host) and the host
+only provides `libsndio.so.9`, `scripts/run-a4-rootfs.sh` auto-creates a
+repo-local compat symlink under `build-qemu-ios/libcompat/` (gitignored).
+
 ## 3. Build kernel (A4)
 
 ```bash
@@ -54,6 +58,9 @@ dtc -I dts -O dtb \
 ```
 
 ## 5. Build initramfs (A4 smoke)
+
+Requires a static busybox binary at `kernel/initramfs-tools/bb/bin/busybox.static`
+(gitignored; not built by bootstrap). The scripts exit with a clear error if missing.
 
 ```bash
 ./scripts/build-initramfs-a4.sh
