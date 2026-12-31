@@ -113,7 +113,14 @@ def tail_new(path, pos):
     with open(path, "rb") as f:
         f.seek(pos)
         data = f.read()
-        return pos + len(data), data.decode(errors="replace")
+    if not data:
+        return pos, ""
+    # keep incomplete trailing line for next read (serial log is append-only)
+    nl = data.rfind(b"\n")
+    if nl == -1:
+        return pos, ""
+    chunk = data[:nl+1]
+    return pos + len(chunk), chunk.decode(errors="replace")
 
 def main():
     ap = argparse.ArgumentParser()
