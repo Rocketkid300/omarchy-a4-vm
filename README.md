@@ -1,16 +1,21 @@
 <p align="center"><img src="docs/assets/brand/a4-monogram.svg" alt="A4 LAB" width="120" /></p>
 
-# A4 LAB (`omarchy-a4-vm`)
+# A4 LAB
 
-[![CI](https://github.com/Rocketkid300/omarchy-a4-vm/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Rocketkid300/omarchy-a4-vm/actions/workflows/ci.yml)
-[![Pages](https://github.com/Rocketkid300/omarchy-a4-vm/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/Rocketkid300/omarchy-a4-vm/actions/workflows/pages.yml)
+Linux 6.17 + Omarchy A on an emulated Apple A4 / S5L8930 (iPhone 4) via `qemu-ios -M iPhone-4`.
 
-**Hardware Research · Linux Porting · QEMU Emulation**
+<p align="center">
+  <img src="docs/screenshots/a4-lock-screen.png" alt="Omarchy A lock screen on Apple A4 emulation (-M iPhone-4)" width="320" />
+  <br />
+  <sub>Omarchy A lock screen on genuine <code>-M iPhone-4</code> (A4/S5L8930), captured from guest framebuffer.</sub>
+</p>
 
-Public engineering workspace for booting mainline-derived **Linux 6.17 (`apple-n90`)** and the official **Omarchy A (`armv7h`)** userspace on an emulated **Apple A4 / S5L8930 (iPhone 4, N90AP)** via `qemu-ios -M iPhone-4`.
+<p align="center">
+  <a href="https://github.com/Rocketkid300/omarchy-a4-vm/actions/workflows/ci.yml"><img src="https://github.com/Rocketkid300/omarchy-a4-vm/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
+  <a href="https://github.com/Rocketkid300/omarchy-a4-vm/actions/workflows/pages.yml"><img src="https://github.com/Rocketkid300/omarchy-a4-vm/actions/workflows/pages.yml/badge.svg?branch=main" alt="Pages" /></a>
+</p>
 
-- **Repository:** <https://github.com/Rocketkid300/omarchy-a4-vm>
-- **Documentation (A4 LAB site):** <https://rocketkid300.github.io/omarchy-a4-vm/>
+**Docs:** <https://rocketkid300.github.io/omarchy-a4-vm/> · **Repo:** <https://github.com/Rocketkid300/omarchy-a4-vm>
 
 > Control baseline only: `scripts/run-vm.sh` (`-M virt -cpu cortex-a7`, upstream QEMU 11.2.0) boots the same Omarchy A userspace on a generic ARM VM. It is not A4/S5L8930 emulation.
 
