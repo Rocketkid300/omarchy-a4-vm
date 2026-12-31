@@ -1,0 +1,80 @@
+[
+  {
+    "name": "A-original-t1",
+    "wall_s": 443.857,
+    "login": true,
+    "clean_shutdown": false,
+    "init_s": 4.14,
+    "multi_user_s": null,
+    "graphical_s": null,
+    "login_prompt_s": null,
+    "qemu_cpu_pct": 105.89,
+    "rss_max_kb": 1028792,
+    "load1_mean": 3.014
+  },
+  {
+    "name": "A-original-t2",
+    "wall_s": 430.316,
+    "login": true,
+    "clean_shutdown": false,
+    "init_s": 4.05,
+    "multi_user_s": null,
+    "graphical_s": null,
+    "login_prompt_s": null,
+    "qemu_cpu_pct": 105.9,
+    "rss_max_kb": 998176,
+    "load1_mean": 3.211
+  },
+  {
+    "name": "A-original-t3",
+    "wall_s": 421.761,
+    "login": true,
+    "clean_shutdown": false,
+    "init_s": 4.22,
+    "multi_user_s": null,
+    "graphical_s": null,
+    "login_prompt_s": null,
+    "qemu_cpu_pct": 106.72,
+    "rss_max_kb": 999928,
+    "load1_mean": 2.952
+  },
+  {
+    "name": "B-network-masked-t1",
+    "wall_s": 383.931,
+    "login": true,
+    "clean_shutdown": false,
+    "init_s": 4.11,
+    "multi_user_s": null,
+    "graphical_s": null,
+    "login_prompt_s": null,
+    "qemu_cpu_pct": 106.12,
+    "rss_max_kb": 906760,
+    "load1_mean": 2.483
+  },
+  {
+    "name": "B-network-masked-t2",
+    "wall_s": 384.83,
+    "login": true,
+    "clean_shutdown": false,
+    "init_s": 4.12,
+    "multi_user_s": null,
+    "graphical_s": null,
+    "login_prompt_s": null,
+    "qemu_cpu_pct": 106.24,
+    "rss_max_kb": 889608,
+    "load1_mean": 2.418
+  },
+  {
+    "name": "B-network-masked-t3",
+    "wall_s": 385.676,
+    "login": true,
+    "clean_shutdown": false,
+    "init_s": 4.22,
+    "multi_user_s": null,
+    "graphical_s": null,
+    "login_prompt_s": null,
+    "qemu_cpu_pct": 106.02,
+    "rss_max_kb": 897368,
+    "load1_mean": 1.896
+  }
+]

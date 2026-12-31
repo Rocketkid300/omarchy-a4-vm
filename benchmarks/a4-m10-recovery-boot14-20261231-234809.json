@@ -1,0 +1,65 @@
+{
+  "name": "recovery-boot14-clean",
+  "append": "earlycon=s5l,0x82500000 console=ttySAC0,115200 rdinit=/init root=/dev/vda rw rootwait panic=-1 loglevel=7 systemd.mask=omarchy-powerd.service systemd.mask=serial-getty@ttyGS0.service systemd.mask=serial-getty@ttyAMA0.service systemd.mask=dev-zram0.swap systemd.mask=systemd-zram-setup@zram0.service systemd.mask=orchard-usb-network.service systemd.mask=dev-ttyAMA0.device systemd.mask=sys-subsystem-net-devices-usb0.device systemd.mask=NetworkManager.service systemd.mask=NetworkManager-wait-online.service systemd.mask=ModemManager.service systemd.mask=bluetooth.service systemd.mask=iwd.service systemd.mask=wpa_supplicant.service systemd.mask=avahi-daemon.service",
+  "log": "/home/archlinux/Projects/omarchy-a4-vm/logs/a4-m10-recovery-boot14-20261231-234809.log",
+  "qmp_socket": "/tmp/a4-recovery-clean.qmp",
+  "disk": "/home/archlinux/Projects/omarchy-a4-vm/disks/omarchy-a4-root-a4.raw",
+  "start_iso": "2026-12-31T23:48:09.826391+05:30",
+  "end_iso": "2027-01-01T00:03:46.967123+05:30",
+  "wall_seconds": 937.14,
+  "exit_code": 0,
+  "timed_out": true,
+  "login_seen": false,
+  "shutdown_requested": false,
+  "shutdown_clean_markers": false,
+  "markers": {
+    "init_start": {
+      "host_seconds": 8.207154750823975,
+      "kernel_seconds": 6.41,
+      "line": "[    6.410000] Run /init as init process"
+    },
+    "timeout": {
+      "host_seconds": 900.9685957431793
+    }
+  },
+  "host": {
+    "sample_count": 451,
+    "qemu_cpu_seconds": 925.68,
+    "qemu_cpu_pct_avg": 98.78,
+    "qemu_rss_kb_min": 107200,
+    "qemu_rss_kb_max": 982572,
+    "qemu_rss_kb_mean": 693678.3,
+    "host_load1_min": 3.95751953125,
+    "host_load1_max": 6.498046875,
+    "host_load1_mean": 5.261
+  },
+  "cmd": [
+    "/home/archlinux/Projects/omarchy-a4-vm/build-qemu-ios/qemu-system-arm",
+    "-M",
+    "iPhone-4",
+    "-kernel",
+    "/home/archlinux/Projects/omarchy-a4-vm/kernel/build-linux-a4/arch/arm/boot/zImage",
+    "-dtb",
+    "/home/archlinux/Projects/omarchy-a4-vm/kernel/dts/s5l8930-apple-n90.qemu-ios-min.dtb",
+    "-initrd",
+    "/home/archlinux/Projects/omarchy-a4-vm/kernel/initramfs-a4-rootfs.cpio.gz",
+    "-append",
+    "earlycon=s5l,0x82500000 console=ttySAC0,115200 rdinit=/init root=/dev/vda rw rootwait panic=-1 loglevel=7 systemd.mask=omarchy-powerd.service systemd.mask=serial-getty@ttyGS0.service systemd.mask=serial-getty@ttyAMA0.service systemd.mask=dev-zram0.swap systemd.mask=systemd-zram-setup@zram0.service systemd.mask=orchard-usb-network.service systemd.mask=dev-ttyAMA0.device systemd.mask=sys-subsystem-net-devices-usb0.device systemd.mask=NetworkManager.service systemd.mask=NetworkManager-wait-online.service systemd.mask=ModemManager.service systemd.mask=bluetooth.service systemd.mask=iwd.service systemd.mask=wpa_supplicant.service systemd.mask=avahi-daemon.service",
+    "-drive",
+    "if=none,id=hd0,file=/home/archlinux/Projects/omarchy-a4-vm/disks/omarchy-a4-root-a4.raw,format=raw,readonly=off",
+    "-device",
+    "virtio-blk-device,drive=hd0,bus=virtio-mmio-bus.0",
+    "-device",
+    "virtio-keyboard-device,bus=virtio-mmio-bus.1",
+    "-device",
+    "virtio-mouse-device,bus=virtio-mmio-bus.2",
+    "-display",
+    "none",
+    "-monitor",
+    "none",
+    "-serial",
+    "file:/home/archlinux/Projects/omarchy-a4-vm/logs/a4-m10-recovery-boot14-20261231-234809.log",
+    "-qmp",
+    "unix:/tmp/a4-recovery-clean.qmp,server,nowait"
+  ]
+}

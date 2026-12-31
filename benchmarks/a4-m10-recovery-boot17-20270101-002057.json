@@ -1,0 +1,88 @@
+{
+  "name": "recovery-boot17-clean",
+  "append": "earlycon=s5l,0x82500000 console=ttySAC0,115200 rdinit=/init root=/dev/vda rw rootwait panic=-1 loglevel=7 systemd.mask=omarchy-powerd.service systemd.mask=serial-getty@ttyGS0.service systemd.mask=serial-getty@ttyAMA0.service systemd.mask=dev-zram0.swap systemd.mask=systemd-zram-setup@zram0.service systemd.mask=orchard-usb-network.service systemd.mask=dev-ttyAMA0.device systemd.mask=sys-subsystem-net-devices-usb0.device systemd.mask=NetworkManager.service systemd.mask=NetworkManager-wait-online.service systemd.mask=ModemManager.service systemd.mask=bluetooth.service systemd.mask=iwd.service systemd.mask=wpa_supplicant.service systemd.mask=avahi-daemon.service",
+  "log": "/home/archlinux/Projects/omarchy-a4-vm/logs/a4-m10-recovery-boot17-20270101-002057.log",
+  "qmp_socket": "/tmp/a4-recovery17.qmp",
+  "disk": "/home/archlinux/Projects/omarchy-a4-vm/disks/omarchy-a4-root-a4.raw",
+  "start_iso": "2027-01-01T00:20:57.191665+05:30",
+  "end_iso": "2027-01-01T00:28:08.296138+05:30",
+  "wall_seconds": 431.104,
+  "exit_code": 0,
+  "timed_out": false,
+  "login_seen": true,
+  "shutdown_requested": true,
+  "shutdown_clean_markers": false,
+  "markers": {
+    "init_start": {
+      "host_seconds": 6.354036092758179,
+      "kernel_seconds": 4.41,
+      "line": "[    4.410000] Run /init as init process"
+    },
+    "multi_user": {
+      "host_seconds": 127.36321067810059,
+      "kernel_seconds": null,
+      "line": "[  OK  ] Reached target Multi-User System."
+    },
+    "graphical": {
+      "host_seconds": 127.36321067810059,
+      "kernel_seconds": null,
+      "line": "[  OK  ] Reached target Graphical Interface."
+    },
+    "login_prompt_wait_exceeded": {
+      "host_seconds": 188.88953804969788,
+      "note": "graphical reached but no login prompt; proceeding with clean shutdown"
+    },
+    "shutdown_requested": {
+      "host_seconds": 188.93994402885437
+    },
+    "shutdown_ctrl_alt_del": {
+      "host_seconds": 250.41617918014526
+    },
+    "shutdown_powerdown_retry": {
+      "host_seconds": 340.65079855918884
+    },
+    "shutdown_timeout": {
+      "host_seconds": 430.8877110481262
+    }
+  },
+  "host": {
+    "sample_count": 211,
+    "qemu_cpu_seconds": 455.7,
+    "qemu_cpu_pct_avg": 105.71,
+    "qemu_rss_kb_min": 108928,
+    "qemu_rss_kb_max": 1161148,
+    "qemu_rss_kb_mean": 689898.0,
+    "host_load1_min": 1.4833984375,
+    "host_load1_max": 4.47607421875,
+    "host_load1_mean": 2.145
+  },
+  "cmd": [
+    "/home/archlinux/Projects/omarchy-a4-vm/build-qemu-ios/qemu-system-arm",
+    "-M",
+    "iPhone-4",
+    "-kernel",
+    "/home/archlinux/Projects/omarchy-a4-vm/kernel/build-linux-a4/arch/arm/boot/zImage",
+    "-dtb",
+    "/home/archlinux/Projects/omarchy-a4-vm/kernel/dts/s5l8930-apple-n90.qemu-ios-min.dtb",
+    "-initrd",
+    "/home/archlinux/Projects/omarchy-a4-vm/kernel/initramfs-a4-rootfs.cpio.gz",
+    "-append",
+    "earlycon=s5l,0x82500000 console=ttySAC0,115200 rdinit=/init root=/dev/vda rw rootwait panic=-1 loglevel=7 systemd.mask=omarchy-powerd.service systemd.mask=serial-getty@ttyGS0.service systemd.mask=serial-getty@ttyAMA0.service systemd.mask=dev-zram0.swap systemd.mask=systemd-zram-setup@zram0.service systemd.mask=orchard-usb-network.service systemd.mask=dev-ttyAMA0.device systemd.mask=sys-subsystem-net-devices-usb0.device systemd.mask=NetworkManager.service systemd.mask=NetworkManager-wait-online.service systemd.mask=ModemManager.service systemd.mask=bluetooth.service systemd.mask=iwd.service systemd.mask=wpa_supplicant.service systemd.mask=avahi-daemon.service",
+    "-drive",
+    "if=none,id=hd0,file=/home/archlinux/Projects/omarchy-a4-vm/disks/omarchy-a4-root-a4.raw,format=raw,readonly=off",
+    "-device",
+    "virtio-blk-device,drive=hd0,bus=virtio-mmio-bus.0",
+    "-device",
+    "virtio-keyboard-device,bus=virtio-mmio-bus.1",
+    "-device",
+    "virtio-mouse-device,bus=virtio-mmio-bus.2",
+    "-display",
+    "none",
+    "-monitor",
+    "none",
+    "-serial",
+    "file:/home/archlinux/Projects/omarchy-a4-vm/logs/a4-m10-recovery-boot17-20270101-002057.log",
+    "-qmp",
+    "unix:/tmp/a4-recovery17.qmp,server,nowait"
+  ]
+}

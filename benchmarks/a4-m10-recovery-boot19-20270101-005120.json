@@ -1,0 +1,99 @@
+{
+  "name": "recovery-boot19-serial",
+  "append": "earlycon=s5l,0x82500000 console=ttySAC0,115200 rdinit=/init root=/dev/vda rw rootwait panic=-1 loglevel=7 systemd.mask=omarchy-powerd.service systemd.mask=serial-getty@ttyGS0.service systemd.mask=serial-getty@ttyAMA0.service systemd.mask=dev-zram0.swap systemd.mask=systemd-zram-setup@zram0.service systemd.mask=orchard-usb-network.service systemd.mask=dev-ttyAMA0.device systemd.mask=sys-subsystem-net-devices-usb0.device systemd.mask=NetworkManager.service systemd.mask=NetworkManager-wait-online.service systemd.mask=ModemManager.service systemd.mask=bluetooth.service systemd.mask=iwd.service systemd.mask=wpa_supplicant.service systemd.mask=avahi-daemon.service",
+  "log": "/home/archlinux/Projects/omarchy-a4-vm/logs/a4-m10-recovery-boot19-20270101-005120.log",
+  "qmp_socket": "/tmp/a4-recovery19.qmp",
+  "disk": "/home/archlinux/Projects/omarchy-a4-vm/disks/omarchy-a4-root-a4.raw",
+  "start_iso": "2027-01-01T00:51:20.136353+05:30",
+  "end_iso": "2027-01-01T00:58:25.860254+05:30",
+  "wall_seconds": 425.724,
+  "exit_code": 0,
+  "timed_out": false,
+  "login_seen": true,
+  "shutdown_requested": true,
+  "shutdown_clean_markers": false,
+  "markers": {
+    "init_start": {
+      "host_seconds": 6.35358190536499,
+      "kernel_seconds": 4.47,
+      "line": "[    4.470000] Run /init as init process"
+    },
+    "multi_user": {
+      "host_seconds": 121.20775079727173,
+      "kernel_seconds": null,
+      "line": "[  OK  ] Reached target Multi-User System."
+    },
+    "graphical": {
+      "host_seconds": 123.25823903083801,
+      "kernel_seconds": null,
+      "line": "[  OK  ] Reached target Graphical Interface."
+    },
+    "login_prompt_wait_exceeded": {
+      "host_seconds": 184.78341221809387,
+      "note": "graphical reached but no login prompt; proceeding with clean shutdown"
+    },
+    "shutdown_requested": {
+      "host_seconds": 184.83376932144165
+    },
+    "shutdown_serial_sent": {
+      "host_seconds": 184.83392810821533
+    },
+    "shutdown_qmp_powerdown": {
+      "host_seconds": 184.83425068855286
+    },
+    "login_prompt": {
+      "host_seconds": 186.8343186378479,
+      "kernel_seconds": null,
+      "line": "omarchy-a login:"
+    },
+    "shutdown_ctrl_alt_del": {
+      "host_seconds": 246.30943298339844
+    },
+    "shutdown_powerdown_retry": {
+      "host_seconds": 336.552206993103
+    },
+    "shutdown_timeout": {
+      "host_seconds": 425.64117670059204
+    }
+  },
+  "host": {
+    "sample_count": 206,
+    "qemu_cpu_seconds": 452.09,
+    "qemu_cpu_pct_avg": 106.19,
+    "qemu_rss_kb_min": 109364,
+    "qemu_rss_kb_max": 1186668,
+    "qemu_rss_kb_mean": 705498.8,
+    "host_load1_min": 1.34228515625,
+    "host_load1_max": 3.3740234375,
+    "host_load1_mean": 1.78
+  },
+  "cmd": [
+    "/home/archlinux/Projects/omarchy-a4-vm/build-qemu-ios/qemu-system-arm",
+    "-M",
+    "iPhone-4",
+    "-kernel",
+    "/home/archlinux/Projects/omarchy-a4-vm/kernel/build-linux-a4/arch/arm/boot/zImage",
+    "-dtb",
+    "/home/archlinux/Projects/omarchy-a4-vm/kernel/dts/s5l8930-apple-n90.qemu-ios-min.dtb",
+    "-initrd",
+    "/home/archlinux/Projects/omarchy-a4-vm/kernel/initramfs-a4-rootfs.cpio.gz",
+    "-append",
+    "earlycon=s5l,0x82500000 console=ttySAC0,115200 rdinit=/init root=/dev/vda rw rootwait panic=-1 loglevel=7 systemd.mask=omarchy-powerd.service systemd.mask=serial-getty@ttyGS0.service systemd.mask=serial-getty@ttyAMA0.service systemd.mask=dev-zram0.swap systemd.mask=systemd-zram-setup@zram0.service systemd.mask=orchard-usb-network.service systemd.mask=dev-ttyAMA0.device systemd.mask=sys-subsystem-net-devices-usb0.device systemd.mask=NetworkManager.service systemd.mask=NetworkManager-wait-online.service systemd.mask=ModemManager.service systemd.mask=bluetooth.service systemd.mask=iwd.service systemd.mask=wpa_supplicant.service systemd.mask=avahi-daemon.service",
+    "-drive",
+    "if=none,id=hd0,file=/home/archlinux/Projects/omarchy-a4-vm/disks/omarchy-a4-root-a4.raw,format=raw,readonly=off",
+    "-device",
+    "virtio-blk-device,drive=hd0,bus=virtio-mmio-bus.0",
+    "-device",
+    "virtio-keyboard-device,bus=virtio-mmio-bus.1",
+    "-device",
+    "virtio-mouse-device,bus=virtio-mmio-bus.2",
+    "-display",
+    "none",
+    "-monitor",
+    "none",
+    "-serial",
+    "unix:/tmp/a4-recovery19.qmp.serial,server,nowait",
+    "-qmp",
+    "unix:/tmp/a4-recovery19.qmp,server,nowait"
+  ]
+}

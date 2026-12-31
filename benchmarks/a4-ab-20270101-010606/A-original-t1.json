@@ -1,0 +1,95 @@
+{
+  "name": "A-original-t1",
+  "append": "earlycon=s5l,0x82500000 console=ttySAC0,115200 rdinit=/init root=/dev/vda rw rootwait panic=-1 loglevel=7 systemd.mask=omarchy-powerd.service systemd.mask=serial-getty@ttyGS0.service systemd.mask=serial-getty@ttyAMA0.service systemd.mask=dev-zram0.swap systemd.mask=systemd-zram-setup@zram0.service systemd.mask=orchard-usb-network.service systemd.mask=dev-ttyAMA0.device systemd.mask=sys-subsystem-net-devices-usb0.device",
+  "log": "/home/archlinux/Projects/omarchy-a4-vm/logs/a4-m10-ab-A-original-t1-20270101-010606.log",
+  "qmp_socket": "/tmp/a4-ab-A-original-t1.qmp",
+  "disk": "/home/archlinux/Projects/omarchy-a4-vm/disks/omarchy-a4-root-a4.raw",
+  "start_iso": "2027-01-01T01:26:07.524140+05:30",
+  "end_iso": "2027-01-01T01:33:31.381723+05:30",
+  "wall_seconds": 443.857,
+  "exit_code": 0,
+  "timed_out": false,
+  "login_seen": true,
+  "shutdown_requested": true,
+  "shutdown_clean_markers": false,
+  "markers": {
+    "init_start": {
+      "host_seconds": 6.354546070098877,
+      "kernel_seconds": 4.14,
+      "line": "[    4.140000] Run /init as init process"
+    },
+    "multi_user": {
+      "host_seconds": 145.82168412208557,
+      "kernel_seconds": null,
+      "line": "[  OK  ] Reached target Multi-User System."
+    },
+    "graphical": {
+      "host_seconds": 145.82168412208557,
+      "kernel_seconds": null,
+      "line": "[  OK  ] Reached target Graphical Interface."
+    },
+    "login_prompt": {
+      "host_seconds": 201.19443655014038,
+      "kernel_seconds": null,
+      "line": "omarchy-a login: [  198.260000] systemd-journald[99]: File /var/log/journal/77f7e97c10634522bd018bc08fe085b3/user-1000.journal corrupted or uncleanly shut down, renaming and replacing: Device or resource busy"
+    },
+    "shutdown_requested": {
+      "host_seconds": 201.24661660194397
+    },
+    "shutdown_serial_sent": {
+      "host_seconds": 201.247008562088
+    },
+    "shutdown_qmp_powerdown": {
+      "host_seconds": 201.24745392799377
+    },
+    "shutdown_ctrl_alt_del": {
+      "host_seconds": 262.71738266944885
+    },
+    "shutdown_powerdown_retry": {
+      "host_seconds": 352.9536871910095
+    },
+    "shutdown_timeout": {
+      "host_seconds": 443.19044756889343
+    }
+  },
+  "host": {
+    "sample_count": 217,
+    "qemu_cpu_seconds": 470.01,
+    "qemu_cpu_pct_avg": 105.89,
+    "qemu_rss_kb_min": 111428,
+    "qemu_rss_kb_max": 1028792,
+    "qemu_rss_kb_mean": 683375.8,
+    "host_load1_min": 1.35302734375,
+    "host_load1_max": 6.51904296875,
+    "host_load1_mean": 3.014
+  },
+  "cmd": [
+    "/home/archlinux/Projects/omarchy-a4-vm/build-qemu-ios/qemu-system-arm",
+    "-M",
+    "iPhone-4",
+    "-kernel",
+    "/home/archlinux/Projects/omarchy-a4-vm/kernel/build-linux-a4/arch/arm/boot/zImage",
+    "-dtb",
+    "/home/archlinux/Projects/omarchy-a4-vm/kernel/dts/s5l8930-apple-n90.qemu-ios-min.dtb",
+    "-initrd",
+    "/home/archlinux/Projects/omarchy-a4-vm/kernel/initramfs-a4-rootfs.cpio.gz",
+    "-append",
+    "earlycon=s5l,0x82500000 console=ttySAC0,115200 rdinit=/init root=/dev/vda rw rootwait panic=-1 loglevel=7 systemd.mask=omarchy-powerd.service systemd.mask=serial-getty@ttyGS0.service systemd.mask=serial-getty@ttyAMA0.service systemd.mask=dev-zram0.swap systemd.mask=systemd-zram-setup@zram0.service systemd.mask=orchard-usb-network.service systemd.mask=dev-ttyAMA0.device systemd.mask=sys-subsystem-net-devices-usb0.device",
+    "-drive",
+    "if=none,id=hd0,file=/home/archlinux/Projects/omarchy-a4-vm/disks/omarchy-a4-root-a4.raw,format=raw,readonly=off",
+    "-device",
+    "virtio-blk-device,drive=hd0,bus=virtio-mmio-bus.0",
+    "-device",
+    "virtio-keyboard-device,bus=virtio-mmio-bus.1",
+    "-device",
+    "virtio-mouse-device,bus=virtio-mmio-bus.2",
+    "-display",
+    "none",
+    "-monitor",
+    "none",
+    "-serial",
+    "unix:/tmp/a4-ab-A-original-t1.qmp.serial,server,nowait",
+    "-qmp",
+    "unix:/tmp/a4-ab-A-original-t1.qmp,server,nowait"
+  ]
+}

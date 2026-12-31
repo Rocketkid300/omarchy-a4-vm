@@ -34,9 +34,9 @@
 
 ## M10 (performance)
 - [x] Baseline boot timing extraction from existing A4 logs (`scripts/measure-a4-boot.py`, `benchmarks/a4-boot-timings-2026-12-31.{md,json}`).
-- [~] Evidence-backed optimization A/B: network-service masks added to `scripts/run-a4-rootfs.sh` (matches graphical-3); boot11 reached login ~3m11s vs boot9 ~7m01s (1 sample each, noisy; repeat needed).
+- [x] Controlled 3x3 A/B measured (`benchmarks/a4-ab-20270101-010606/report.md`): B-network-masked graphical median 125.31s vs A-original 145.12s (~13.7% faster), login 143.77s vs 188.19s (~23.6% faster), n=3 each, same kernel/DTB/initrd/disk. Caveat: no clean guest shutdown in any trial (shutdown-timeout/QMP quit); wall_s polluted.
 - [x] Repeatable host-side wall-clock/CPU/RAM measurement wrapper for A4 boots (`scripts/bench-a4-boot-run.py`, `scripts/bench-a4-boot-ab.sh`).
-- [~] Controlled 3x3 clean-shutdown A/B benchmark in progress (real `-M iPhone-4`, identical kernel/DTB/initrd/disk; only service-mask append differs).
+- [ ] Fix clean guest shutdown automation (ipad1 no QMP powerdown; serial poweroff unreliable; ctrl-alt-del hard-rebooted boot20).
 - [ ] Input responsiveness measurement.
 
 ## Housekeeping

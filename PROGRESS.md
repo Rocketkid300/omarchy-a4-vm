@@ -239,4 +239,8 @@ All results below are from the genuine qemu-ios `-M iPhone-4` machine (no `-M vi
 - Boot 18 (`logs/a4-m10-recovery-boot18-20270101-004337.log`) reached login prompt; harness serial-socket login (tablet/omarchy) worked but sudo command echo was garbled / did not execute; QEMU manually quit. Harness changed to `echo omarchy | sudo -S systemctl poweroff --no-wall`.
 - Boot 19 (`logs/a4-m10-recovery-boot19-20270101-005120.log`, `benchmarks/a4-m10-recovery-boot19-20270101-005120.json`) captured markers (init 4.47s/6.35s host, multi-user 121.21s, graphical 123.26s, login prompt 186.83s host) but serial password timing missed ("login timed out after 60 seconds"); no clean shutdown.
 - Boot 20 (`logs/a4-m10-recovery-boot20-20270101-005937.log`) reached login then rebooted hard (init appeared twice; no systemd-shutdown markers) after ctrl-alt-del fallback; not clean. Clean guest shutdown remains unsolved (ipad1 no QMP powerdown; virtio ctrl-alt-del not producing clean systemd shutdown; serial automation unreliable).
-- Controlled 3x3 A/B started (2027-01-01 01:06:07+05:30) with current harness; boot markers will be recorded, shutdown cleanliness recorded honestly per trial.
+- Controlled 3x3 A/B completed (`benchmarks/a4-ab-20270101-010606/`, 6/6 trials, one at a time, same kernel/DTB/initrd/disk):
+  - A-original graphical median 145.12s host (141.72-145.82), login 188.19s (180.68-201.19).
+  - B-network-masked graphical median 125.31s host (123.28-127.36), login 143.77s (141.73-143.77).
+  - Delta: B ~19.8s faster to graphical (~13.7%), ~44.4s faster to login (~23.6%); init identical (~4.1s kernel / ~6.4s host).
+  - No clean guest shutdown in any trial (all shutdown-timeout/QMP quit; `wall_s` polluted by 240s timeout). Small n=3, TCG/host-load noise, dirty-journal boots. See `benchmarks/a4-ab-20270101-010606/report.md`.

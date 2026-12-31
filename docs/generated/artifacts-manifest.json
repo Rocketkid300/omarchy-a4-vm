@@ -49,12 +49,188 @@
       "sha256": "26bfa49364d566dd23435fd5982d4b291972ad7f92cf68d24e1e2418a9a42af4"
     },
     {
+      "bytes": 0,
+      "first_boot_ts_s": null,
+      "last_boot_ts_s": null,
+      "lines": 0,
+      "path": "logs/a4-m10-ab-A-original-t1-20261231-234226.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 102403,
+      "first_boot_ts_s": 0.0,
+      "last_boot_ts_s": 50.79,
+      "lines": 2089,
+      "path": "logs/a4-m10-ab-A-original-t1-20270101-010606.log",
+      "sha256": "b85718393cbab37abbc604d1889841c5852f8ea4f852f52dca266bb5272f8812"
+    },
+    {
+      "bytes": 0,
+      "first_boot_ts_s": null,
+      "last_boot_ts_s": null,
+      "lines": 0,
+      "path": "logs/a4-m10-ab-A-original-t2-20261231-234226.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 101350,
+      "first_boot_ts_s": 0.0,
+      "last_boot_ts_s": 50.62,
+      "lines": 2060,
+      "path": "logs/a4-m10-ab-A-original-t2-20270101-010606.log",
+      "sha256": "0dece8527fffee68505536efe0896b19faa669487984f9d6f7aaef150e31f9f9"
+    },
+    {
+      "bytes": 0,
+      "first_boot_ts_s": null,
+      "last_boot_ts_s": null,
+      "lines": 0,
+      "path": "logs/a4-m10-ab-A-original-t3-20261231-234226.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 99852,
+      "first_boot_ts_s": 0.0,
+      "last_boot_ts_s": 51.19,
+      "lines": 2028,
+      "path": "logs/a4-m10-ab-A-original-t3-20270101-010606.log",
+      "sha256": "6a48818a08553c1f68d5e2331e43856d1fc4cb1959e06e952478a0533864dd08"
+    },
+    {
+      "bytes": 62470,
+      "first_boot_ts_s": 0.0,
+      "last_boot_ts_s": 76.89,
+      "lines": 1354,
+      "path": "logs/a4-m10-ab-B-network-masked-t1-20261231-234226.log",
+      "sha256": "22cadde057caca92e52596a7077e0091c564f525bc224410b057264cc26393e6"
+    },
+    {
+      "bytes": 93458,
+      "first_boot_ts_s": 0.0,
+      "last_boot_ts_s": 53.35,
+      "lines": 1828,
+      "path": "logs/a4-m10-ab-B-network-masked-t1-20270101-010606.log",
+      "sha256": "b574337c96e5841a31900b4594d816c2773c19c73ed316e6f81a4c5270474d41"
+    },
+    {
+      "bytes": 0,
+      "first_boot_ts_s": null,
+      "last_boot_ts_s": null,
+      "lines": 0,
+      "path": "logs/a4-m10-ab-B-network-masked-t2-20261231-234226.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 93769,
+      "first_boot_ts_s": 0.0,
+      "last_boot_ts_s": 51.36,
+      "lines": 1839,
+      "path": "logs/a4-m10-ab-B-network-masked-t2-20270101-010606.log",
+      "sha256": "6f6bbfa6647131d1a9b4ab754960b1e9ce1b0cbb75de3138fb9fe81cfe5131c1"
+    },
+    {
+      "bytes": 0,
+      "first_boot_ts_s": null,
+      "last_boot_ts_s": null,
+      "lines": 0,
+      "path": "logs/a4-m10-ab-B-network-masked-t3-20261231-234226.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 94616,
+      "first_boot_ts_s": 0.0,
+      "last_boot_ts_s": 50.35,
+      "lines": 1856,
+      "path": "logs/a4-m10-ab-B-network-masked-t3-20270101-010606.log",
+      "sha256": "19c6e023db8373848457dd700d06108002e9164f1f1319949e944acb52c121d6"
+    },
+    {
       "bytes": 44889,
       "first_boot_ts_s": 0.0,
       "last_boot_ts_s": 56.52,
       "lines": 895,
       "path": "logs/a4-m10-boot11-netmasks-20261231-182940.log",
       "sha256": "1483473381dd1581865981dd2117aa8e9a65326d6ed0bb58681cf8064c602a92"
+    },
+    {
+      "bytes": 72642,
+      "first_boot_ts_s": 0.0,
+      "last_boot_ts_s": 377.06,
+      "lines": 1608,
+      "path": "logs/a4-m10-recovery-boot12-20261231-231029.log",
+      "sha256": "3d80d3b0fb162a967ba13166a901e58a1fb8ab20cd56ef148abfcc0b61d632aa"
+    },
+    {
+      "bytes": 62324,
+      "first_boot_ts_s": 0.0,
+      "last_boot_ts_s": 75.28,
+      "lines": 1357,
+      "path": "logs/a4-m10-recovery-boot13-20261231-232646.log",
+      "sha256": "b9fe2c0b0054f53ddd3f29442c730e93260edac23adf36841afa43fbdcdbdd0a"
+    },
+    {
+      "bytes": 63686,
+      "first_boot_ts_s": 0.0,
+      "last_boot_ts_s": 261.96,
+      "lines": 1382,
+      "path": "logs/a4-m10-recovery-boot14-20261231-234809.log",
+      "sha256": "c34c1fdc3a005f4fff21449f8d7f79244f00af16015a845f3eed5ffc0d190dbb"
+    },
+    {
+      "bytes": 45340,
+      "first_boot_ts_s": 0.0,
+      "last_boot_ts_s": 47.14,
+      "lines": 903,
+      "path": "logs/a4-m10-recovery-boot15-20270101-000814.log",
+      "sha256": "6a22f459fcae7d747d4f480dfcc294ce76ca48b86f030dc86d7cabb9afc679bf"
+    },
+    {
+      "bytes": 41677,
+      "first_boot_ts_s": 0.0,
+      "last_boot_ts_s": 46.74,
+      "lines": 819,
+      "path": "logs/a4-m10-recovery-boot16-20270101-001832.log",
+      "sha256": "e7739852d89add4b63f376f3a1ba3b1344030733152a5a14b92771870da624af"
+    },
+    {
+      "bytes": 45025,
+      "first_boot_ts_s": 0.0,
+      "last_boot_ts_s": 46.07,
+      "lines": 894,
+      "path": "logs/a4-m10-recovery-boot17-20270101-002057.log",
+      "sha256": "59a7104b9beee65646e306a0810df32cff1fb4119ae4c13bed0cb7f2eea01c94"
+    },
+    {
+      "bytes": 45134,
+      "first_boot_ts_s": 0.0,
+      "last_boot_ts_s": 45.23,
+      "lines": 893,
+      "path": "logs/a4-m10-recovery-boot18-20270101-004337.log",
+      "sha256": "7a7cbf63a3754e9cc326ded3f152fa6324fb334c476df69321a0cec57bc0acc7"
+    },
+    {
+      "bytes": 45190,
+      "first_boot_ts_s": 0.0,
+      "last_boot_ts_s": 45.25,
+      "lines": 892,
+      "path": "logs/a4-m10-recovery-boot19-20270101-005120.log",
+      "sha256": "1430d46edebef85ae7a8a24c822a925ddde8b8648fe2cea9e3701e4843322af3"
+    },
+    {
+      "bytes": 90557,
+      "first_boot_ts_s": 0.0,
+      "last_boot_ts_s": 49.41,
+      "lines": 1773,
+      "path": "logs/a4-m10-recovery-boot20-20270101-005937.log",
+      "sha256": "fb0d5fa88e7acf3191dae17049f4a28764c2d05ad2698dfd674628a0e9f2e722"
+    },
+    {
+      "bytes": 31323,
+      "first_boot_ts_s": 14.9,
+      "last_boot_ts_s": 47.09,
+      "lines": 710,
+      "path": "logs/a4-m10-shutdown-test-20270101-002850.log",
+      "sha256": "9ba4f23c261f812cfda5f4162c669bfaadee33e90836313b9cd8f7ee18ba99e1"
     },
     {
       "bytes": 1389,
