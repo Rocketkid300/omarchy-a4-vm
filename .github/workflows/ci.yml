@@ -40,7 +40,7 @@ jobs:
 
       - name: Python syntax
         run: |
-          python3 -m py_compile scripts/vmctl.py scripts/blocks-to-raw.py scripts/artifact-manifest.py scripts/measure-a4-boot.py tests/test_artifact_manifest.py
+          python3 -m py_compile scripts/vmctl.py scripts/blocks-to-raw.py scripts/artifact-manifest.py scripts/measure-a4-boot.py scripts/bench-a4-boot-run.py tests/test_artifact_manifest.py
 
       - name: Artifact manifest determinism + tests
         run: |
