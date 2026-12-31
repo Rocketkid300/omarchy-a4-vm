@@ -216,7 +216,8 @@ All results below are from the genuine qemu-ios `-M iPhone-4` machine (no `-M vi
 ### M10 baseline (started)
 - Added `scripts/measure-a4-boot.py` (log-only, read-only) and baseline artifacts `benchmarks/a4-boot-timings-2026-12-31.{md,json,txt}`.
 - Boot-8 journal deltas (kernel_start=39.100s): D-Bus 148.334s (+109.234s), graphical target 178.097s (+138.997s), greetd session 182.794s (+143.694s), seatd client 253.223s (+214.123s), foot 875.850s (+836.750s). Boot-9 serial shows slower early boot (init 14.380s vs 5.630s boot-8) and NetworkManager start job visible for minutes before graphical target.
-- No host CPU/RAM/input-latency numbers yet; no A/B optimization run yet.
+- A/B (2026-12-31): added NetworkManager/ModemManager/bluetooth/iwd/wpa_supplicant/avahi-daemon masks to `scripts/run-a4-rootfs.sh` default append (no A4 network; matches graphical-3 mask set). Boot-11 (`logs/a4-m10-boot11-netmasks-20261231-182940.log`) reached login prompt ~3m11s wall clock (init 4.390s) vs boot-9 ~7m01s (init 14.380s). One sample each; TCG/host-load variance is large — repeat needed. Boot-11 was SIGTERM-killed after measurement (not clean guest shutdown; ext4 journal recovery expected).
+- No host CPU/RAM/input-latency numbers yet.
 
 ### Still open
 - Native S5L8930 display/NAND/USB/touch drivers; network inside A4 guest.

@@ -40,6 +40,22 @@
 - power_off                   1088.590s  [ 1088.590000] systemd-shutdown[1]: Powering off.
 - login_prompt                        ?  omarchy-a login: [  202.090000] systemd-journald[99]: File /var/log/journal/77f7e97c10634522bd018bc08fe085b3/user-1000.journal corrupted or 
 
+## logs/a4-omarchy-graphical-8-journal.txt (75024 bytes)
+- kernel_start                  39.100s  [   39.099730] omarchy-a kernel: Linux version 6.17.0-rc1+ (archlinux@archlinux) (clang version 23.1.4, LLD 23.1.7) #3 SMP PREEMPT Wed Dec 3
+- simpledrm_fb                  40.314s  [   40.313775] omarchy-a kernel: [drm] Initialized simpledrm 1.0.0 for 4f700000.framebuffer on minor 0
+- virtio_blk_vda                40.764s  [   40.764486] omarchy-a kernel: virtio_blk virtio0: [vda] 25165824 512-byte logical blocks (12.9 GB/12.0 GiB)
+- init_exec                     41.249s  [   41.248915] omarchy-a kernel: Run /init as init process
+- systemd_userspace             41.354s  [   41.353938] omarchy-a systemd[1]: systemd 263-1-arch running in system mode (+PAM +AUDIT -SELINUX +APPARMOR -IMA +IPE +SMACK +SECCOMP +GN
+- dbus_started                 148.334s  [  148.334095] omarchy-a systemd[1]: Started D-Bus System Message Bus.
+- greetd_started               177.359s  [  177.358649] omarchy-a systemd[1]: Started Greeter daemon.
+- login_prompts                177.967s  [  177.966741] omarchy-a systemd[1]: Reached target Login Prompts.
+- multi_user                   178.027s  [  178.026764] omarchy-a systemd[1]: Reached target Multi-User System.
+- graphical_target             178.097s  [  178.096959] omarchy-a systemd[1]: Reached target Graphical Interface.
+- session_opened               182.794s  [  182.793667] omarchy-a greetd[209]: pam_unix(greetd-autologin:session): session opened for user tablet(uid=1000) by (uid=0)
+- seatd_client                 253.223s  [  253.223403] omarchy-a seatd[174]: 00:01:29.889 [INFO] [seatd/seat.c:584] Opened client 1 on seat0
+- foot_started                 875.850s  [  875.850018] omarchy-a systemd[216]: Started app-foot-0cfd3d3e.scope.
+- poweroff_requested          1055.484s  [ 1055.483889] omarchy-a systemd-logind[178]: poweroff requested from client PID 2079 ('systemctl') (unit user@1000.service)...
+
 ## logs/a4-m9-persist-boot9-20261231-112549.log (102438 bytes)
 - kernel_start                   0.000s  [    0.000000] Linux version 6.17.0-rc1+ (archlinux@archlinux) (clang version 23.1.4, LLD 23.1.7) #3 SMP PREEMPT Wed Dec 30 22:35:22 IST 202
 - simpledrm_fb                   8.500s  [    8.500000] [drm] Initialized simpledrm 1.0.0 for 4f700000.framebuffer on minor 0
@@ -54,6 +70,19 @@
 - filesystems_unmounted       1099.720s  [ 1099.720000] systemd-shutdown[1]: All filesystems unmounted.
 - power_off                   1101.620s  [ 1101.620000] systemd-shutdown[1]: Rebooting.
 - login_prompt                        ?  omarchy-a login:          Stopping Session c1 of User tablet...
+
+## logs/a4-m10-boot11-netmasks-20261231-182940.log (44889 bytes)
+- kernel_start                   0.000s  [    0.000000] Linux version 6.17.0-rc1+ (archlinux@archlinux) (clang version 23.1.4, LLD 23.1.7) #3 SMP PREEMPT Wed Dec 30 22:35:22 IST 202
+- simpledrm_fb                   2.390s  [    2.390000] [drm] Initialized simpledrm 1.0.0 for 4f700000.framebuffer on minor 0
+- virtio_blk_vda                 3.420s  [    3.420000] virtio_blk virtio0: [vda] 25165824 512-byte logical blocks (12.9 GB/12.0 GiB)
+- init_exec                      4.390s  [    4.390000] Run /init as init process
+- systemd_userspace                   ?  +q6E616D65[!p104[?7h[   14.600000] systemd[1]: systemd 263-1-arch running in system mode (+PAM +AUDIT -SELINUX +APPARMOR -IMA +IPE +SMACK 
+- dbus_started                        ?  [  OK  ] Started D-Bus System Message Bus.
+- greetd_started                      ?  [  OK  ] Started Greeter daemon.
+- login_prompts                       ?  [  OK  ] Reached target Login Prompts.
+- multi_user                          ?  [  OK  ] Reached target Multi-User System.
+- graphical_target                    ?  [  OK  ] Reached target Graphical Interface.
+- login_prompt                        ?  omarchy-a login:
 
 ## logs/a4-m9-persist-boot10-proof-20261231-112549.log (13382 bytes)
 - kernel_start                   0.000s  [    0.000000] Linux version 6.17.0-rc1+ (archlinux@archlinux) (clang version 23.1.4, LLD 23.1.7) #3 SMP PREEMPT Wed Dec 30 22:35:22 IST 202

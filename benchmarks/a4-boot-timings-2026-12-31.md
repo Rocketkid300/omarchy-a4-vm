@@ -53,3 +53,21 @@ Measured 2026-12-31 from existing logs. No new QEMU runs for this record except 
 - CPU/RAM usage (`/proc`, `time`, `ps`) during boot.
 - Input responsiveness latency.
 - A/B comparisons after any optimization.
+
+## A/B: network-service masks (boot 11, 2026-12-31)
+
+**Change:** added `systemd.mask=NetworkManager.service NetworkManager-wait-online.service ModemManager.service bluetooth.service iwd.service wpa_supplicant.service avahi-daemon.service` to `scripts/run-a4-rootfs.sh` default append (A4 has no network hardware; graphical-3 already masked these).
+
+**Boot 11:** `logs/a4-m10-boot11-netmasks-20261231-182940.log` (44889 bytes), started 2026-12-31T18:29:40+05:30, login prompt observed 18:32:51+05:30 (~3m11s wall clock, process start to login prompt). QEMU terminated by SIGTERM after measurement (not a clean guest shutdown) — ext4 journal recovery expected.
+
+| Marker (serial) | Boot 9 (before) | Boot 11 (after) |
+|---|---:|---:|
+| kernel start | 0.000s | 0.000s |
+| simpledrm fb | 8.500s | 2.390s |
+| virtio-blk vda | 11.210s | 3.420s |
+| Run /init | 14.380s | 4.390s |
+| graphical target | reached (ANSI, no timestamp) | reached (ANSI, no timestamp) |
+| login prompt | reached | reached |
+| wall clock to login prompt | ~7m01s | ~3m11s |
+
+**Caveats:** one sample each; TCG + host-load noise; boot9/boot11 early-kernel variance is large (14.4s vs 4.4s init) so wall-clock delta is not attributable to NetworkManager masks alone. The mask is still justified by boot9 evidence (NetworkManager job ran for minutes) and matches graphical-3's proven mask set. A clean repeat is needed for confidence.

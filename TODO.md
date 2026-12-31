@@ -34,9 +34,9 @@
 
 ## M10 (performance)
 - [x] Baseline boot timing extraction from existing A4 logs (`scripts/measure-a4-boot.py`, `benchmarks/a4-boot-timings-2026-12-31.{md,json}`).
+- [~] Evidence-backed optimization A/B: network-service masks added to `scripts/run-a4-rootfs.sh` (matches graphical-3); boot11 reached login ~3m11s vs boot9 ~7m01s (1 sample each, noisy; repeat needed).
 - [ ] Repeatable host-side wall-clock/CPU/RAM measurement wrapper for A4 boots.
 - [ ] Input responsiveness measurement.
-- [ ] Identify and test one evidence-backed optimization (A/B).
 
 ## Housekeeping
 - [x] Keep PROGRESS.md / TODO.md / DECISIONS.md updated at each milestone; build logs in `build-logs/`, logs in `logs/`.

@@ -49,6 +49,14 @@
       "sha256": "26bfa49364d566dd23435fd5982d4b291972ad7f92cf68d24e1e2418a9a42af4"
     },
     {
+      "bytes": 44889,
+      "first_boot_ts_s": 0.0,
+      "last_boot_ts_s": 56.52,
+      "lines": 895,
+      "path": "logs/a4-m10-boot11-netmasks-20261231-182940.log",
+      "sha256": "1483473381dd1581865981dd2117aa8e9a65326d6ed0bb58681cf8064c602a92"
+    },
+    {
       "bytes": 1389,
       "first_boot_ts_s": null,
       "last_boot_ts_s": null,

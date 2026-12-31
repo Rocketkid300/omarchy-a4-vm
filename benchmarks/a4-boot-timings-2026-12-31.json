@@ -276,6 +276,56 @@
     }
   },
   {
+    "log": "logs/a4-m10-boot11-netmasks-20261231-182940.log",
+    "bytes": 44889,
+    "markers": {
+      "kernel_start": {
+        "seconds": 0.0,
+        "line": "[    0.000000] Linux version 6.17.0-rc1+ (archlinux@archlinux) (clang version 23.1.4, LLD 23.1.7) #3 SMP PREEMPT Wed Dec 30 22:35:22 IST 2026"
+      },
+      "simpledrm_fb": {
+        "seconds": 2.39,
+        "line": "[    2.390000] [drm] Initialized simpledrm 1.0.0 for 4f700000.framebuffer on minor 0"
+      },
+      "virtio_blk_vda": {
+        "seconds": 3.42,
+        "line": "[    3.420000] virtio_blk virtio0: [vda] 25165824 512-byte logical blocks (12.9 GB/12.0 GiB)"
+      },
+      "init_exec": {
+        "seconds": 4.39,
+        "line": "[    4.390000] Run /init as init process"
+      },
+      "systemd_userspace": {
+        "seconds": null,
+        "line": "+q6E616D65\u001b[!p104\u001b[?7h[   14.600000] systemd[1]: systemd 263-1-arch running in system mode (+PAM +AUDIT -SELINUX +APPARMOR -IMA +IPE +SMACK +SECCOMP +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSET"
+      },
+      "dbus_started": {
+        "seconds": null,
+        "line": "[  OK  ] Started D-Bus System Message Bus."
+      },
+      "greetd_started": {
+        "seconds": null,
+        "line": "[  OK  ] Started Greeter daemon."
+      },
+      "login_prompts": {
+        "seconds": null,
+        "line": "[  OK  ] Reached target Login Prompts."
+      },
+      "multi_user": {
+        "seconds": null,
+        "line": "[  OK  ] Reached target Multi-User System."
+      },
+      "graphical_target": {
+        "seconds": null,
+        "line": "[  OK  ] Reached target Graphical Interface."
+      },
+      "login_prompt": {
+        "seconds": null,
+        "line": "omarchy-a login:"
+      }
+    }
+  },
+  {
     "log": "logs/a4-m9-persist-boot10-proof-20261231-112549.log",
     "bytes": 13382,
     "markers": {
