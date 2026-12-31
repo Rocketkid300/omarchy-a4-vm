@@ -127,6 +127,77 @@ def tail_new(path, pos):
 def clean_line(s: str) -> str:
     return ANSI_RE.sub('', s).replace('\r', '')
 
+
+class SerialTee:
+    """Connect to QEMU unix serial socket, tee output to log file, allow writes."""
+    def __init__(self, sock_path, log_path):
+        self.sock_path = sock_path
+        self.log_path = log_path
+        self.sock = None
+        self._stop = False
+        self._buf = b""
+        import threading
+        self._lock = threading.Lock()
+        self._thread = threading.Thread(target=self._run, daemon=True)
+
+    def start(self):
+        self._thread.start()
+
+    def _connect(self):
+        deadline = time.time() + 30
+        while time.time() < deadline and not self._stop:
+            if os.path.exists(self.sock_path):
+                try:
+                    s = socket.socket(socket.AF_UNIX)
+                    s.settimeout(1)
+                    s.connect(self.sock_path)
+                    return s
+                except Exception:
+                    pass
+            time.sleep(0.2)
+        return None
+
+    def _run(self):
+        s = self._connect()
+        if s is None:
+            return
+        self.sock = s
+        with open(self.log_path, "ab") as f:
+            while not self._stop:
+                try:
+                    s.settimeout(0.5)
+                    d = s.recv(4096)
+                    if not d:
+                        break
+                    f.write(d); f.flush()
+                    with self._lock:
+                        self._buf += d
+                        if len(self._buf) > 65536:
+                            self._buf = self._buf[-65536:]
+                except socket.timeout:
+                    continue
+                except Exception:
+                    break
+
+    def send(self, data: bytes):
+        if self.sock:
+            try:
+                self.sock.sendall(data)
+            except Exception:
+                pass
+
+    def tail_text(self):
+        with self._lock:
+            return self._buf.decode(errors="replace")
+
+    def stop(self):
+        self._stop = True
+        try:
+            if self.sock:
+                self.sock.close()
+        except Exception:
+            pass
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", required=True)
@@ -166,6 +237,8 @@ def main():
     if compat.exists():
         env["LD_LIBRARY_PATH"] = str(compat.parent) + (":"+env["LD_LIBRARY_PATH"] if env.get("LD_LIBRARY_PATH") else "")
 
+    serial_sock = qmp_path + ".serial"
+    if os.path.exists(serial_sock): os.unlink(serial_sock)
     cmd = [str(qemu), "-M","iPhone-4",
         "-kernel",str(kernel),"-dtb",str(dtb),"-initrd",str(initrd),"-append",args.append,
         "-drive",f"if=none,id=hd0,file={disk},format=raw,readonly=off",
@@ -173,12 +246,14 @@ def main():
         "-device","virtio-keyboard-device,bus=virtio-mmio-bus.1",
         "-device","virtio-mouse-device,bus=virtio-mmio-bus.2",
         "-display","none","-monitor","none",
-        "-serial",f"file:{log}",
+        "-serial",f"unix:{serial_sock},server,nowait",
         "-qmp",f"unix:{qmp_path},server,nowait"]
     host_before = sample_proc(os.getpid()) # placeholder; real sampling after spawn
     t_start = time.time()
     t_start_iso = datetime.now(timezone.utc).astimezone().isoformat()
     proc = subprocess.Popen(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    serial_tee = SerialTee(serial_sock, str(log))
+    serial_tee.start()
     samples = []
     markers = {}
     log_pos = 0
@@ -229,11 +304,31 @@ def main():
                     boot_reached = True
             if not login_seen and boot_reached:
                 login_seen = True
-                # request clean shutdown via QMP system_powerdown
                 shutdown_requested = time.time()
+                markers["shutdown_requested"] = {"host_seconds": shutdown_requested - t_start}
+                # Try clean guest shutdown via serial console login (tablet/omarchy).
+                try:
+                    def _serial_poweroff():
+                        time.sleep(2)
+                        serial_tee.send(b'\r')
+                        time.sleep(2)
+                        serial_tee.send(b'tablet\r')
+                        time.sleep(4)
+                        serial_tee.send(b'omarchy\r')
+                        time.sleep(6)
+                        serial_tee.send(b'sudo systemctl poweroff\r')
+                        time.sleep(3)
+                        serial_tee.send(b'omarchy\r')
+                        time.sleep(2)
+                    import threading as _th
+                    _th.Thread(target=_serial_poweroff, daemon=True).start()
+                    markers["shutdown_serial_sent"] = {"host_seconds": time.time() - t_start}
+                except Exception as e:
+                    markers["shutdown_serial_error"] = {"error": str(e), "host_seconds": time.time()-t_start}
+                # Also request QMP powerdown as fallback (may be no-op on iPhone-4).
                 try:
                     qmp_cmd(qmp, "system_powerdown")
-                    markers["shutdown_requested"] = {"host_seconds": shutdown_requested - t_start}
+                    markers["shutdown_qmp_powerdown"] = {"host_seconds": time.time() - t_start}
                 except Exception as e:
                     markers["shutdown_request_error"] = {"error": str(e), "host_seconds": time.time()-t_start}
             if login_seen and ("shutdown_filesystems" in markers or "shutdown_halted" in markers):
@@ -283,6 +378,9 @@ def main():
     finally:
         try:
             if qmp: qmp.close()
+        except Exception: pass
+        try:
+            serial_tee.stop()
         except Exception: pass
     try:
         proc.wait(timeout=30)

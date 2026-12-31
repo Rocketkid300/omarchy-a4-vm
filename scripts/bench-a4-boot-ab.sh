@@ -5,7 +5,8 @@ cd "$PROJ"
 TS="$(date +%Y%m%d-%H%M%S)"
 OUTDIR="benchmarks/a4-ab-${TS}"
 mkdir -p "$OUTDIR"
-QMP_BASE="/tmp/a4-ab.qmp"
+
+DISK="disks/omarchy-a4-root-a4.raw"
 
 APPEND_A="earlycon=s5l,0x82500000 console=ttySAC0,115200 rdinit=/init root=/dev/vda rw rootwait panic=-1 loglevel=7 systemd.mask=omarchy-powerd.service systemd.mask=serial-getty@ttyGS0.service systemd.mask=serial-getty@ttyAMA0.service systemd.mask=dev-zram0.swap systemd.mask=systemd-zram-setup@zram0.service systemd.mask=orchard-usb-network.service systemd.mask=dev-ttyAMA0.device systemd.mask=sys-subsystem-net-devices-usb0.device"
 APPEND_B="earlycon=s5l,0x82500000 console=ttySAC0,115200 rdinit=/init root=/dev/vda rw rootwait panic=-1 loglevel=7 systemd.mask=omarchy-powerd.service systemd.mask=serial-getty@ttyGS0.service systemd.mask=serial-getty@ttyAMA0.service systemd.mask=dev-zram0.swap systemd.mask=systemd-zram-setup@zram0.service systemd.mask=orchard-usb-network.service systemd.mask=dev-ttyAMA0.device systemd.mask=sys-subsystem-net-devices-usb0.device systemd.mask=NetworkManager.service systemd.mask=NetworkManager-wait-online.service systemd.mask=ModemManager.service systemd.mask=bluetooth.service systemd.mask=iwd.service systemd.mask=wpa_supplicant.service systemd.mask=avahi-daemon.service"
@@ -16,6 +17,15 @@ run_trial() {
   local res="$OUTDIR/${name}-t${trial}.json"
   local qmp="/tmp/a4-ab-${name}-t${trial}.qmp"
   rm -f "$qmp"
+  # safety: never run two QEMUs on the same disk
+  if pgrep -f qemu-system-arm >/dev/null 2>&1; then
+    echo "ERROR: qemu-system-arm already running; refusing to start $name t$trial" >&2
+    return 1
+  fi
+  if command -v fuser >/dev/null 2>&1 && fuser "$DISK" >/dev/null 2>&1; then
+    echo "ERROR: $DISK is in use; refusing to start $name t$trial" >&2
+    return 1
+  fi
   echo "=== TRIAL $name t$trial $(date -Iseconds) ==="
   if python3 scripts/bench-a4-boot-run.py \
     --name "${name}-t${trial}" \
@@ -24,12 +34,12 @@ run_trial() {
     --qmp "$qmp" \
     --result "$res" \
     --timeout 900 \
-    --shutdown-timeout 180; then
+    --shutdown-timeout 240; then
     echo "=== DONE $name t$trial $(date -Iseconds) ==="
   else
     echo "=== FAIL $name t$trial $(date -Iseconds) ===" >&2
   fi
-  sleep 10
+  sleep 15
 }
 
 # B first (current/faster), then A. Interleave? no - keep configs grouped but record host load.
