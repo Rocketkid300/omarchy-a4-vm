@@ -195,6 +195,18 @@ def main():
             if proc.poll() is not None:
                 break
             samples.append(sample_proc(proc.pid))
+            # drain QMP events to avoid socket buffer blocking
+            try:
+                qmp.settimeout(0.05)
+                while True:
+                    try:
+                        d = qmp.recv(4096)
+                        if not d:
+                            break
+                    except Exception:
+                        break
+            except Exception:
+                pass
             # read new log bytes
             try:
                 log_pos, chunk = tail_new(log, log_pos)
