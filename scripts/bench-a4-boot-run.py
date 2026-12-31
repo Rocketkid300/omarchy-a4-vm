@@ -195,10 +195,10 @@ def main():
             if proc.poll() is not None:
                 break
             samples.append(sample_proc(proc.pid))
-            # drain QMP events to avoid socket buffer blocking
+            # drain QMP events to avoid socket buffer blocking (bounded)
             try:
                 qmp.settimeout(0.05)
-                while True:
+                for _ in range(20):
                     try:
                         d = qmp.recv(4096)
                         if not d:
