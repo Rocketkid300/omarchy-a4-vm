@@ -33,6 +33,22 @@
       "sha256": "1e03aeeeee11da3bdc4482953646d297870f31cab768958fb0e04063e218d9cd"
     },
     {
+      "bytes": 14740,
+      "first_boot_ts_s": 0.0,
+      "last_boot_ts_s": 13.71,
+      "lines": 238,
+      "path": "logs/a4-input-devices-probe.log",
+      "sha256": "ba1f2e0048bd8658287708e90c948f366b0f5938fd7b9f71d39f53e21b7e0e44"
+    },
+    {
+      "bytes": 14414,
+      "first_boot_ts_s": 0.0,
+      "last_boot_ts_s": 24.52,
+      "lines": 231,
+      "path": "logs/a4-input-events-probe.log",
+      "sha256": "26bfa49364d566dd23435fd5982d4b291972ad7f92cf68d24e1e2418a9a42af4"
+    },
+    {
       "bytes": 1389,
       "first_boot_ts_s": null,
       "last_boot_ts_s": null,
@@ -199,6 +215,22 @@
       "lines": 661,
       "path": "logs/a4-omarchy-graphical-5.log",
       "sha256": "ffedfb39648e9ac7d61e833eee6954e28edfeef1a4de254ffd83a51eef12307e"
+    },
+    {
+      "bytes": 75024,
+      "first_boot_ts_s": 39.051082,
+      "last_boot_ts_s": 1085.358583,
+      "lines": 796,
+      "path": "logs/a4-omarchy-graphical-8-journal.txt",
+      "sha256": "fe00ffea8024c9cdb536ce4e2cf0d3ef109fbb6c967ea61ac470623fbbdfab92"
+    },
+    {
+      "bytes": 64165,
+      "first_boot_ts_s": 0.0,
+      "last_boot_ts_s": 1088.6,
+      "lines": 1389,
+      "path": "logs/a4-omarchy-graphical-8.log",
+      "sha256": "690c39ba33947f3c398c09b87155d4f83a2add9f860dbe244ef5198a3a765da1"
     },
     {
       "bytes": 859,
