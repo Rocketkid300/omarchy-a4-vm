@@ -1,0 +1,304 @@
+[
+  {
+    "log": "logs/a4-serial-1.log",
+    "bytes": 13890,
+    "markers": {
+      "kernel_start": {
+        "seconds": 0.0,
+        "line": "[    0.000000] Linux version 6.17.0-rc1+ (archlinux@archlinux) (clang version 23.1.4, LLD 23.1.7) #1 SMP PREEMPT Wed Dec 30 14:44:39 IST 2026"
+      },
+      "init_exec": {
+        "seconds": 5.42,
+        "line": "[    5.420000] Run /init as init process"
+      }
+    }
+  },
+  {
+    "log": "logs/a4-omarchy-3.log",
+    "bytes": 54971,
+    "markers": {
+      "kernel_start": {
+        "seconds": 0.0,
+        "line": "[    0.000000] Linux version 6.17.0-rc1+ (archlinux@archlinux) (clang version 23.1.4, LLD 23.1.7) #2 SMP PREEMPT Wed Dec 30 15:07:59 IST 2026"
+      },
+      "simpledrm_fb": {
+        "seconds": 3.37,
+        "line": "[    3.370000] [drm] Initialized simpledrm 1.0.0 for 4f700000.framebuffer on minor 0"
+      },
+      "virtio_blk_vda": {
+        "seconds": 4.3,
+        "line": "[    4.300000] virtio_blk virtio0: [vda] 25165824 512-byte logical blocks (12.9 GB/12.0 GiB)"
+      },
+      "init_exec": {
+        "seconds": 5.34,
+        "line": "[    5.340000] Run /init as init process"
+      },
+      "systemd_userspace": {
+        "seconds": null,
+        "line": "+q6E616D65\u001b[!p104\u001b[?7h[   10.920000] systemd[1]: systemd 263-1-arch running in system mode (+PAM +AUDIT -SELINUX +APPARMOR -IMA +IPE +SMACK +SECCOMP +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSET"
+      },
+      "dbus_started": {
+        "seconds": null,
+        "line": "[  OK  ] Started D-Bus System Message Bus."
+      },
+      "login_prompts": {
+        "seconds": null,
+        "line": "[  OK  ] Reached target Login Prompts."
+      },
+      "multi_user": {
+        "seconds": null,
+        "line": "[  OK  ] Reached target Multi-User System."
+      },
+      "login_prompt": {
+        "seconds": null,
+        "line": "omarchy-a login:"
+      }
+    }
+  },
+  {
+    "log": "logs/a4-omarchy-graphical-3.log",
+    "bytes": 30573,
+    "markers": {
+      "kernel_start": {
+        "seconds": 0.0,
+        "line": "[    0.000000] Linux version 6.17.0-rc1+ (archlinux@archlinux) (clang version 23.1.4, LLD 23.1.7) #2 SMP PREEMPT Wed Dec 30 15:07:59 IST 2026"
+      },
+      "virtio_blk_vda": {
+        "seconds": 5.79,
+        "line": "[    5.790000] virtio_blk virtio0: [vda] 25165824 512-byte logical blocks (12.9 GB/12.0 GiB)"
+      },
+      "systemd_userspace": {
+        "seconds": null,
+        "line": "Welcome to Omarchy!"
+      },
+      "dbus_started": {
+        "seconds": null,
+        "line": "[  OK  ] Started D-Bus System Message Bus."
+      },
+      "greetd_started": {
+        "seconds": null,
+        "line": "[  OK  ] Started Greeter daemon."
+      },
+      "login_prompts": {
+        "seconds": null,
+        "line": "[  OK  ] Reached target Login Prompts."
+      },
+      "multi_user": {
+        "seconds": null,
+        "line": "[  OK  ] Reached target Multi-User System."
+      },
+      "graphical_target": {
+        "seconds": null,
+        "line": "[  OK  ] Reached target Graphical Interface."
+      },
+      "login_prompt": {
+        "seconds": null,
+        "line": "omarchy-a login:"
+      }
+    }
+  },
+  {
+    "log": "logs/a4-omarchy-graphical-8.log",
+    "bytes": 64165,
+    "markers": {
+      "kernel_start": {
+        "seconds": 0.0,
+        "line": "[    0.000000] Linux version 6.17.0-rc1+ (archlinux@archlinux) (clang version 23.1.4, LLD 23.1.7) #3 SMP PREEMPT Wed Dec 30 22:35:22 IST 2026"
+      },
+      "simpledrm_fb": {
+        "seconds": 3.97,
+        "line": "[    3.970000] [drm] Initialized simpledrm 1.0.0 for 4f700000.framebuffer on minor 0"
+      },
+      "virtio_blk_vda": {
+        "seconds": 4.74,
+        "line": "[    4.740000] virtio_blk virtio0: [vda] 25165824 512-byte logical blocks (12.9 GB/12.0 GiB)"
+      },
+      "init_exec": {
+        "seconds": 5.63,
+        "line": "[    5.630000] Run /init as init process"
+      },
+      "systemd_userspace": {
+        "seconds": null,
+        "line": "+q6E616D65\u001b[!p104\u001b[?7h[   10.390000] systemd[1]: systemd 263-1-arch running in system mode (+PAM +AUDIT -SELINUX +APPARMOR -IMA +IPE +SMACK +SECCOMP +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSET"
+      },
+      "dbus_started": {
+        "seconds": null,
+        "line": "[  OK  ] Started D-Bus System Message Bus."
+      },
+      "greetd_started": {
+        "seconds": null,
+        "line": "[  OK  ] Started Greeter daemon."
+      },
+      "login_prompts": {
+        "seconds": null,
+        "line": "[  OK  ] Reached target Login Prompts."
+      },
+      "multi_user": {
+        "seconds": null,
+        "line": "[  OK  ] Reached target Multi-User System."
+      },
+      "graphical_target": {
+        "seconds": null,
+        "line": "[  OK  ] Reached target Graphical Interface."
+      },
+      "login_prompt": {
+        "seconds": null,
+        "line": "omarchy-a login: [  202.090000] systemd-journald[99]: File /var/log/journal/77f7e97c10634522bd018bc08fe085b3/user-1000.journal corrupted or uncleanly shut down, renaming and replacing: Device or resource busy"
+      },
+      "filesystems_unmounted": {
+        "seconds": 1087.82,
+        "line": "[ 1087.820000] systemd-shutdown[1]: All filesystems unmounted."
+      },
+      "power_off": {
+        "seconds": 1088.59,
+        "line": "[ 1088.590000] systemd-shutdown[1]: Powering off."
+      }
+    }
+  },
+  {
+    "log": "logs/a4-omarchy-graphical-8-journal.txt",
+    "bytes": 75024,
+    "markers": {
+      "kernel_start": {
+        "seconds": 39.09973,
+        "line": "[   39.099730] omarchy-a kernel: Linux version 6.17.0-rc1+ (archlinux@archlinux) (clang version 23.1.4, LLD 23.1.7) #3 SMP PREEMPT Wed Dec 30 22:35:22 IST 2026"
+      },
+      "simpledrm_fb": {
+        "seconds": 40.313775,
+        "line": "[   40.313775] omarchy-a kernel: [drm] Initialized simpledrm 1.0.0 for 4f700000.framebuffer on minor 0"
+      },
+      "virtio_blk_vda": {
+        "seconds": 40.764486,
+        "line": "[   40.764486] omarchy-a kernel: virtio_blk virtio0: [vda] 25165824 512-byte logical blocks (12.9 GB/12.0 GiB)"
+      },
+      "init_exec": {
+        "seconds": 41.248915,
+        "line": "[   41.248915] omarchy-a kernel: Run /init as init process"
+      },
+      "systemd_userspace": {
+        "seconds": 41.353938,
+        "line": "[   41.353938] omarchy-a systemd[1]: systemd 263-1-arch running in system mode (+PAM +AUDIT -SELINUX +APPARMOR -IMA +IPE +SMACK +SECCOMP +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +"
+      },
+      "dbus_started": {
+        "seconds": 148.334095,
+        "line": "[  148.334095] omarchy-a systemd[1]: Started D-Bus System Message Bus."
+      },
+      "greetd_started": {
+        "seconds": 177.358649,
+        "line": "[  177.358649] omarchy-a systemd[1]: Started Greeter daemon."
+      },
+      "login_prompts": {
+        "seconds": 177.966741,
+        "line": "[  177.966741] omarchy-a systemd[1]: Reached target Login Prompts."
+      },
+      "multi_user": {
+        "seconds": 178.026764,
+        "line": "[  178.026764] omarchy-a systemd[1]: Reached target Multi-User System."
+      },
+      "graphical_target": {
+        "seconds": 178.096959,
+        "line": "[  178.096959] omarchy-a systemd[1]: Reached target Graphical Interface."
+      },
+      "session_opened": {
+        "seconds": 182.793667,
+        "line": "[  182.793667] omarchy-a greetd[209]: pam_unix(greetd-autologin:session): session opened for user tablet(uid=1000) by (uid=0)"
+      },
+      "seatd_client": {
+        "seconds": 253.223403,
+        "line": "[  253.223403] omarchy-a seatd[174]: 00:01:29.889 [INFO] [seatd/seat.c:584] Opened client 1 on seat0"
+      },
+      "foot_started": {
+        "seconds": 875.850018,
+        "line": "[  875.850018] omarchy-a systemd[216]: Started app-foot-0cfd3d3e.scope."
+      },
+      "poweroff_requested": {
+        "seconds": 1055.483889,
+        "line": "[ 1055.483889] omarchy-a systemd-logind[178]: poweroff requested from client PID 2079 ('systemctl') (unit user@1000.service)..."
+      }
+    }
+  },
+  {
+    "log": "logs/a4-m9-persist-boot9-20261231-112549.log",
+    "bytes": 102438,
+    "markers": {
+      "kernel_start": {
+        "seconds": 0.0,
+        "line": "[    0.000000] Linux version 6.17.0-rc1+ (archlinux@archlinux) (clang version 23.1.4, LLD 23.1.7) #3 SMP PREEMPT Wed Dec 30 22:35:22 IST 2026"
+      },
+      "simpledrm_fb": {
+        "seconds": 8.5,
+        "line": "[    8.500000] [drm] Initialized simpledrm 1.0.0 for 4f700000.framebuffer on minor 0"
+      },
+      "virtio_blk_vda": {
+        "seconds": 11.21,
+        "line": "[   11.210000] virtio_blk virtio0: [vda] 25165824 512-byte logical blocks (12.9 GB/12.0 GiB)"
+      },
+      "init_exec": {
+        "seconds": 14.38,
+        "line": "[   14.380000] Run /init as init process"
+      },
+      "systemd_userspace": {
+        "seconds": null,
+        "line": "+q6E616D65\u001b[!p104\u001b[?7h[   26.330000] systemd[1]: systemd 263-1-arch running in system mode (+PAM +AUDIT -SELINUX +APPARMOR -IMA +IPE +SMACK +SECCOMP +GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSET"
+      },
+      "dbus_started": {
+        "seconds": null,
+        "line": "[  OK  ] Started D-Bus System Message Bus."
+      },
+      "greetd_started": {
+        "seconds": null,
+        "line": "[  OK  ] Started Greeter daemon."
+      },
+      "login_prompts": {
+        "seconds": null,
+        "line": "[  OK  ] Reached target Login Prompts."
+      },
+      "multi_user": {
+        "seconds": null,
+        "line": "[  OK  ] Reached target Multi-User System."
+      },
+      "graphical_target": {
+        "seconds": null,
+        "line": "[  OK  ] Reached target Graphical Interface."
+      },
+      "login_prompt": {
+        "seconds": null,
+        "line": "omarchy-a login:          Stopping Session c1 of User tablet..."
+      },
+      "filesystems_unmounted": {
+        "seconds": 1099.72,
+        "line": "[ 1099.720000] systemd-shutdown[1]: All filesystems unmounted."
+      },
+      "power_off": {
+        "seconds": 1101.62,
+        "line": "[ 1101.620000] systemd-shutdown[1]: Rebooting."
+      }
+    }
+  },
+  {
+    "log": "logs/a4-m9-persist-boot10-proof-20261231-112549.log",
+    "bytes": 13382,
+    "markers": {
+      "kernel_start": {
+        "seconds": 0.0,
+        "line": "[    0.000000] Linux version 6.17.0-rc1+ (archlinux@archlinux) (clang version 23.1.4, LLD 23.1.7) #3 SMP PREEMPT Wed Dec 30 22:35:22 IST 2026"
+      },
+      "simpledrm_fb": {
+        "seconds": 2.65,
+        "line": "[    2.650000] [drm] Initialized simpledrm 1.0.0 for 4f700000.framebuffer on minor 0"
+      },
+      "virtio_blk_vda": {
+        "seconds": 3.48,
+        "line": "[    3.480000] virtio_blk virtio0: [vda] 25165824 512-byte logical blocks (12.9 GB/12.0 GiB)"
+      },
+      "init_exec": {
+        "seconds": 4.53,
+        "line": "[    4.530000] Run /init as init process"
+      },
+      "power_off": {
+        "seconds": 6.57,
+        "line": "[    6.570000] reboot: Power off not available: System halted instead"
+      }
+    }
+  }
+]

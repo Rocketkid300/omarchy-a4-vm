@@ -1,0 +1,63 @@
+
+## logs/a4-serial-1.log (13890 bytes)
+- kernel_start                   0.000s  [    0.000000] Linux version 6.17.0-rc1+ (archlinux@archlinux) (clang version 23.1.4, LLD 23.1.7) #1 SMP PREEMPT Wed Dec 30 14:44:39 IST 202
+- init_exec                      5.420s  [    5.420000] Run /init as init process
+
+## logs/a4-omarchy-3.log (54971 bytes)
+- kernel_start                   0.000s  [    0.000000] Linux version 6.17.0-rc1+ (archlinux@archlinux) (clang version 23.1.4, LLD 23.1.7) #2 SMP PREEMPT Wed Dec 30 15:07:59 IST 202
+- simpledrm_fb                   3.370s  [    3.370000] [drm] Initialized simpledrm 1.0.0 for 4f700000.framebuffer on minor 0
+- virtio_blk_vda                 4.300s  [    4.300000] virtio_blk virtio0: [vda] 25165824 512-byte logical blocks (12.9 GB/12.0 GiB)
+- init_exec                      5.340s  [    5.340000] Run /init as init process
+- systemd_userspace                   ?  +q6E616D65[!p104[?7h[   10.920000] systemd[1]: systemd 263-1-arch running in system mode (+PAM +AUDIT -SELINUX +APPARMOR -IMA +IPE +SMACK 
+- dbus_started                        ?  [  OK  ] Started D-Bus System Message Bus.
+- login_prompts                       ?  [  OK  ] Reached target Login Prompts.
+- multi_user                          ?  [  OK  ] Reached target Multi-User System.
+- login_prompt                        ?  omarchy-a login:
+
+## logs/a4-omarchy-graphical-3.log (30573 bytes)
+- kernel_start                   0.000s  [    0.000000] Linux version 6.17.0-rc1+ (archlinux@archlinux) (clang version 23.1.4, LLD 23.1.7) #2 SMP PREEMPT Wed Dec 30 15:07:59 IST 202
+- virtio_blk_vda                 5.790s  [    5.790000] virtio_blk virtio0: [vda] 25165824 512-byte logical blocks (12.9 GB/12.0 GiB)
+- systemd_userspace                   ?  Welcome to Omarchy!
+- dbus_started                        ?  [  OK  ] Started D-Bus System Message Bus.
+- greetd_started                      ?  [  OK  ] Started Greeter daemon.
+- login_prompts                       ?  [  OK  ] Reached target Login Prompts.
+- multi_user                          ?  [  OK  ] Reached target Multi-User System.
+- graphical_target                    ?  [  OK  ] Reached target Graphical Interface.
+- login_prompt                        ?  omarchy-a login:
+
+## logs/a4-omarchy-graphical-8.log (64165 bytes)
+- kernel_start                   0.000s  [    0.000000] Linux version 6.17.0-rc1+ (archlinux@archlinux) (clang version 23.1.4, LLD 23.1.7) #3 SMP PREEMPT Wed Dec 30 22:35:22 IST 202
+- simpledrm_fb                   3.970s  [    3.970000] [drm] Initialized simpledrm 1.0.0 for 4f700000.framebuffer on minor 0
+- virtio_blk_vda                 4.740s  [    4.740000] virtio_blk virtio0: [vda] 25165824 512-byte logical blocks (12.9 GB/12.0 GiB)
+- init_exec                      5.630s  [    5.630000] Run /init as init process
+- systemd_userspace                   ?  +q6E616D65[!p104[?7h[   10.390000] systemd[1]: systemd 263-1-arch running in system mode (+PAM +AUDIT -SELINUX +APPARMOR -IMA +IPE +SMACK 
+- dbus_started                        ?  [  OK  ] Started D-Bus System Message Bus.
+- greetd_started                      ?  [  OK  ] Started Greeter daemon.
+- login_prompts                       ?  [  OK  ] Reached target Login Prompts.
+- multi_user                          ?  [  OK  ] Reached target Multi-User System.
+- graphical_target                    ?  [  OK  ] Reached target Graphical Interface.
+- filesystems_unmounted       1087.820s  [ 1087.820000] systemd-shutdown[1]: All filesystems unmounted.
+- power_off                   1088.590s  [ 1088.590000] systemd-shutdown[1]: Powering off.
+- login_prompt                        ?  omarchy-a login: [  202.090000] systemd-journald[99]: File /var/log/journal/77f7e97c10634522bd018bc08fe085b3/user-1000.journal corrupted or 
+
+## logs/a4-m9-persist-boot9-20261231-112549.log (102438 bytes)
+- kernel_start                   0.000s  [    0.000000] Linux version 6.17.0-rc1+ (archlinux@archlinux) (clang version 23.1.4, LLD 23.1.7) #3 SMP PREEMPT Wed Dec 30 22:35:22 IST 202
+- simpledrm_fb                   8.500s  [    8.500000] [drm] Initialized simpledrm 1.0.0 for 4f700000.framebuffer on minor 0
+- virtio_blk_vda                11.210s  [   11.210000] virtio_blk virtio0: [vda] 25165824 512-byte logical blocks (12.9 GB/12.0 GiB)
+- init_exec                     14.380s  [   14.380000] Run /init as init process
+- systemd_userspace                   ?  +q6E616D65[!p104[?7h[   26.330000] systemd[1]: systemd 263-1-arch running in system mode (+PAM +AUDIT -SELINUX +APPARMOR -IMA +IPE +SMACK 
+- dbus_started                        ?  [  OK  ] Started D-Bus System Message Bus.
+- greetd_started                      ?  [  OK  ] Started Greeter daemon.
+- login_prompts                       ?  [  OK  ] Reached target Login Prompts.
+- multi_user                          ?  [  OK  ] Reached target Multi-User System.
+- graphical_target                    ?  [  OK  ] Reached target Graphical Interface.
+- filesystems_unmounted       1099.720s  [ 1099.720000] systemd-shutdown[1]: All filesystems unmounted.
+- power_off                   1101.620s  [ 1101.620000] systemd-shutdown[1]: Rebooting.
+- login_prompt                        ?  omarchy-a login:          Stopping Session c1 of User tablet...
+
+## logs/a4-m9-persist-boot10-proof-20261231-112549.log (13382 bytes)
+- kernel_start                   0.000s  [    0.000000] Linux version 6.17.0-rc1+ (archlinux@archlinux) (clang version 23.1.4, LLD 23.1.7) #3 SMP PREEMPT Wed Dec 30 22:35:22 IST 202
+- simpledrm_fb                   2.650s  [    2.650000] [drm] Initialized simpledrm 1.0.0 for 4f700000.framebuffer on minor 0
+- virtio_blk_vda                 3.480s  [    3.480000] virtio_blk virtio0: [vda] 25165824 512-byte logical blocks (12.9 GB/12.0 GiB)
+- init_exec                      4.530s  [    4.530000] Run /init as init process
+- power_off                      6.570s  [    6.570000] reboot: Power off not available: System halted instead

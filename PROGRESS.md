@@ -213,9 +213,14 @@ All results below are from the genuine qemu-ios `-M iPhone-4` machine (no `-M vi
 - Fresh inside-guest proof (boot 10): same `-M iPhone-4` machine/QEMU/kernel/DTB/disk, busybox initramfs (`/tmp/a4-proof-initramfs.cpio.gz`, not in repo) mounted `/dev/vda` read-only and read the file from inside guest. Evidence: `logs/a4-m9-persist-boot10-proof-20261231-112549.log` — `MOUNT_OK`, `PROOF_FILE_EXISTS=yes`, `ls -la /mnt/home/tablet/a4-desktop-proof.txt` → `-rw-r--r-- 1 1000 1000 0 Dec 30 2026 /mnt/home/tablet/a4-desktop-proof.txt`, `PROOF_SIZE_BYTES=0`, `UMOUNT_DONE`, `Power off not available: System halted instead`.
 - No backup files touched; root disk not deleted/recreated/resized/manually modified.
 
+### M10 baseline (started)
+- Added `scripts/measure-a4-boot.py` (log-only, read-only) and baseline artifacts `benchmarks/a4-boot-timings-2026-12-31.{md,json,txt}`.
+- Boot-8 journal deltas (kernel_start=39.100s): D-Bus 148.334s (+109.234s), graphical target 178.097s (+138.997s), greetd session 182.794s (+143.694s), seatd client 253.223s (+214.123s), foot 875.850s (+836.750s). Boot-9 serial shows slower early boot (init 14.380s vs 5.630s boot-8) and NetworkManager start job visible for minutes before graphical target.
+- No host CPU/RAM/input-latency numbers yet; no A/B optimization run yet.
+
 ### Still open
 - Native S5L8930 display/NAND/USB/touch drivers; network inside A4 guest.
-- M10 measured performance; M11 fresh-clone E2E automation.
+- M10 optimization + host-side metrics; M11 fresh-clone E2E automation.
 
 ### Website
 - Deployed commit `3533512` (Pages + CI green): hero is the centered `A4 LAB`

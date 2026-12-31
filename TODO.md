@@ -32,8 +32,13 @@
 - [ ] Integrate boot-chain research (limera1n + openiBoot + archeYR apple-n90) into `docs/04-iphone4-roadmap.md` with risks and step-by-step safe procedure (no device touched now).
 - [ ] Keep issue OrchardLinux/orchard#927 status updated in docs.
 
+## M10 (performance)
+- [x] Baseline boot timing extraction from existing A4 logs (`scripts/measure-a4-boot.py`, `benchmarks/a4-boot-timings-2026-12-31.{md,json}`).
+- [ ] Repeatable host-side wall-clock/CPU/RAM measurement wrapper for A4 boots.
+- [ ] Input responsiveness measurement.
+- [ ] Identify and test one evidence-backed optimization (A/B).
+
 ## Housekeeping
 - [x] Keep PROGRESS.md / TODO.md / DECISIONS.md updated at each milestone; build logs in `build-logs/`, logs in `logs/`.
 - [x] Update README / CURRENT_STATE / ROADMAP / gallery / errata to match verified M8/M9 A4 desktop evidence.
-- [ ] M10 measured A4 benchmarks (boot/CPU/RAM/graphics), raw runs recorded.
 - [ ] M11 fresh-clone end-to-end boot verified; release notes/tag for verified milestones.
