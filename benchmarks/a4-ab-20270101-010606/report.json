@@ -1,0 +1,239 @@
+{
+  "date": "2027-01-01",
+  "benchmark": "a4-m10-ab-20270101-010606",
+  "rows": [
+    {
+      "name": "A-original-t1",
+      "config": "A-original",
+      "wall_s": 443.857,
+      "init_kern_s": 4.14,
+      "init_host_s": 6.354546070098877,
+      "multi_user_host_s": 145.82168412208557,
+      "graphical_host_s": 145.82168412208557,
+      "login_prompt_host_s": 201.19443655014038,
+      "shutdown_requested_host_s": 201.24661660194397,
+      "shutdown_clean": false,
+      "qemu_cpu_pct": 105.89,
+      "rss_max_kb": 1028792,
+      "rss_mean_kb": 683375.8,
+      "load1_mean": 3.014,
+      "load1_max": 6.51904296875,
+      "log": "a4-m10-ab-A-original-t1-20270101-010606.log"
+    },
+    {
+      "name": "A-original-t2",
+      "config": "A-original",
+      "wall_s": 430.316,
+      "init_kern_s": 4.05,
+      "init_host_s": 9.766919374465942,
+      "multi_user_host_s": 145.1224389076233,
+      "graphical_host_s": 145.1224389076233,
+      "login_prompt_host_s": 188.18794870376587,
+      "shutdown_requested_host_s": 188.23831963539124,
+      "shutdown_clean": false,
+      "qemu_cpu_pct": 105.9,
+      "rss_max_kb": 998176,
+      "rss_mean_kb": 673406.9,
+      "load1_mean": 3.211,
+      "load1_max": 5.6162109375,
+      "log": "a4-m10-ab-A-original-t2-20270101-010606.log"
+    },
+    {
+      "name": "A-original-t3",
+      "config": "A-original",
+      "wall_s": 421.761,
+      "init_kern_s": 4.22,
+      "init_host_s": 6.353323459625244,
+      "multi_user_host_s": 141.72170662879944,
+      "graphical_host_s": 141.72170662879944,
+      "login_prompt_host_s": 180.6842794418335,
+      "shutdown_requested_host_s": 180.7347273826599,
+      "shutdown_clean": false,
+      "qemu_cpu_pct": 106.72,
+      "rss_max_kb": 999928,
+      "rss_mean_kb": 676183.2,
+      "load1_mean": 2.952,
+      "load1_max": 5.61962890625,
+      "log": "a4-m10-ab-A-original-t3-20270101-010606.log"
+    },
+    {
+      "name": "B-network-masked-t1",
+      "config": "B-network-masked",
+      "wall_s": 383.931,
+      "init_kern_s": 4.11,
+      "init_host_s": 6.358405351638794,
+      "multi_user_host_s": 123.2754487991333,
+      "graphical_host_s": 123.2754487991333,
+      "login_prompt_host_s": 141.73073196411133,
+      "shutdown_requested_host_s": 141.781147480011,
+      "shutdown_clean": false,
+      "qemu_cpu_pct": 106.12,
+      "rss_max_kb": 906760,
+      "rss_mean_kb": 631401.0,
+      "load1_mean": 2.483,
+      "load1_max": 5.3173828125,
+      "log": "a4-m10-ab-B-network-masked-t1-20270101-010606.log"
+    },
+    {
+      "name": "B-network-masked-t2",
+      "config": "B-network-masked",
+      "wall_s": 384.83,
+      "init_kern_s": 4.12,
+      "init_host_s": 6.360440492630005,
+      "multi_user_host_s": 127.35832476615906,
+      "graphical_host_s": 127.35832476615906,
+      "login_prompt_host_s": 143.7661623954773,
+      "shutdown_requested_host_s": 143.81653547286987,
+      "shutdown_clean": false,
+      "qemu_cpu_pct": 106.24,
+      "rss_max_kb": 889608,
+      "rss_mean_kb": 628210.5,
+      "load1_mean": 2.418,
+      "load1_max": 4.044921875,
+      "log": "a4-m10-ab-B-network-masked-t2-20270101-010606.log"
+    },
+    {
+      "name": "B-network-masked-t3",
+      "config": "B-network-masked",
+      "wall_s": 385.676,
+      "init_kern_s": 4.22,
+      "init_host_s": 6.356433868408203,
+      "multi_user_host_s": 125.31017470359802,
+      "graphical_host_s": 125.31017470359802,
+      "login_prompt_host_s": 143.77202439308167,
+      "shutdown_requested_host_s": 143.82296752929688,
+      "shutdown_clean": false,
+      "qemu_cpu_pct": 106.02,
+      "rss_max_kb": 897368,
+      "rss_mean_kb": 621440.3,
+      "load1_mean": 1.896,
+      "load1_max": 2.44921875,
+      "log": "a4-m10-ab-B-network-masked-t3-20270101-010606.log"
+    }
+  ],
+  "summary": {
+    "A-original": {
+      "init_host_s": {
+        "median": 6.355,
+        "min": 6.353,
+        "max": 9.767,
+        "n": 3
+      },
+      "multi_user_host_s": {
+        "median": 145.122,
+        "min": 141.722,
+        "max": 145.822,
+        "n": 3
+      },
+      "graphical_host_s": {
+        "median": 145.122,
+        "min": 141.722,
+        "max": 145.822,
+        "n": 3
+      },
+      "login_prompt_host_s": {
+        "median": 188.188,
+        "min": 180.684,
+        "max": 201.194,
+        "n": 3
+      },
+      "wall_s": {
+        "median": 430.316,
+        "min": 421.761,
+        "max": 443.857,
+        "n": 3
+      },
+      "qemu_cpu_pct": {
+        "median": 105.9,
+        "min": 105.89,
+        "max": 106.72,
+        "n": 3
+      },
+      "rss_max_kb": {
+        "median": 999928,
+        "min": 998176,
+        "max": 1028792,
+        "n": 3
+      },
+      "load1_mean": {
+        "median": 3.014,
+        "min": 2.952,
+        "max": 3.211,
+        "n": 3
+      }
+    },
+    "B-network-masked": {
+      "init_host_s": {
+        "median": 6.358,
+        "min": 6.356,
+        "max": 6.36,
+        "n": 3
+      },
+      "multi_user_host_s": {
+        "median": 125.31,
+        "min": 123.275,
+        "max": 127.358,
+        "n": 3
+      },
+      "graphical_host_s": {
+        "median": 125.31,
+        "min": 123.275,
+        "max": 127.358,
+        "n": 3
+      },
+      "login_prompt_host_s": {
+        "median": 143.766,
+        "min": 141.731,
+        "max": 143.772,
+        "n": 3
+      },
+      "wall_s": {
+        "median": 384.83,
+        "min": 383.931,
+        "max": 385.676,
+        "n": 3
+      },
+      "qemu_cpu_pct": {
+        "median": 106.12,
+        "min": 106.02,
+        "max": 106.24,
+        "n": 3
+      },
+      "rss_max_kb": {
+        "median": 897368,
+        "min": 889608,
+        "max": 906760,
+        "n": 3
+      },
+      "load1_mean": {
+        "median": 2.418,
+        "min": 1.896,
+        "max": 2.483,
+        "n": 3
+      }
+    }
+  },
+  "method": {
+    "machine": "qemu-ios -M iPhone-4 (S5L8930 / Apple A4 emulation)",
+    "kernel": "archeYR/linux apple-n90 6.17.0-rc1+ (same build)",
+    "dtb": "kernel/dts/s5l8930-apple-n90.qemu-ios-min.dtb (same)",
+    "initrd": "kernel/initramfs-a4-rootfs.cpio.gz (same)",
+    "disk": "disks/omarchy-a4-root-a4.raw (same image; journal recovery occurred on dirty boots)",
+    "harness": "scripts/bench-a4-boot-run.py (serial-socket tee, QMP shutdown attempts, host sampling 2s)",
+    "configs": {
+      "A-original": "default append without network-service masks",
+      "B-network-masked": "A + systemd.mask=NetworkManager.service/NetworkManager-wait-online.service/ModemManager.service/bluetooth.service/iwd.service/wpa_supplicant.service/avahi-daemon.service"
+    },
+    "trials": 3,
+    "order": "B then A (3 each), one at a time",
+    "shutdown": "No clean guest shutdown observed in any trial (ipad1 has no QMP system_powerdown wiring; ctrl-alt-del/serial poweroff not effective). Harness recorded markers then quit QEMU after 240s shutdown timeout. wall_s is therefore dominated by shutdown-timeout and is NOT a boot-time metric."
+  },
+  "limits": [
+    "n=3 per config (small sample)",
+    "No clean guest shutdown in any trial; wall_s includes 240s shutdown-timeout overhead",
+    "Disk had dirty ext4 journal from prior unclean runs; journal recovery overhead may affect early boot",
+    "multi-user and graphical markers share same host poll timestamp (serial lines had no kernel timestamps)",
+    "Host load varied (load1 mean 1.9-3.2); single host, TCG only",
+    "Not a measure of physical iPhone 4 hardware"
+  ]
+}
