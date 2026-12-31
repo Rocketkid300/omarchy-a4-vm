@@ -235,3 +235,4 @@ All results below are from the genuine qemu-ios `-M iPhone-4` machine (no `-M vi
   lockup (`ch-*`), header carries Bring-up Guide, GitHub, search (220 px with
   magnifier at `left: 10px`), and the working theme toggle; mobile shows the
   dedicated magnifier opening the full-screen Material search dialog.
+- Recovery boot 15 (`logs/a4-m10-recovery-boot15-20270101-000814.log`) reached Multi-User + Graphical + Login Prompts (init 4.25s, ext4 5.74s, graphical queued 20.26s kernel). Harness did not auto-shutdown; manual QMP ctrl-alt-del was sent but I accidentally killed QEMU with `pkill -f` matching the QMP socket path (disk left dirty). Boot 16 aborted early (harness replaced). Boot 17 started with ANSI+graphical+QMP-drain harness fixes.
