@@ -9,6 +9,24 @@ dir=qemu-ios
 patches=patches/qemu/ipad1-linux-loader.patch
 notes=QEMU 11.0.5 fork with iPhone/iPad devices. Build with scripts/build-qemu-a4.sh.
 
+[qemu-ios-subproject-keycodemapdb]
+url=https://gitlab.com/qemu-project/keycodemapdb.git
+commit=f5772a62ec52591ff6870b7e8ef32482371f22c6
+dir=qemu-ios/subprojects/keycodemapdb
+notes=Required by qemu-ios --disable-download build.
+
+[qemu-ios-subproject-berkeley-softfloat-3]
+url=https://gitlab.com/qemu-project/berkeley-softfloat-3.git
+commit=b64af41c3276f97f0e181920400ee056b9c88037
+dir=qemu-ios/subprojects/berkeley-softfloat-3
+notes=Required by qemu-ios --disable-download build.
+
+[qemu-ios-subproject-berkeley-testfloat-3]
+url=https://gitlab.com/qemu-project/berkeley-testfloat-3.git
+commit=e7af9751d9f9fd3b47911f51a5cfd08af256a9ab
+dir=qemu-ios/subprojects/berkeley-testfloat-3
+notes=Required by qemu-ios --disable-download build.
+
 [linux-apple-n90]
 url=https://github.com/archeYR/linux.git
 commit=8e79d535d2068ae9b9475d2e6850a6edd67fad5b

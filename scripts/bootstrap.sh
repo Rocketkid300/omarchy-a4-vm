@@ -46,7 +46,17 @@ if [[ ! -d "$QEMU_DIR/subprojects/keycodemapdb/.git" && ! -f "$QEMU_DIR/subproje
   git clone https://gitlab.com/qemu-project/keycodemapdb.git "$QEMU_DIR/subprojects/keycodemapdb"
   git -C "$QEMU_DIR/subprojects/keycodemapdb" checkout f5772a62ec52591ff6870b7e8ef32482371f22c6
 fi
-# berkeley softfloat/testfloat are wrapped; meson may fetch them during setup when network is allowed.
+# berkeley softfloat/testfloat: wrapped by qemu; clone pinned revisions for --disable-download builds.
+if [[ ! -d "$QEMU_DIR/subprojects/berkeley-softfloat-3/.git" && ! -f "$QEMU_DIR/subprojects/berkeley-softfloat-3/meson.build" ]]; then
+  rm -rf "$QEMU_DIR/subprojects/berkeley-softfloat-3"
+  git clone https://gitlab.com/qemu-project/berkeley-softfloat-3.git "$QEMU_DIR/subprojects/berkeley-softfloat-3"
+  git -C "$QEMU_DIR/subprojects/berkeley-softfloat-3" checkout b64af41c3276f97f0e181920400ee056b9c88037
+fi
+if [[ ! -d "$QEMU_DIR/subprojects/berkeley-testfloat-3/.git" && ! -f "$QEMU_DIR/subprojects/berkeley-testfloat-3/meson.build" ]]; then
+  rm -rf "$QEMU_DIR/subprojects/berkeley-testfloat-3"
+  git clone https://gitlab.com/qemu-project/berkeley-testfloat-3.git "$QEMU_DIR/subprojects/berkeley-testfloat-3"
+  git -C "$QEMU_DIR/subprojects/berkeley-testfloat-3" checkout e7af9751d9f9fd3b47911f51a5cfd08af256a9ab
+fi
 
 echo "== kernel =="
 if [[ ! -d "$KERNEL_DIR/.git" ]]; then
