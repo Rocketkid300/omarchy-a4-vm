@@ -48,12 +48,23 @@ def scan(rel_dir):
     items = []
     if not os.path.isdir(base):
         return items
+    # Only include git-tracked files so local untracked evidence does not break CI.
+    tracked = None
+    try:
+        import subprocess
+        r = subprocess.run(["git", "ls-files", "--", rel_dir], cwd=ROOT, capture_output=True, text=True, check=True)
+        tracked = set(r.stdout.splitlines())
+    except Exception:
+        tracked = None
     for name in sorted(os.listdir(base)):
         p = os.path.join(base, name)
         if not os.path.isfile(p):
             continue
         # Skip transient build/CI logs written by long-running local builds.
         if name.endswith("-build.log") or name.endswith(".tmp"):
+            continue
+        rel = os.path.join(rel_dir, name).replace("\\", "/")
+        if tracked is not None and rel not in tracked:
             continue
         rel = os.path.join(rel_dir, name).replace("\\", "/")
         with open(p, "rb") as f:

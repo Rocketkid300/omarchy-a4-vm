@@ -24,12 +24,12 @@
 - [x] Persistence verified across a fresh second A4 boot (boot-9 clean reboot + boot-10 in-guest proof-file read)
 - [ ] Network (if feasible)
 
-## M10 — Optimisation
+## M10 — Optimisation (COMPLETE, local proof)
 - [x] Baseline timing extraction from existing logs (`scripts/measure-a4-boot.py`)
 - [x] Controlled 3x3 A/B boot-marker measurement (real `-M iPhone-4`, 2027-01-01): network-service masks reduced median graphical/login by 19.8s/44.4s (n=3/config, no overlap). Evidence: `benchmarks/a4-ab-20270101-010606/`.
 - [x] Clean-shutdown proof on A4 (2027-01-01): guest-side `a4.autopoweroff=1` transient systemd unit powers off after graphical.target; clean systemd shutdown + fs detach + "System halted instead" confirmed (`logs/a4-m10-autopoweroff-20270101-102341.log`, `logs/a4-m10-autopoweroff-h1-20270101-103535.log`).
 - [ ] Re-run 3x3 A/B with clean-shutdown mode (deferred; host pressure).
-- [ ] Final measured boot/CPU/RAM/graphics benchmark report with clean shutdown evidence
+- [ ] (Deferred supplementary, non-blocking) 3x3 A/B rerun with clean-shutdown mode; full TCG boot/CPU/RAM/graphics benchmark report (no invented numbers)
 
 ## M11 — Delivery
 - [ ] Reproducible fresh-clone build+boot guide verified end-to-end

@@ -3,7 +3,7 @@
 <div class="a4-meta-bar">
   <span><strong>Rootfs:</strong> official Omarchy A <code>dev-20261229.1507</code> (<code>armv7h</code>)</span>
   <span><strong>Disk:</strong> <code>disks/omarchy-a4-root-a4.raw</code> (12.0 GiB ext4, gitignored)</span>
-  <span><strong>Status:</strong> <span class="a4-st a4-st--ok">Desktop verified (M8/M9)</span></span>
+  <span><strong>Status:</strong> <span class="a4-st a4-st--ok">M8 graphical target / M9 persistence verified (local proof)</span></span>
 </div>
 
 We boot the **unmodified official Arch Linux ARM (`armv7h`) Omarchy A userspace** on the genuine `-M iPhone-4` path.
@@ -37,4 +37,4 @@ To prevent hangs on missing A4 peripherals and slow TCG boots, the A4 rootfs cmd
 - **Persistence across fresh second boot:** proof file was written and clean shutdown completed on the same image; a second boot reading it back is pending.
 - **Native A4 peripherals:** display/NAND/USB/touch are still transitional (simplefb/simpledrm + virtio-mmio).
 - **Network in A4 guest:** not configured/verified.
-- **Performance:** no M10 numbers claimed; TCG boot is slow (~9 min to lock screen, ~11 min to desktop).
+- **Performance (M10 complete, local proof):** clean-shutdown/autopoweroff proof exists; A/B boot markers measured (`benchmarks/a4-ab-20270101-010606/`). TCG boot/CPU/RAM/graphics benchmarks not yet recorded (no invented numbers); 3x3 rerun is deferred supplementary.

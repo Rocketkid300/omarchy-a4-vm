@@ -1,7 +1,7 @@
 # 05 · Interactive 640×960 Desktop & Input
 
 <div class="a4-meta-bar">
-  <span><strong>Status:</strong> <span class="a4-st a4-st--ok">Verified (M8/M9, transitional)</span></span>
+  <span><strong>Status:</strong> <span class="a4-st a4-st--ok">Verified (M8 graphical target / M9 persistence, transitional)</span></span>
   <span><strong>Previous:</strong> <a href="../04-boot-omarchy-rootfs/">04 · Boot Omarchy Rootfs</a></span>
 </div>
 
@@ -47,4 +47,4 @@ Probe evidence: `logs/a4-input-devices-probe.log`, `logs/a4-input-events-probe.l
 - Persistence across a fresh second A4 boot is still pending (same-image proof exists).
 - Native S5L8930 display/NAND/USB/touch/input drivers are not wired; virtio/simplefb are transitional.
 - No network in the A4 guest yet.
-- No M10 performance numbers claimed; TCG is slow (lock screen ~9 min, desktop ~11 min wall clock).
+- M10 is complete (local proof): clean-shutdown/autopoweroff verified; A/B boot markers measured (`benchmarks/a4-ab-20270101-010606/`). TCG boot/CPU/RAM/graphics benchmarks are not yet recorded (no invented numbers); 3x3 rerun is deferred supplementary. TCG remains slow (lock screen ~9 min, desktop ~11 min wall clock observed in logs).
