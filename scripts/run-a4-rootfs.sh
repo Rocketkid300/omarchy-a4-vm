@@ -27,7 +27,7 @@ KERNEL="${A4_KERNEL:-$PROJ/kernel/build-linux-a4/arch/arm/boot/zImage}"
 DTB="${A4_DTB:-$PROJ/kernel/dts/s5l8930-apple-n90.qemu-ios-min.dtb}"
 INITRD="${A4_INITRD:-$PROJ/kernel/initramfs-a4-rootfs.cpio.gz}"
 DISK="${A4_DISK:-$PROJ/disks/omarchy-a4-root-a4.raw}"
-APPEND="${A4_APPEND:-earlycon=s5l,0x82500000 console=ttySAC0,115200 rdinit=/init root=/dev/vda rw rootwait panic=-1 loglevel=7 systemd.mask=omarchy-powerd.service systemd.mask=serial-getty@ttyGS0.service systemd.mask=serial-getty@ttyAMA0.service systemd.mask=dev-zram0.swap systemd.mask=systemd-zram-setup@zram0.service systemd.mask=orchard-usb-network.service systemd.mask=dev-ttyAMA0.device systemd.mask=sys-subsystem-net-devices-usb0.device systemd.mask=NetworkManager.service systemd.mask=NetworkManager-wait-online.service systemd.mask=ModemManager.service systemd.mask=bluetooth.service systemd.mask=iwd.service systemd.mask=wpa_supplicant.service systemd.mask=avahi-daemon.service}"
+APPEND="${A4_APPEND:-earlycon=s5l,0x82500000 console=ttySAC0,115200 rdinit=/init root=/dev/vda rw rootwait panic=-1 loglevel=7 softlockup_panic=0 systemd.mask=omarchy-powerd.service systemd.mask=serial-getty@ttyGS0.service systemd.mask=serial-getty@ttyAMA0.service systemd.mask=dev-zram0.swap systemd.mask=systemd-zram-setup@zram0.service systemd.mask=orchard-usb-network.service systemd.mask=dev-ttyAMA0.device systemd.mask=sys-subsystem-net-devices-usb0.device systemd.mask=NetworkManager.service systemd.mask=NetworkManager-wait-online.service systemd.mask=ModemManager.service systemd.mask=bluetooth.service systemd.mask=iwd.service systemd.mask=wpa_supplicant.service systemd.mask=avahi-daemon.service}"
 SERIAL=""
 EXTRA=()
 while [[ $# -gt 0 ]]; do

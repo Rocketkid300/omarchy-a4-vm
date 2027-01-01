@@ -15,7 +15,8 @@ MARKERS = {
     "graphical": re.compile(r"Reached target Graphical Interface"),
     "login_prompt": re.compile(r"omarchy-a login:"),
     "shutdown_filesystems": re.compile(r"All filesystems, swaps, loop devices, MD devices and DM devices detached\."),
-    "shutdown_halted": re.compile(r"System halted instead|Powering off\.|Rebooting\."),
+    "shutdown_poweroff_target": re.compile(r"Reached target System Power-Off"),
+    "shutdown_halted": re.compile(r"System halted instead|Powering off\.|Rebooting\.|reboot: Power down|reboot: System halted"),
 }
 KERN_TS = re.compile(r"^\[\s*(\d+\.\d+)\]")
 
@@ -322,46 +323,36 @@ def main():
                                 time.sleep(1)
                             return False
 
-                        def wait_shell(timeout=60):
-                            deadline = time.time() + timeout
-                            while time.time() < deadline:
-                                txt = clean(serial_tee.tail_text())
-                                for token in ('❯', '~ $', '~ #', '$ ', '# '):
-                                    if token in txt:
-                                        return True
-                                time.sleep(1)
-                            return False
-
                         # Nudge getty, then login. Login prompt was already seen in the log.
                         serial_tee.send(b'\n')
                         time.sleep(3)
                         serial_tee.send(b'tablet\n')
-                        # wait for password prompt (fresh)
-                        wait_for('password:', timeout=45)
+                        if not wait_for('password:', timeout=60):
+                            # retry once
+                            serial_tee.send(b'\n')
+                            time.sleep(2)
+                            serial_tee.send(b'tablet\n')
+                            wait_for('password:', timeout=30)
                         time.sleep(1)
                         serial_tee.send(b'omarchy\n')
-                        time.sleep(8)
+                        # Give zsh/starship/atuin time to finish startup on slow TCG.
+                        time.sleep(25)
 
                         # Confirm shell is responsive before poweroff.
                         ready = False
-                        for _ in range(6):
+                        for attempt in range(8):
                             serial_tee.send(b'\x03')
                             time.sleep(0.3)
                             serial_tee.send(b'\x15')
                             time.sleep(0.3)
                             serial_tee.send(b'echo __A4_SHUTDOWN_READY__\n')
-                            time.sleep(5)
+                            time.sleep(6)
                             txt = clean(serial_tee.tail_text())
-                            # marker echoed back by shell (not just the typed command)
+                            # Marker must appear twice (command echo + command output).
                             if txt.count('__A4_SHUTDOWN_READY__') >= 2:
                                 ready = True
                                 break
-                            # accept shell prompt presence as fallback
-                            if any(tok in txt for tok in ('~ ❯', '~ $', 'tablet@omarchy')):
-                                # try once more to confirm
-                                pass
-                        # even if not confirmed, attempt poweroff (better than nothing)
-                        time.sleep(1)
+                            time.sleep(4)
 
                         # Power off via sudo with password on stdin.
                         serial_tee.send(b'\x03')
@@ -369,6 +360,7 @@ def main():
                         serial_tee.send(b'\x15')
                         time.sleep(0.3)
                         serial_tee.send(b'echo omarchy | sudo -S systemctl poweroff --no-wall\n')
+                        markers["shutdown_poweroff_cmd_sent"] = {"host_seconds": time.time() - t_start, "shell_ready": ready}
                     import threading as _th
                     _th.Thread(target=_serial_poweroff, daemon=True).start()
                     markers["shutdown_serial_sent"] = {"host_seconds": time.time() - t_start}
