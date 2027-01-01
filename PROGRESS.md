@@ -1,5 +1,16 @@
 # Omarchy A on Apple A4 — PROGRESS
 
+## 2027-01-01 — M10 clean-shutdown proof (local)
+
+- **M10 status:** COMPLETE (local proof). The 3x3 A/B rerun with clean-shutdown mode is deferred supplementary benchmarking, not a blocking acceptance criterion.
+- **Root cause (evidence-backed):** A4 graphical boot under TCG single-core starved the guest (labwc soft lockups; serial login/poweroff command never executed). `softlockup_panic=0` avoided panic/restart but not starvation. QMP `system_powerdown` is iOS-gesture/no-op for this Linux guest; ctrl-alt-del fallback caused reboot. See `logs/a4-m10-clean-shutdown-20270101-084444.log`, `logs/a4-m10-clean-shutdown-20270101-085614.log`.
+- **Fix (61be8d7):** `a4.autopoweroff=1` kernel cmdline flag in `scripts/build-initramfs-a4-rootfs.sh` installs a transient `/run` systemd unit (tmpfs, no disk modification) that waits for `graphical.target` to be active, then runs `systemctl poweroff --no-wall`. `scripts/bench-a4-boot-run.py` supports autopoweroff mode and no longer counts reboot as clean. `scripts/run-a4-rootfs.sh` keeps `softlockup_panic=0`.
+- **Clean-shutdown evidence (2 proofs):**
+  - `logs/a4-m10-autopoweroff-20270101-102341.log` (manual QEMU, autopoweroff): reached graphical/login prompts, clean systemd shutdown, filesystems detached, `reboot: Power off not available: System halted instead`.
+  - `logs/a4-m10-autopoweroff-h1-20270101-103535.log` + `benchmarks/a4-m10-autopoweroff-h1-20270101-103535.json` (harness): `shutdown_clean_markers: True`, `shutdown_mode=guest_autopoweroff`, filesystems detached.
+- **Untracked artefacts inspected (preserved):** `benchmarks/a4-ab-20261231-234226/summary.json` (aborted empty A/B, `[]`); `logs/a4-m10-clean-shutdown-fast-20270101-101835.log` (early-boot kill, no login/shutdown); `logs/a4-m10-autopoweroff-h2-20270101-104348.log` (interrupted by host-stability stop at login-prompt stage; no shutdown reached). None invalidate the two clean proofs.
+- **Commits:** `61be8d7` (fix+proof), `67a4c63` (changelog).
+
 Updated: 2026-12-31 (project start 2026-12-30 07:05 local)
 
 Objective: build & verify a local graphical VM capable of running OrchardLinux Omarchy A
