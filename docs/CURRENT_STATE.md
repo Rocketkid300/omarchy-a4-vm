@@ -29,14 +29,15 @@ Source: `benchmarks/a4-ab-20270101-010606/report.md` (3 trials/config, one at a 
 | login prompt | 188.19 (180.68–201.19) | 143.77 (141.73–143.77) | **-44.42s (-23.6%)** |
 | clean shutdown | no (0/3) | no (0/3) | not measured |
 
-Limitations: no clean guest shutdown in any trial (240s timeout then QMP quit); wall-clock polluted; dirty ext4 journal present from prior unclean runs; host load varied; n=3 single host TCG; multi-user/graphical share the same timestamp (systemd lines lack kernel timestamps). Not physical iPhone 4 evidence.
+Limitations: no clean guest shutdown in original 6 A/B trials (240s timeout then QMP quit); wall-clock polluted; dirty ext4 journal present from prior unclean runs; host load varied; n=3 single host TCG; multi-user/graphical share the same timestamp (systemd lines lack kernel timestamps). Not physical iPhone 4 evidence.
+
+**Clean shutdown fix/proof (2027-01-01, separate from A/B rerun):** root cause was guest CPU starvation under TCG graphical load (labwc soft lockups; serial poweroff never executed) plus wrong harness fallbacks (ctrl-alt-del reboot path). Fix: `a4.autopoweroff=1` kernel-cmdline flag handled by initramfs (`scripts/build-initramfs-a4-rootfs.sh`) installs a transient `/run` systemd unit that waits for `graphical.target` to be active, then runs `systemctl poweroff --no-wall` (no disk modification). Harness (`scripts/bench-a4-boot-run.py`) supports autopoweroff mode and no longer counts reboot as clean. Clean shutdown evidence: `logs/a4-m10-autopoweroff-20270101-102341.log` (manual QEMU) and `logs/a4-m10-autopoweroff-h1-20270101-103535.log` + `benchmarks/a4-m10-autopoweroff-h1-20270101-103535.json` (`shutdown_clean_markers: True`, filesystems detached, `reboot: Power off not available: System halted instead`). Full 3x3 A/B rerun with clean-shutdown mode deferred (host pressure).
 
 ## Not yet proven
 
-- Clean, deterministic guest shutdown/poweroff on the A4 path (serial login/poweroff harness unreliable; qemu-ios ipad1 has no QMP `system_powerdown` wiring; ctrl-alt-del caused hard reboot in boot-20 probe).
+- M10 3x3 A/B rerun with clean-shutdown mode (clean shutdown mechanism proven separately; original 6-trial A/B still has no clean-shutdown evidence).
 - Native S5L8930 display/LCD controller, NAND, USB, or touch (I2C/SPI) drivers wired to Linux.
 - Network inside the A4 guest.
-- M10 end-to-end benchmark with clean shutdown (boot markers measured; shutdown not).
 - End-to-end fresh-clone boot (M11).
 
 ## Engineering debt / known gaps
@@ -54,7 +55,7 @@ Limitations: no clean guest shutdown in any trial (240s timeout then QMP quit); 
 
 ## Next steps (in order)
 
-1. Make A4 guest shutdown deterministic (fix serial login/poweroff harness; evaluate qemu-ios powerdown wiring). Re-run one clean-shutdown confirmation boot, then rerun A/B with clean shutdown.
+1. Re-run M10 3x3 A/B with clean-shutdown mode (`a4.autopoweroff=1`) when host load is low; keep original 6-trial report as boot-marker evidence only.
 2. Fix/document `libsndio.so.7` runtime compatibility for the qemu-ios binary (compat symlink in `build-qemu-ios/libcompat/` used; rebuild/packaging decision pending).
 3. M11 reproducibility: fresh-clone/bootstrap/build/CI validation and artifact-manifest coverage.
 4. Reduce transitional bring-up aids: native S5L8930 display, storage, USB/touch/input paths.

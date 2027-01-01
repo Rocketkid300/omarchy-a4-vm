@@ -47,7 +47,8 @@
 - [x] Baseline boot timing extraction from existing A4 logs (`scripts/measure-a4-boot.py`, `benchmarks/a4-boot-timings-2026-12-31.{md,json}`).
 - [x] Controlled 3x3 A/B measured (`benchmarks/a4-ab-20270101-010606/report.md`): B-network-masked graphical median 125.31s vs A-original 145.12s (~13.7% faster), login 143.77s vs 188.19s (~23.6% faster), n=3 each, same kernel/DTB/initrd/disk. Caveat: no clean guest shutdown in any trial (shutdown-timeout/QMP quit); wall_s polluted.
 - [x] Repeatable host-side wall-clock/CPU/RAM measurement wrapper for A4 boots (`scripts/bench-a4-boot-run.py`, `scripts/bench-a4-boot-ab.sh`).
-- [ ] Fix clean guest shutdown automation (ipad1 no QMP powerdown; serial poweroff unreliable; ctrl-alt-del hard-rebooted boot20).
+- [x] Clean guest shutdown proof on A4 (2027-01-01): `a4.autopoweroff=1` initramfs flag installs transient /run systemd unit that powers off after graphical.target is active (no disk modification). Evidence: `logs/a4-m10-autopoweroff-20270101-102341.log`, `logs/a4-m10-autopoweroff-h1-20270101-103535.log`, `benchmarks/a4-m10-autopoweroff-h1-20270101-103535.json` (`shutdown_clean_markers: True`, filesystems detached, "System halted instead"). Harness updated (autopoweroff mode, reboot not counted clean).
+- [ ] Re-run M10 3x3 A/B with clean-shutdown mode (deferred; host pressure).
 - [ ] Input responsiveness measurement.
 
 ## Housekeeping

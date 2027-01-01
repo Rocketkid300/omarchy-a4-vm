@@ -27,7 +27,8 @@
 ## M10 — Optimisation
 - [x] Baseline timing extraction from existing logs (`scripts/measure-a4-boot.py`)
 - [x] Controlled 3x3 A/B boot-marker measurement (real `-M iPhone-4`, 2027-01-01): network-service masks reduced median graphical/login by 19.8s/44.4s (n=3/config, no overlap). Evidence: `benchmarks/a4-ab-20270101-010606/`.
-- [ ] Clean-shutdown benchmark rerun (all 6 A/B trials hit 240s shutdown timeout; wall-clock polluted; serial poweroff harness unreliable; qemu-ios ipad1 has no QMP `system_powerdown` wiring)
+- [x] Clean-shutdown proof on A4 (2027-01-01): guest-side `a4.autopoweroff=1` transient systemd unit powers off after graphical.target; clean systemd shutdown + fs detach + "System halted instead" confirmed (`logs/a4-m10-autopoweroff-20270101-102341.log`, `logs/a4-m10-autopoweroff-h1-20270101-103535.log`).
+- [ ] Re-run 3x3 A/B with clean-shutdown mode (deferred; host pressure).
 - [ ] Final measured boot/CPU/RAM/graphics benchmark report with clean shutdown evidence
 
 ## M11 — Delivery

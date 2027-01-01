@@ -1,0 +1,84 @@
+{
+  "name": "m10-autopoweroff-h1",
+  "append": "earlycon=s5l,0x82500000 console=ttySAC0,115200 rdinit=/init root=/dev/vda rw rootwait panic=-1 loglevel=7 softlockup_panic=0 a4.autopoweroff=1 systemd.mask=omarchy-powerd.service systemd.mask=serial-getty@ttyGS0.service systemd.mask=serial-getty@ttyAMA0.service systemd.mask=dev-zram0.swap systemd.mask=systemd-zram-setup@zram0.service systemd.mask=orchard-usb-network.service systemd.mask=dev-ttyAMA0.device systemd.mask=sys-subsystem-net-devices-usb0.device systemd.mask=NetworkManager.service systemd.mask=NetworkManager-wait-online.service systemd.mask=ModemManager.service systemd.mask=bluetooth.service systemd.mask=iwd.service systemd.mask=wpa_supplicant.service systemd.mask=avahi-daemon.service",
+  "log": "/home/archlinux/Projects/omarchy-a4-vm/logs/a4-m10-autopoweroff-h1-20270101-103535.log",
+  "qmp_socket": "/tmp/a4-autopoweroff-h1.qmp",
+  "disk": "/home/archlinux/Projects/omarchy-a4-vm/disks/omarchy-a4-root-a4.raw",
+  "start_iso": "2027-01-01T10:35:36.232472+05:30",
+  "end_iso": "2027-01-01T10:40:13.484584+05:30",
+  "wall_seconds": 277.252,
+  "exit_code": 0,
+  "timed_out": false,
+  "login_seen": true,
+  "shutdown_requested": true,
+  "shutdown_clean_markers": true,
+  "markers": {
+    "init_start": {
+      "host_seconds": 13.638245344161987,
+      "kernel_seconds": 5.24,
+      "line": "[    5.240000] Run /init as init process"
+    },
+    "login_prompt": {
+      "host_seconds": 233.1982135772705,
+      "kernel_seconds": null,
+      "line": "omarchy-a login: [  OK  ] Stopped A4 benchmark auto poweroff after graphical target."
+    },
+    "shutdown_requested": {
+      "host_seconds": 233.24925541877747
+    },
+    "shutdown_mode": {
+      "mode": "guest_autopoweroff",
+      "host_seconds": 233.24925541877747
+    },
+    "shutdown_filesystems": {
+      "host_seconds": 272.1685199737549,
+      "kernel_seconds": 264.77,
+      "line": "[  264.770000] systemd-shutdown[1]: All filesystems, swaps, loop devices, MD devices and DM devices detached."
+    },
+    "shutdown_halted": {
+      "host_seconds": null,
+      "kernel_seconds": 265.13,
+      "line": "[  265.130000] systemd-shutdown[1]: Powering off."
+    }
+  },
+  "host": {
+    "sample_count": 131,
+    "qemu_cpu_seconds": 260.93,
+    "qemu_cpu_pct_avg": 94.11,
+    "qemu_rss_kb_min": 118352,
+    "qemu_rss_kb_max": 506068,
+    "qemu_rss_kb_mean": 398591.9,
+    "host_load1_min": 5.13720703125,
+    "host_load1_max": 8.45361328125,
+    "host_load1_mean": 6.726
+  },
+  "cmd": [
+    "/home/archlinux/Projects/omarchy-a4-vm/build-qemu-ios/qemu-system-arm",
+    "-M",
+    "iPhone-4",
+    "-kernel",
+    "/home/archlinux/Projects/omarchy-a4-vm/kernel/build-linux-a4/arch/arm/boot/zImage",
+    "-dtb",
+    "/home/archlinux/Projects/omarchy-a4-vm/kernel/dts/s5l8930-apple-n90.qemu-ios-min.dtb",
+    "-initrd",
+    "/home/archlinux/Projects/omarchy-a4-vm/kernel/initramfs-a4-rootfs.cpio.gz",
+    "-append",
+    "earlycon=s5l,0x82500000 console=ttySAC0,115200 rdinit=/init root=/dev/vda rw rootwait panic=-1 loglevel=7 softlockup_panic=0 a4.autopoweroff=1 systemd.mask=omarchy-powerd.service systemd.mask=serial-getty@ttyGS0.service systemd.mask=serial-getty@ttyAMA0.service systemd.mask=dev-zram0.swap systemd.mask=systemd-zram-setup@zram0.service systemd.mask=orchard-usb-network.service systemd.mask=dev-ttyAMA0.device systemd.mask=sys-subsystem-net-devices-usb0.device systemd.mask=NetworkManager.service systemd.mask=NetworkManager-wait-online.service systemd.mask=ModemManager.service systemd.mask=bluetooth.service systemd.mask=iwd.service systemd.mask=wpa_supplicant.service systemd.mask=avahi-daemon.service",
+    "-drive",
+    "if=none,id=hd0,file=/home/archlinux/Projects/omarchy-a4-vm/disks/omarchy-a4-root-a4.raw,format=raw,readonly=off",
+    "-device",
+    "virtio-blk-device,drive=hd0,bus=virtio-mmio-bus.0",
+    "-device",
+    "virtio-keyboard-device,bus=virtio-mmio-bus.1",
+    "-device",
+    "virtio-mouse-device,bus=virtio-mmio-bus.2",
+    "-display",
+    "none",
+    "-monitor",
+    "none",
+    "-serial",
+    "unix:/tmp/a4-autopoweroff-h1.qmp.serial,server,nowait",
+    "-qmp",
+    "unix:/tmp/a4-autopoweroff-h1.qmp,server,nowait"
+  ]
+}

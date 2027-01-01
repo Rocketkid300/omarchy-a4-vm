@@ -36,6 +36,22 @@ if [ ! -b /dev/vda ]; then
 fi
 echo "[a4-initramfs] mounting /dev/vda -> /newroot"
 mount -t ext4 -o rw /dev/vda /newroot || { echo "[a4-initramfs] mount failed"; exec /bin/sh; }
+if grep -q 'a4.autopoweroff=1' /proc/cmdline; then
+  echo "[a4-initramfs] a4.autopoweroff=1: installing transient shutdown service"
+  mkdir -p /newroot/run
+  mount -t tmpfs tmpfs /newroot/run
+  mkdir -p /newroot/run/systemd/system/multi-user.target.wants
+  cat > /newroot/run/systemd/system/a4-autopoweroff.service << 'UNIT'
+[Unit]
+Description=A4 benchmark auto poweroff after graphical target
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'until /usr/bin/systemctl is-active graphical.target >/dev/null 2>&1; do sleep 2; done; sleep 5; /usr/bin/systemctl poweroff --no-wall'
+UNIT
+  ln -s /run/systemd/system/a4-autopoweroff.service /newroot/run/systemd/system/multi-user.target.wants/a4-autopoweroff.service
+fi
 exec switch_root /newroot /sbin/init
 INIT
 chmod 0755 "$R/init"

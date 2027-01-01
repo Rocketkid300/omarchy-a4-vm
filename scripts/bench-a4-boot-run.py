@@ -16,7 +16,8 @@ MARKERS = {
     "login_prompt": re.compile(r"omarchy-a login:"),
     "shutdown_filesystems": re.compile(r"All filesystems, swaps, loop devices, MD devices and DM devices detached\."),
     "shutdown_poweroff_target": re.compile(r"Reached target System Power-Off"),
-    "shutdown_halted": re.compile(r"System halted instead|Powering off\.|Rebooting\.|reboot: Power down|reboot: System halted"),
+    "shutdown_halted": re.compile(r"System halted instead|Powering off\.|reboot: Power down|reboot: System halted"),
+    "shutdown_rebooted": re.compile(r"\bRebooting\.|s5l8930_restart"),
 }
 KERN_TS = re.compile(r"^\[\s*(\d+\.\d+)\]")
 
@@ -307,72 +308,77 @@ def main():
                 login_seen = True
                 shutdown_requested = time.time()
                 markers["shutdown_requested"] = {"host_seconds": shutdown_requested - t_start}
-                # Try clean guest shutdown via serial console login (tablet/omarchy).
-                try:
-                    def _serial_poweroff():
-                        def clean(t):
-                            return ANSI_RE.sub('', t).replace('\r', '')
+                autopoweroff = 'a4.autopoweroff=1' in args.append
+                if autopoweroff:
+                    markers["shutdown_mode"] = {"mode": "guest_autopoweroff", "host_seconds": shutdown_requested - t_start}
+                else:
+                    # Try clean guest shutdown via serial console login (tablet/omarchy).
+                    try:
+                        def _serial_poweroff():
+                            def clean(t):
+                                return ANSI_RE.sub('', t).replace('\r', '')
 
-                        def wait_for(pattern, timeout=60):
-                            deadline = time.time() + timeout
-                            pat = pattern.lower()
-                            while time.time() < deadline:
-                                txt = clean(serial_tee.tail_text()).lower()
-                                if pat in txt:
-                                    return True
-                                time.sleep(1)
-                            return False
+                            def wait_for(pattern, timeout=60):
+                                deadline = time.time() + timeout
+                                pat = pattern.lower()
+                                while time.time() < deadline:
+                                    txt = clean(serial_tee.tail_text()).lower()
+                                    if pat in txt:
+                                        return True
+                                    time.sleep(1)
+                                return False
 
-                        # Nudge getty, then login. Login prompt was already seen in the log.
-                        serial_tee.send(b'\n')
-                        time.sleep(3)
-                        serial_tee.send(b'tablet\n')
-                        if not wait_for('password:', timeout=60):
-                            # retry once
+                            # Nudge getty, then login. Login prompt was already seen in the log.
                             serial_tee.send(b'\n')
-                            time.sleep(2)
+                            time.sleep(3)
                             serial_tee.send(b'tablet\n')
-                            wait_for('password:', timeout=30)
-                        time.sleep(1)
-                        serial_tee.send(b'omarchy\n')
-                        # Give zsh/starship/atuin time to finish startup on slow TCG.
-                        time.sleep(25)
+                            if not wait_for('password:', timeout=60):
+                                # retry once
+                                serial_tee.send(b'\n')
+                                time.sleep(2)
+                                serial_tee.send(b'tablet\n')
+                                wait_for('password:', timeout=30)
+                            time.sleep(1)
+                            serial_tee.send(b'omarchy\n')
+                            # Give zsh/starship/atuin time to finish startup on slow TCG.
+                            time.sleep(25)
 
-                        # Confirm shell is responsive before poweroff.
-                        ready = False
-                        for attempt in range(8):
+                            # Confirm shell is responsive before poweroff.
+                            ready = False
+                            for attempt in range(8):
+                                serial_tee.send(b'\x03')
+                                time.sleep(0.3)
+                                serial_tee.send(b'\x15')
+                                time.sleep(0.3)
+                                serial_tee.send(b'echo __A4_SHUTDOWN_READY__\n')
+                                time.sleep(6)
+                                txt = clean(serial_tee.tail_text())
+                                # Marker must appear twice (command echo + command output).
+                                if txt.count('__A4_SHUTDOWN_READY__') >= 2:
+                                    ready = True
+                                    break
+                                time.sleep(4)
+
+                            # Power off via sudo with password on stdin.
                             serial_tee.send(b'\x03')
                             time.sleep(0.3)
                             serial_tee.send(b'\x15')
                             time.sleep(0.3)
-                            serial_tee.send(b'echo __A4_SHUTDOWN_READY__\n')
-                            time.sleep(6)
-                            txt = clean(serial_tee.tail_text())
-                            # Marker must appear twice (command echo + command output).
-                            if txt.count('__A4_SHUTDOWN_READY__') >= 2:
-                                ready = True
-                                break
-                            time.sleep(4)
-
-                        # Power off via sudo with password on stdin.
-                        serial_tee.send(b'\x03')
-                        time.sleep(0.3)
-                        serial_tee.send(b'\x15')
-                        time.sleep(0.3)
-                        serial_tee.send(b'echo omarchy | sudo -S systemctl poweroff --no-wall\n')
-                        markers["shutdown_poweroff_cmd_sent"] = {"host_seconds": time.time() - t_start, "shell_ready": ready}
-                    import threading as _th
-                    _th.Thread(target=_serial_poweroff, daemon=True).start()
-                    markers["shutdown_serial_sent"] = {"host_seconds": time.time() - t_start}
-                except Exception as e:
-                    markers["shutdown_serial_error"] = {"error": str(e), "host_seconds": time.time()-t_start}
-                # Also request QMP powerdown as fallback (may be no-op on iPhone-4).
-                try:
-                    qmp_cmd(qmp, "system_powerdown")
-                    markers["shutdown_qmp_powerdown"] = {"host_seconds": time.time() - t_start}
-                except Exception as e:
-                    markers["shutdown_request_error"] = {"error": str(e), "host_seconds": time.time()-t_start}
-            if login_seen and ("shutdown_filesystems" in markers or "shutdown_halted" in markers):
+                            serial_tee.send(b'echo omarchy | sudo -S systemctl poweroff --no-wall\n')
+                            markers["shutdown_poweroff_cmd_sent"] = {"host_seconds": time.time() - t_start, "shell_ready": ready}
+                        import threading as _th
+                        _th.Thread(target=_serial_poweroff, daemon=True).start()
+                        markers["shutdown_serial_sent"] = {"host_seconds": time.time() - t_start}
+                    except Exception as e:
+                        markers["shutdown_serial_error"] = {"error": str(e), "host_seconds": time.time()-t_start}
+                    # Also request QMP powerdown as fallback (may be no-op on iPhone-4).
+                    try:
+                        qmp_cmd(qmp, "system_powerdown")
+                        markers["shutdown_qmp_powerdown"] = {"host_seconds": time.time() - t_start}
+                    except Exception as e:
+                        markers["shutdown_request_error"] = {"error": str(e), "host_seconds": time.time()-t_start}
+            rebooted = "shutdown_rebooted" in markers
+            if login_seen and ("shutdown_filesystems" in markers or "shutdown_halted" in markers) and not rebooted:
                 shutdown_clean = True
                 # give it a moment then quit qemu
                 time.sleep(5)
@@ -381,14 +387,17 @@ def main():
                 except Exception:
                     pass
                 break
-            # fallback: if powerdown didn't trigger shutdown, try ctrl-alt-del
-            if login_seen and shutdown_requested and (now - shutdown_requested) > 60 and "shutdown_ctrl_alt_del" not in markers:
+            if rebooted and "shutdown_rebooted_seen" not in markers:
+                markers["shutdown_rebooted_seen"] = {"host_seconds": now - t_start}
+            # fallback: if powerdown didn't trigger shutdown, try ctrl-alt-del (not in autopoweroff mode)
+            autopoweroff = 'a4.autopoweroff=1' in args.append
+            if (not autopoweroff) and login_seen and shutdown_requested and (now - shutdown_requested) > 60 and "shutdown_ctrl_alt_del" not in markers:
                 try:
                     qmp_cmd(qmp, "send-key", {"keys": [{"type":"qcode","data":"ctrl"},{"type":"qcode","data":"alt"},{"type":"qcode","data":"delete"}]})
                     markers["shutdown_ctrl_alt_del"] = {"host_seconds": now - t_start}
                 except Exception as e:
                     markers["shutdown_ctrl_alt_del_error"] = {"error": str(e), "host_seconds": now - t_start}
-            if login_seen and shutdown_requested and (now - shutdown_requested) > 150 and "shutdown_powerdown_retry" not in markers:
+            if (not autopoweroff) and login_seen and shutdown_requested and (now - shutdown_requested) > 150 and "shutdown_powerdown_retry" not in markers:
                 try:
                     qmp_cmd(qmp, "system_powerdown")
                     markers["shutdown_powerdown_retry"] = {"host_seconds": now - t_start}
