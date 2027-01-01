@@ -51,14 +51,14 @@
           <div class="lp-tl-when"><span class="lp-tl-id">M9</span><span class="lp-tl-state lp-tl-state--ok">Verified</span></div>
           <div class="lp-tl-body">
             <h3><a href="tutorials/05-graphical-bringup/">Interactive 640×960 desktop &amp; input</a></h3>
-            <p>Virtio keyboard/mouse enumerated as guest evdev devices; QMP key/pointer events verified; on-disk proof file written in guest and confirmed host-side after clean shutdown. Fresh second-boot persistence check pending.</p>
+            <p>Virtio keyboard/mouse enumerated as guest evdev devices; QMP key/pointer events verified; on-disk proof file written in guest and confirmed host-side after clean shutdown. Fresh second-boot persistence verified (boot-9 clean reboot, boot-10 in-guest read-only proof).</p>
           </div>
         </li>
         <li class="lp-tl-row">
-          <div class="lp-tl-when"><span class="lp-tl-id">M10</span><span class="lp-tl-state lp-tl-state--open">Planned</span></div>
+          <div class="lp-tl-when"><span class="lp-tl-id">M10</span><span class="lp-tl-state lp-tl-state--partial">Partial</span></div>
           <div class="lp-tl-body">
             <h3>Measured performance</h3>
-            <p>TCG boot/CPU/RAM/graphics benchmarks — none recorded yet; no numbers are invented.</p>
+            <p>Controlled 3x3 A/B on real <code>-M iPhone-4</code> (2027-01-01): network-service masks reduced median graphical/login by 19.8s/44.4s (n=3/config, no overlap). No clean guest shutdown in any trial (240s timeout → QMP quit); wall-clock polluted. <a href="benchmarks/M10_A4_AB/">Report</a>.</p>
           </div>
         </li>
         <li class="lp-tl-row">

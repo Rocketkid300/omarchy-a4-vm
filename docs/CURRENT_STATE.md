@@ -1,12 +1,13 @@
 # Current State
 
 <div class="a4-meta-bar">
-  <span><strong>Verified:</strong> 2026-12-31</span>
-  <span><strong>Base commit (main):</strong> <code>65e5094</code> (+ local M10 commits <code>49313f6</code>, <code>0b3c79d</code>)</span>
+  <span><strong>Verified:</strong> 2027-01-01</span>
+  <span><strong>Base commit (main):</strong> <code>65e5094</code> (M9 pushed)</span>
+  <span><strong>Local commits (unpublished):</strong> <code>49313f6</code>, <code>0b3c79d</code>, <code>e349129</code>, <code>2d419ec</code>, <code>9c0c2d3</code>, <code>264ee92</code></span>
   <span><strong>Branch model:</strong> feature branch → fast-forward / PR to <code>main</code></span>
 </div>
 
-`-M iPhone-4` boots the real Omarchy A ARMv7 userspace to a visible, unlocked, interactive 640×960 desktop. Persistence across a fresh A4 boot is verified (M9). M10/M11 are in progress: one noisy A/B boot-timing observation exists and a controlled 3x3 benchmark is running; reproducibility/docs are being tightened. The A4 path still relies on transitional bring-up aids (`simpledrm`/simplefb scanout, virtio-mmio block/input); native S5L8930 display/NAND/USB/touch and in-guest networking remain open.
+`-M iPhone-4` boots the real Omarchy A ARMv7 userspace to a visible, unlocked, interactive 640×960 desktop. Persistence across a fresh A4 boot is verified (M9, pushed). M10 has a controlled 3x3 A/B boot-marker measurement on real `-M iPhone-4` (network-service masks vs original): B reached graphical/login faster in all 3 trials (no A/B overlap), but **no trial achieved clean guest shutdown** (240s timeout, then QMP quit) so wall-clock is polluted and the optimisation is not yet "proven" as a clean end-to-end result. The A4 path still relies on transitional bring-up aids (`simpledrm`/simplefb scanout, virtio-mmio block/input); native S5L8930 display/NAND/USB/touch and in-guest networking remain open.
 
 ## Proven on `-M iPhone-4`
 
@@ -17,11 +18,25 @@
 - **Visible, unlocked, interactive desktop (M8/M9):** `simpledrm` 640×960 fb0 at `0x4f700000`; `greetd` autologin → labwc → Quickshell lock screen; PIN `123456` entered via QMP virtio keyboard; desktop unlocked; `Super+Return` opened foot; `uname -r` = `6.17.0-rc1+`; `touch a4-desktop-proof.txt` + `ls -l` confirmed in guest and host-side via read-only `debugfs`; `systemctl poweroff` clean (A4 has no poweroff device; QEMU halted). Evidence: `logs/a4-omarchy-graphical-8.log`, `logs/a4-omarchy-graphical-8-journal.txt`, `docs/screenshots/a4-{lock-screen,lock-pin-filled,desktop,terminal-uname,terminal-proof,shutdown-labwc-log}.png`.
 - **Persistence across a fresh A4 boot (M9):** boot-9 booted the same disk to graphical target and completed a clean guest reboot (`logs/a4-m9-persist-boot9-20261231-112549.log`); boot-10 mounted the same disk read-only inside the guest and confirmed `/home/tablet/a4-desktop-proof.txt` exists (size 0, UID 1000, Dec 30 2026) (`logs/a4-m9-persist-boot10-proof-20261231-112549.log`).
 
+## M10 controlled A/B (boot markers, 2027-01-01)
+
+Source: `benchmarks/a4-ab-20270101-010606/report.md` (3 trials/config, one at a time, same kernel/DTB/initrd/disk, real `-M iPhone-4`).
+
+| Metric (host s, median / min-max, n=3) | A original | B network-masked | delta |
+|---|---:|---:|---:|
+| init | 6.35 (6.35–9.77) | 6.36 (6.36–6.36) | +0.00 |
+| multi-user / graphical | 145.12 (141.72–145.82) | 125.31 (123.28–127.36) | **-19.81s (-13.7%)** |
+| login prompt | 188.19 (180.68–201.19) | 143.77 (141.73–143.77) | **-44.42s (-23.6%)** |
+| clean shutdown | no (0/3) | no (0/3) | not measured |
+
+Limitations: no clean guest shutdown in any trial (240s timeout then QMP quit); wall-clock polluted; dirty ext4 journal present from prior unclean runs; host load varied; n=3 single host TCG; multi-user/graphical share the same timestamp (systemd lines lack kernel timestamps). Not physical iPhone 4 evidence.
+
 ## Not yet proven
 
+- Clean, deterministic guest shutdown/poweroff on the A4 path (serial login/poweroff harness unreliable; qemu-ios ipad1 has no QMP `system_powerdown` wiring; ctrl-alt-del caused hard reboot in boot-20 probe).
 - Native S5L8930 display/LCD controller, NAND, USB, or touch (I2C/SPI) drivers wired to Linux.
 - Network inside the A4 guest.
-- Controlled M10 A4 performance benchmarks (3x3 A/B running; no final claim yet).
+- M10 end-to-end benchmark with clean shutdown (boot markers measured; shutdown not).
 - End-to-end fresh-clone boot (M11).
 
 ## Engineering debt / known gaps
@@ -39,8 +54,8 @@
 
 ## Next steps (in order)
 
-1. Finish controlled M10 3x3 A/B (original vs network-masked), record host CPU/RAM/load + clean shutdown evidence, then publish results.
-2. Fix/document `libsndio.so.7` runtime compatibility for the qemu-ios binary (launcher shim committed locally; rebuild/packaging decision pending).
+1. Make A4 guest shutdown deterministic (fix serial login/poweroff harness; evaluate qemu-ios powerdown wiring). Re-run one clean-shutdown confirmation boot, then rerun A/B with clean shutdown.
+2. Fix/document `libsndio.so.7` runtime compatibility for the qemu-ios binary (compat symlink in `build-qemu-ios/libcompat/` used; rebuild/packaging decision pending).
 3. M11 reproducibility: fresh-clone/bootstrap/build/CI validation and artifact-manifest coverage.
 4. Reduce transitional bring-up aids: native S5L8930 display, storage, USB/touch/input paths.
 5. Add network inside the A4 guest (virtio-net or USB gadget path) if feasible.

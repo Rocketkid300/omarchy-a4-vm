@@ -26,8 +26,8 @@ Linux 6.17 + Omarchy A on an emulated Apple A4 / S5L8930 (iPhone 4) via `qemu-io
 | M6 · Genuine A4 QEMU machine + loader | **Verified** (transitional virtio-mmio/simplefb) | `patches/qemu/ipad1-linux-loader.patch` (`hw/arm/ipad1.c`, `hw/arm/meson.build`); 3 modern virtio-mmio transports (`0x90000000` block, `0x90001000` keyboard, `0x90002000` mouse) |
 | M7 · Linux 6.17-rc1+ on `-M iPhone-4` | **Verified** (shell) | [`logs/a4-serial-1.log`](logs/a4-serial-1.log) → `ttySAC0`, BusyBox `~ #` in 5.42 s |
 | M8 · Omarchy A desktop on A4 | **Verified** (desktop) | [`logs/a4-omarchy-graphical-8.log`](logs/a4-omarchy-graphical-8.log) / [journal](logs/a4-omarchy-graphical-8-journal.txt): `simpledrm` 640×960 fb, `greetd` + Quickshell lock screen, PIN unlock, desktop, foot terminal, clean `systemctl poweroff` (A4 halts; no poweroff device) |
-| M9 · Input & on-disk persistence | **Verified** | [`logs/a4-input-devices-probe.log`](logs/a4-input-devices-probe.log), [`logs/a4-input-events-probe.log`](logs/a4-input-events-probe.log); QMP keyboard/pointer events observed in guest evdev; `a4-desktop-proof.txt` confirmed on disk after clean shutdown and read inside guest on a fresh boot (`logs/a4-m9-persist-boot9-20261231-112549.log`, `logs/a4-m9-persist-boot10-proof-20261231-112549.log`). |
-| M10 · Measured A4 benchmarks | Planned | No A4 benchmark numbers claimed yet |
+| M9 · Input & on-disk persistence | **Verified** | [`logs/a4-input-devices-probe.log`](logs/a4-input-devices-probe.log), [`logs/a4-input-events-probe.log`](logs/a4-input-events-probe.log); QMP keyboard/pointer events observed in guest evdev; `a4-desktop-proof.txt` confirmed on disk after clean shutdown and read inside guest on a fresh boot (`logs/a4-m9-persist-boot9-20261231-112549.log`, [`logs/a4-m9-persist-boot10-proof-20261231-112549.log`](logs/a4-m9-persist-boot10-proof-20261231-112549.log)). |
+| M10 · Boot-marker A/B (QEMU A4) | **Partial** | Controlled 3x3 A/B (`benchmarks/a4-ab-20270101-010606/`): network-service masks reduced median graphical/login by 19.8s/44.4s (n=3/config, no overlap), but **no clean guest shutdown** in any trial (240s timeout → QMP quit). Wall-clock polluted; not end-to-end proven. |
 | M11 · Reproducible delivery | Partial | `dependencies.lock` + `scripts/bootstrap.sh` + local patch-apply/manifest/tests verified; fresh-clone E2E not yet recorded |
 
 ### A4 desktop evidence
@@ -73,6 +73,8 @@ python3 tests/test_artifact_manifest.py     # manifest tests (hashes, determinis
 
 - **Transitional bring-up aids (A4 path):** `virtio-mmio` block/input/pointer transports and `simpledrm`/simplefb scanout. Native S5L8930 display/NAND/USB/touch are not wired to Linux yet.
 - **Resolved M6 errata:** the old `0xBF500000` CHIPID overlap and IRQ `0x30` (VXD) sharing were fixed by moving virtio-mmio to `0x90000000` (IRQ `0x7f`, VIC3:31) and adding keyboard/mouse transports at `0x90001000`/`0x90002000` (IRQs `0x7e`/`0x7d`). See [`docs/errata/index.md`](docs/errata/index.md).
+- **A4 shutdown blocker (current):** qemu-ios `-M iPhone-4` has no QMP `system_powerdown` wiring; serial console login/poweroff automation is unreliable under the current shell/prompt state. M10 A/B trials reached login but did not record clean shutdown (see `benchmarks/a4-ab-20270101-010606/report.md`).
+- **libsndio runtime:** local qemu-ios build may require `libsndio.so.7`; `scripts/run-a4-rootfs.sh` and the bench harness look for `build-qemu-ios/libcompat/libsndio.so.7` (symlink to host `libsndio.so`).
 - **Artifact manifest:** `docs/generated/artifacts-manifest.json` (SHA-256, byte/line counts, timestamps for `logs/` and `patches/qemu/`).
 - **Boot timeline (M7 shell):** [`docs/architecture/BOOT_TIMELINE.md`](docs/architecture/BOOT_TIMELINE.md) — timestamps from `logs/a4-serial-1.log` only.
 

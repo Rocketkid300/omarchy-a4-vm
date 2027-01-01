@@ -99,6 +99,7 @@ nav:
   - Lab Notes:
       - Current State: CURRENT_STATE.md
       - Evidence Gallery: gallery.md
+      - M10 A4 Boot A/B: benchmarks/M10_A4_AB.md
       - Project History: PROJECT_OVERVIEW.md
       - Milestones & Roadmap: milestones/MILESTONE_HISTORY.md
   - Bring-Up Guide:

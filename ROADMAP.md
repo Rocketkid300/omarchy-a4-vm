@@ -26,8 +26,9 @@
 
 ## M10 — Optimisation
 - [x] Baseline timing extraction from existing logs (`scripts/measure-a4-boot.py`)
-- [~] Controlled A/B (original vs network-service masks) — 1 noisy sample each recorded; 3x3 clean-shutdown benchmark in progress
-- [ ] Final measured boot/CPU/RAM/graphics benchmark report (no final claim until controlled runs complete)
+- [x] Controlled 3x3 A/B boot-marker measurement (real `-M iPhone-4`, 2027-01-01): network-service masks reduced median graphical/login by 19.8s/44.4s (n=3/config, no overlap). Evidence: `benchmarks/a4-ab-20270101-010606/`.
+- [ ] Clean-shutdown benchmark rerun (all 6 A/B trials hit 240s shutdown timeout; wall-clock polluted; serial poweroff harness unreliable; qemu-ios ipad1 has no QMP `system_powerdown` wiring)
+- [ ] Final measured boot/CPU/RAM/graphics benchmark report with clean shutdown evidence
 
 ## M11 — Delivery
 - [ ] Reproducible fresh-clone build+boot guide verified end-to-end
