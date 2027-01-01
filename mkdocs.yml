@@ -102,6 +102,7 @@ nav:
       - M10 A4 Boot A/B: benchmarks/M10_A4_AB.md
       - Project History: PROJECT_OVERVIEW.md
       - Milestones & Roadmap: milestones/MILESTONE_HISTORY.md
+      - Roadmap: ROADMAP.md
   - Bring-Up Guide:
       - tutorials/README.md
       - 01 · Project & Goal: tutorials/01-project-and-goal.md
