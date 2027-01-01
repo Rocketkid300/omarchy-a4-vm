@@ -28,6 +28,17 @@
 - [x] Verify proof file on a fresh second A4 boot (persistence across boot). Boot9 reached graphical target then clean guest reboot (`logs/a4-m9-persist-boot9-20261231-112549.log`); boot10 mounted disk ro inside guest and confirmed `/home/tablet/a4-desktop-proof.txt` exists (size 0, uid 1000, Dec 30 2026) (`logs/a4-m9-persist-boot10-proof-20261231-112549.log`).
 - [ ] Network inside A4 guest (if feasible).
 
+## Physical iPhone 4 (N90AP) — broken Home/Power buttons (PREREQ for physical bring-up)
+
+**Status:** NOT SOLVED. No Apple USB device currently enumerated on this host (`lsusb` no Apple VID; `idevice_id -l` no device; `irecovery` not installed; pymobiledevice3 not installed). This is a prerequisite track, separate from QEMU A4 VM milestones.
+
+- [ ] **USB/host state (owner: bring-up operator).** When device is connected, capture read-only USB state (`lsusb -v`, `idevice_id -l`, `ideviceinfo`, `irecovery -q` if installed). Record mode (normal/recovery/DFU/WTF) by USB VID/PID evidence; do not guess.
+- [ ] **Normal-mode software path (owner: bring-up operator; depends on device enumerating in normal iOS).** Check if `ideviceenterrecovery` / pymobiledevice3 diagnostics can enter recovery from a healthy normal-mode session (read-only/reversible check only). DFU is not equivalent to recovery.
+- [ ] **Buttonless DFU/BootROM research (owner: research).** Verify N90AP/S5L8930 applicability of limera1n vs SHAtter entry requirements. Do not invent buttonless DFU support; confirm whether any supported route avoids physical Home/Power presses.
+- [ ] **Hardware signal simulation (owner: hardware/research; depends on verified board evidence).** Find verified N90AP board schematics/button-flex pinouts. Rank reversible, non-invasive experiments (dock/flex test points, external switch) to electrically simulate Home/Power signals. No soldering/destructive steps without explicit approval and verified pinout.
+- [ ] **Orchard/m1n1 chain (owner: bring-up; depends on usable bootloader/DFU/pwned DFU state).** Once in a usable state, follow Orchard/m1n1 RAM-only path: pwned DFU/bootloader as applicable → RAM-only m1n1 → Linux kernel → serial shell. No NAND writes, no restore, no persistent bootloader install.
+- [ ] **Safety gate (all).** No restore, no erase, no NAND writes, no persistent bootloader/storage modification. RAM-only only. Physical-device evidence kept separate from QEMU evidence.
+
 ## Real iPhone 4 roadmap (later)
 - [ ] Integrate boot-chain research (limera1n + openiBoot + archeYR apple-n90) into `docs/04-iphone4-roadmap.md` with risks and step-by-step safe procedure (no device touched now).
 - [ ] Keep issue OrchardLinux/orchard#927 status updated in docs.

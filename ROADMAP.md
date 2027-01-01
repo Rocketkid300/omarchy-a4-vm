@@ -33,3 +33,15 @@
 ## M11 — Delivery
 - [ ] Reproducible fresh-clone build+boot guide verified end-to-end
 - [ ] Release artifacts/notes for verified milestones
+
+## Physical iPhone 4 (N90AP) — prerequisite track (separate from QEMU M6–M11)
+
+**Status:** NOT SOLVED. No Apple USB device currently enumerated on this host. Broken Home/Power buttons block normal DFU entry.
+
+1. [ ] **USB/host state capture** (when device connected): read-only `lsusb -v` / `idevice_id -l` / `ideviceinfo` / `irecovery -q`; classify mode by USB VID/PID (normal/recovery/DFU/WTF). Owner: bring-up operator.
+2. [ ] **Normal-mode software checks** (depends on 1, normal iOS enumerating): reversible checks only (`ideviceenterrecovery` / diagnostics); recovery != DFU. Owner: bring-up operator.
+3. [ ] **Buttonless DFU / BootROM exploit research** (N90AP/S5L8930 only): verify limera1n vs SHAtter entry requirements; do not assume buttonless DFU exists. Owner: research.
+4. [ ] **Verified hardware button-signal simulation** (depends on 3 + board evidence): N90AP board schematics/flex pinouts; reversible/non-invasive only. Owner: hardware/research.
+5. [ ] **Orchard/m1n1 RAM-only chain** (depends on usable pwned-DFU/bootloader state): pwned DFU/bootloader as applicable → RAM-only m1n1 → Linux kernel → serial shell. No NAND writes / no restore / no persistent bootloader. Owner: bring-up.
+
+Safety gate: RAM-only; no restore/erase/NAND/persistent bootloader/storage modification. Keep physical-device evidence separate from QEMU evidence.

@@ -59,3 +59,9 @@ Limitations: no clean guest shutdown in any trial (240s timeout then QMP quit); 
 3. M11 reproducibility: fresh-clone/bootstrap/build/CI validation and artifact-manifest coverage.
 4. Reduce transitional bring-up aids: native S5L8930 display, storage, USB/touch/input paths.
 5. Add network inside the A4 guest (virtio-net or USB gadget path) if feasible.
+
+## Physical iPhone 4 (N90AP) prerequisite (separate track)
+
+- **Status:** NOT SOLVED. Broken Home/Power buttons block normal DFU entry. No Apple USB device currently enumerated on this host (`lsusb` no Apple VID, `idevice_id -l` no device, no `irecovery`/pymobiledevice3).
+- **Goal:** RAM-only `m1n1 → Linux kernel → serial shell` on physical N90AP. No restore/erase/NAND/persistent bootloader/storage modification.
+- **Tracked in:** `TODO.md` / `ROADMAP.md` (USB state capture, normal-mode software checks, buttonless DFU/BootROM research, verified hardware button-signal simulation, Orchard/m1n1 chain). QEMU evidence does not count as physical-device evidence.

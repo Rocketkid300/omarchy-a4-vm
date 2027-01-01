@@ -20,5 +20,6 @@
 
 - Native S5L8930 display/NAND/USB/touch drivers (transitional virtio-mmio/simplefb still used).
 - Network inside A4 guest.
-- Measured A4 performance benchmarks (M10).
+- Clean-shutdown M10 benchmark (boot markers measured; shutdown proof pending).
 - Fresh-clone E2E release (M11).
+- Physical N90AP bring-up (blocked: broken Home/Power buttons; no Apple USB device enumerated on this host; RAM-only m1n1→kernel→serial-shell goal not started).
